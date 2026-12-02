@@ -3,7 +3,7 @@
 
 [workspace]
 resolver = "3"
-members = ["core/deen-core", "core/deen-pack", "core/deen-bridge", "packer"]
+members = ["core/deen-core", "core/deen-pack", "core/deen-bridge", "mcp/deen-mcp", "packer"]
 
 [workspace.package]
 edition = "2024"

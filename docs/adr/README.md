@@ -17,3 +17,4 @@ edited except for typos; to change a decision, write a new ADR that supersedes i
 | [0005](0005-licensing.md) | Code `MIT OR Apache-2.0`; content and fonts keep their own licenses | Accepted, pending owner confirmation |
 | [0006](0006-app-stack.md) | JSON bridge, `ChangeNotifier` state, gen-l10n (own-widgets part superseded by 0007) | Accepted, partly superseded |
 | [0007](0007-feeef-ui-kit.md) | The app is built on the Feeef UI kit (`feeef_ui`), Deen keeps its type, icons and drawings | Accepted |
+| [0008](0008-mcp-server.md) | MCP server: stdio first, hand-written protocol, no network, hosted variant deferred | Accepted |

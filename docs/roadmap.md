@@ -1,6 +1,6 @@
 # Roadmap
 
-Deen is built in phases, each ending in something that works and is tested. Phases 0 and 1 are done; phase 2 is built except audio and the store builds (see below).
+Deen is built in phases, each ending in something that works and is tested. Phases 0 and 1 are done; phase 2 is built except audio and the store builds; phase 4 is built as a stdio server (see below).
 
 | Phase | Scope | Exit criterion | State |
 |---|---|---|---|
@@ -8,7 +8,7 @@ Deen is built in phases, each ending in something that works and is tested. Phas
 | 1 | `deen-core` (prayer, qibla), pack format and packer, Quran base pack, conformance vectors | prayer times match the reference to the second on 280 vectors, qibla on 68; the real Quran pack builds and verifies; tests green | done |
 | 2 | App v1: Flutter shell, FFI bridge, Quran text and audio, prayer times with adhan notifications, qibla, ar/fr/en, optional Feeef sign-in | works in airplane mode; cold start under 1 s on a mid-range Android phone | in progress: onboarding, Quran reader, search, prayer times with [reminders](notifications.md), the Hijri date, qibla with a [live compass](compass.md), settings and About are built and tested; macOS builds. An Android runner builds and runs on an emulator (reminders fire, the pack verifies, the first-launch splash, the app icon); the iOS runner is written but unbuilt on this machine. Audio and the Feeef browser redirect are open. macOS also has a [menu bar item](menu-bar.md) with a panel, and can open at login |
 | 3 | Hadith and Tafsir packs, download manager, search, grade badges | counts verified; search under 50 ms | |
-| 4 | MCP server and public docs | works from Claude Desktop and from Feeef Cloud | |
+| 4 | MCP server and public docs | works from Claude Desktop and from Feeef Cloud | in progress: the stdio MCP server is built and tested ([mcp.md](mcp.md): six read-only tools, signed pack verified before use). Not yet driven by a real Claude Desktop session, no hosted variant for Feeef Cloud, public docs site open |
 | 5 | AI chat grounded in the packs, with citations | zero fabricated references; refuses to issue rulings | |
 | 6 | Mosques from OSM country packs, nearest and bearing, then offline map | Algeria pack under 3 MB, query under 5 ms | |
 | 7 | Polish: mushaf pages, word by word, tajweed, widgets, opt-in sync, community corrections | by demand | |

@@ -16,6 +16,8 @@ The app is called **مسلمٌ** ("a Muslim", written with tanwin; its mark is t
 
 ## Download
 
+Website: <https://muslimn.apps.feeef.dev> · [Privacy policy](https://muslimn.apps.feeef.dev/privacy/) ([docs/website.md](docs/website.md))
+
 **macOS (12 or later, Apple silicon and Intel):** get the latest DMG from
 [Releases](https://github.com/feeefapp/muslimn/releases/latest), open it and drag the app to Applications.
 
@@ -109,11 +111,13 @@ else; release packs are signed offline ([docs/releasing.md](docs/releasing.md)).
 | `core/deen-core` | Pure computation, no I/O: prayer times, qibla, calendar, magnetic model, Arabic text normalization. |
 | `core/deen-pack` | The pack format: SQLite schema, manifest, ed25519 signing, search, atomic install. |
 | `core/deen-bridge` | The C ABI the Flutter app calls (JSON-RPC over two functions). |
+| `mcp/deen-mcp` | The MCP server (stdio): Quran lookup and search, prayer times, qibla, Hijri date for AI assistants. |
 | `packer` | `deen-packer` CLI that builds packs from `data/sources.json`. |
 | `data` | Source registry (`sources.json` + schema), pack recipes. Raw downloads go in `data/raw` (git-ignored). |
 | `conformance` | Reference vectors from independent implementations and the tools that generate them. |
 | `design` | Fonts, icon font, app icon, tokens, specimen. |
 | `scripts` | Release tooling. |
+| `site` | The website and privacy policy (static, nginx), built by `site/build.py`. |
 | `docs` | Architecture, decision records, data licenses, identity, releasing, screenshots. |
 
 ## Roadmap
@@ -124,7 +128,7 @@ else; release packs are signed offline ([docs/releasing.md](docs/releasing.md)).
 | 1 | `deen-core` (prayer, qibla), pack format and packer, Quran base pack, conformance vectors | done |
 | 2 | App v1: Quran text, prayer times and reminders, qibla, ar/fr/en | built; macOS preview released, Android runs on an emulator, iOS unbuilt, audio open |
 | 3 | Hadith and Tafsir packs | |
-| 4 | MCP server | |
+| 4 | MCP server | built, stdio only ([docs/mcp.md](docs/mcp.md)); no hosted variant yet |
 | 5 | AI chat with citations | |
 | 6 | Mosques and offline maps | |
 | 7 | Mushaf pages, word by word, tajweed, widgets, opt-in sync | |

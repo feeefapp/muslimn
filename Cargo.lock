@@ -302,6 +302,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "deen-mcp"
+version = "0.1.0"
+dependencies = [
+ "deen-core",
+ "deen-mcp",
+ "deen-pack",
+ "serde",
+ "serde_json",
+ "tempfile",
+]
+
+[[package]]
 name = "deen-pack"
 version = "0.1.0"
 dependencies = [
