@@ -21,6 +21,10 @@ GROUPS = {
     "level5": range(12, 16),
     "level7": range(17, 18),
     "level8": range(18, 19),
+    "level9": range(19, 20),
+    "level10": range(20, 21),
+    "level11": range(21, 22),
+    "level12": range(22, 23),
 }
 GROUND = (236, 238, 232)
 TILE_H = 900
