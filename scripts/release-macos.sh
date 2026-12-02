@@ -8,13 +8,14 @@
 # `--dev-key`: the release app refuses those). See docs/releasing.md. Output goes to out/release/.
 #
 # Environment:
-#   DEEN_SIGN_IDENTITY   codesign identity (default: the first "Developer ID Application" in the keychain)
+#   DEEN_SIGN_IDENTITY   codesign identity (default: the first "Developer ID Application" in the keychain;
+#                        "-" signs ad hoc, which macOS refuses to open once downloaded: for checking builds)
 #   DEEN_NOTARY_PROFILE  a `xcrun notarytool store-credentials` profile; when set the DMG is notarized
 #                        and stapled, otherwise it is signed only (Gatekeeper asks on first open)
 set -eu
 
 root=$(cd "$(dirname "$0")/.." && pwd)
-pack=${1:?usage: scripts/release-macos.sh <pack-dir>}
+pack=$(cd "${1:?usage: scripts/release-macos.sh <pack-dir>}" && pwd)
 app_dir="$root/app"
 out="$root/out/release"
 packs="$app_dir/assets/packs"
@@ -29,6 +30,11 @@ build=$(sed -n 's/^version: *\([0-9.]*\)+\([0-9]*\)$/\2/p' "$app_dir/pubspec.yam
 identity=${DEEN_SIGN_IDENTITY:-$(security find-identity -v -p codesigning | sed -n 's/.*"\(Developer ID Application[^"]*\)".*/\1/p' | head -1)}
 [ -n "$identity" ] || { echo "no Developer ID Application identity; set DEEN_SIGN_IDENTITY" >&2; exit 1; }
 echo "version $version ($build), signing as: $identity"
+if [ "$identity" = "-" ]; then
+  sign_flags="--timestamp=none"
+else
+  sign_flags="--options runtime --timestamp"
+fi
 
 # The dev-signed pack that local runs bundle is put back afterwards.
 backup=$(mktemp -d)
@@ -49,16 +55,19 @@ ditto "$built" "$app"
 # Sign inside out: every nested library and framework first, then the app with the sandbox
 # entitlements and the hardened runtime.
 find "$app/Contents/Frameworks" -maxdepth 1 \( -name '*.framework' -o -name '*.dylib' \) | while read -r item; do
-  codesign --force --options runtime --timestamp --sign "$identity" "$item"
+  # shellcheck disable=SC2086
+  codesign --force $sign_flags --sign "$identity" "$item"
 done
-codesign --force --options runtime --timestamp \
+# shellcheck disable=SC2086
+codesign --force $sign_flags \
   --entitlements "$app_dir/macos/Runner/Release.entitlements" --sign "$identity" "$app"
 codesign --verify --deep --strict --verbose=2 "$app"
 
 name="Muslimn-$version-macos"
 ln -s /Applications "$out/stage/Applications"
 hdiutil create -volname "Muslimn" -srcfolder "$out/stage" -ov -format UDZO "$out/$name.dmg" >/dev/null
-codesign --force --timestamp --sign "$identity" "$out/$name.dmg"
+# shellcheck disable=SC2086
+codesign --force $sign_flags --sign "$identity" "$out/$name.dmg"
 
 if [ -n "${DEEN_NOTARY_PROFILE:-}" ]; then
   xcrun notarytool submit "$out/$name.dmg" --keychain-profile "$DEEN_NOTARY_PROFILE" --wait

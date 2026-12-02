@@ -1,0 +1,100 @@
+name: Release macOS
+
+# Builds the universal macOS app from a tag and attaches it to the release. The content pack is NOT
+# built here: its signing key never touches CI (docs/releasing.md). It is signed offline and published
+# first as a release named `packs-<pack version>`, whose assets this workflow downloads.
+#
+# Secrets (Settings, Secrets and variables, Actions):
+#   FEEEF_UI_TOKEN        read-only token for the private github.com/feeefapp/ui (required)
+#   MACOS_CERT_P12_B64    Developer ID Application certificate with its private key, base64 of the .p12
+#   MACOS_CERT_PASSWORD   the .p12 password
+#   APPLE_ID, APPLE_TEAM_ID, APPLE_APP_PASSWORD   notarization (optional; without them the DMG is signed only)
+# Without the certificate the app is signed ad hoc and macOS will refuse it until the person removes the
+# quarantine flag; use that only to check the build.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to attach the build to (for example v0.1.0)
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-macos
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build, sign and upload
+    runs-on: macos-15
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+      FEEEF_UI_TOKEN: ${{ secrets.FEEEF_UI_TOKEN }}
+      CERT_B64: ${{ secrets.MACOS_CERT_P12_B64 }}
+      CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: The kit token is required
+        run: |
+          if [ -z "$FEEEF_UI_TOKEN" ]; then echo "::error::FEEEF_UI_TOKEN is not set; the private feeef_ui kit cannot be fetched"; exit 1; fi
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - run: rustup show
+      - run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.0"
+          channel: stable
+          cache: true
+      - run: git config --global url."https://x-access-token:${FEEEF_UI_TOKEN}@github.com/feeefapp/".insteadOf "https://github.com/feeefapp/"
+
+      - name: Download the signed content pack
+        run: |
+          version=$(python3 -c "import json;print(json.load(open('data/packs.json'))['base']['version'])")
+          mkdir -p "$RUNNER_TEMP/pack"
+          gh release download "packs-$version" --pattern base.db.zst --pattern manifest.json --pattern manifest.sig --dir "$RUNNER_TEMP/pack"
+          ls -la "$RUNNER_TEMP/pack"
+
+      - name: Import the signing certificate
+        run: |
+          if [ -z "$CERT_B64" ]; then
+            echo "::warning::MACOS_CERT_P12_B64 not set; signing ad hoc"
+            echo "DEEN_SIGN_IDENTITY=-" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          kc="$RUNNER_TEMP/build.keychain-db"
+          pw=$(uuidgen)
+          echo "$CERT_B64" | base64 -d > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$pw" "$kc"
+          security set-keychain-settings -lut 21600 "$kc"
+          security unlock-keychain -p "$pw" "$kc"
+          security import "$RUNNER_TEMP/cert.p12" -k "$kc" -P "$CERT_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$pw" "$kc"
+          security list-keychains -d user -s "$kc" login.keychain-db
+          rm "$RUNNER_TEMP/cert.p12"
+          if [ -n "$APPLE_ID" ] && [ -n "$APPLE_APP_PASSWORD" ]; then
+            xcrun notarytool store-credentials ci --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" --keychain "$kc"
+            echo "DEEN_NOTARY_PROFILE=ci" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Apple notarization secrets not set; the DMG is signed but not notarized"
+          fi
+
+      - name: Build, sign, package
+        run: |
+          cd app && flutter pub get && cd ..
+          scripts/release-macos.sh "$RUNNER_TEMP/pack"
+
+      - name: Attach to the release
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "macOS build of $TAG." --prerelease
+          gh release upload "$TAG" out/release/*.dmg out/release/*.zip out/release/SHA256SUMS.txt --clobber

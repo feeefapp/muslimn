@@ -24,9 +24,8 @@ cargo run -p deen-packer -- keygen --out release-2026.key    # writes the secret
 
 - Store at least two encrypted copies in separate places (maintainers' hardware tokens or an encrypted
   offline drive). Record who holds each copy in a private maintainers' note, not in the repo.
-- Add the **public** key and key id to `core/deen-pack/release_keys.json` (to be created with the app crate in
-  phase 2) and ship it in the app. The app trusts a set of keys, so a new key is added in one app release and
-  the old one retired in a later one.
+- Add the **public** key and key id to `core/deen-pack/release_keys.json` and ship it in the app. The app
+  trusts a set of keys, so a new key is added in one app release and the old one retired in a later one.
 - Rotation: generate a new key, ship an app version trusting both, sign new packs with the new key, retire
   the old key after the supported app versions have moved on. A suspected leak means: stop signing, ship an
   app trusting only the new key, republish packs.
@@ -49,6 +48,28 @@ cargo run -p deen-packer -- keygen --out release-2026.key    # writes the secret
 6. Bump the pack `version` in `data/packs.json` (`YYYY.MM.N`) *before* building; the installer refuses to
    install an older version over a newer one.
 
+## Releasing the macOS app
+
+The app trusts only the public keys in `core/deen-pack/release_keys.json`, passed to the build as
+`--dart-define=DEEN_PACK_KEYS` by the script. Release 0.1.0 trusts `release-2026`, a first key made on the
+maintainer's own Mac (its secret is in `~/.deen/`, outside the repository). Moving it to an offline machine
+or a hardware token, and the two-maintainer reproducible build above, are still to do; until then treat the
+key as a first key and rotate it as described in the ceremony.
+
+1. Build and verify the pack as above, then publish `base.db.zst`, `manifest.json` and `manifest.sig` as a
+   release named `packs-<pack version>` (for example `packs-2026.12.0`): that is the content host for now,
+   and the workflow below reads it.
+2. `scripts/release-macos.sh <pack dir>` builds the universal app, signs it with the Developer ID in the
+   keychain, and writes the DMG, a zip, the pack files and `SHA256SUMS.txt` to `out/release/`. It puts the
+   dev-signed pack that local runs bundle back afterwards.
+3. Notarize: store credentials once (`xcrun notarytool store-credentials <profile>`) and run the script with
+   `DEEN_NOTARY_PROFILE=<profile>`. Without it the DMG is signed only and macOS asks on the first open.
+4. Tag `vX.Y.Z`, create the release and upload `out/release/*` (the pack assets belong to the `packs-` release).
+
+`.github/workflows/release-macos.yml` does steps 2 to 4 on a tag. It needs the secrets listed at its top
+(`FEEEF_UI_TOKEN` for the private kit, the Developer ID certificate, optionally the notarization credentials).
+It never signs a pack: the signing key stays out of CI.
+
 ## What a release must show to users
 
 The attribution lines of every included dataset, the Tanzil notice, the license of each pack, and the pack
@@ -58,4 +79,5 @@ version. These come from the manifest; the app renders them.
 
 - Choose and document where release packs are hosted (a plain object store plus a CDN is enough; no server
   logic is needed).
-- Create `release_keys.json` and the offline signing helper once the app crate exists.
+- The offline signing helper (today `deen-packer build-base --key-file` does it on whichever machine holds the key).
+- Notarize the macOS DMG and make CI do it.

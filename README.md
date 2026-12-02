@@ -1,12 +1,56 @@
-# مسلمٌ (Deen)
+# مسلمٌ (Muslimn)
 
-The app is called **مسلمٌ** ("a Muslim", written with tanwin; its mark is the letter مٌ). The repository, packages and crates keep the working name `deen`.
+[![CI](https://github.com/feeefapp/muslimn/actions/workflows/ci.yml/badge.svg)](https://github.com/feeefapp/muslimn/actions/workflows/ci.yml)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 
-An open-source, **offline-first** Quran, Hadith and Tafsir app with prayer times, qibla and the nearest
-mosque. It follows the Qur'an and the Sunnah of the Prophet ﷺ as understood by the Salaf, and it works with
-no network at all once its content is on the device.
+An open-source, **offline-first** Quran, prayer times and qibla app, in Arabic, French and English. It
+follows the Qur'an and the Sunnah of the Prophet ﷺ as understood by the Salaf, and once its content is on
+the device it works with no network at all.
 
-> **Status: phase 2, the app is built and under test.** The Rust core, the content-pack format and the Quran base pack are done; the Flutter app (Quran reader and search, prayer times with reminders, Hijri date, qibla with a live compass, settings, ar/fr/en, light and dark) builds on macOS and Android. iOS, audio and a public release are still open. See [Roadmap](#roadmap) and [screenshots](docs/screenshots/README.md).
+<p align="center">
+  <img src="docs/screenshots/hero-phones.png" alt="Today with the next prayer over a sunset minaret, the same screen at night in Arabic, the Quran reader, and the qibla compass" width="900">
+</p>
+
+The app is called **مسلمٌ** ("a Muslim", written with tanwin; its mark is the letter مٌ). The repository is
+`muslimn`; the packages and crates keep the working name `deen`.
+
+## Download
+
+**macOS (12 or later, Apple silicon and Intel):** get the latest DMG from
+[Releases](https://github.com/feeefapp/muslimn/releases/latest), open it and drag the app to Applications.
+
+> The first builds are signed with a Developer ID but **not yet notarized**, so macOS asks before the first
+> open: right-click the app and choose **Open**, or allow it under *System Settings, Privacy & Security,
+> Open Anyway*. Check the download against `SHA256SUMS.txt` on the release page.
+
+Android and iOS projects are in the repository; build them from source for now (see
+[Build from source](#build-from-source)). There is no store release yet.
+
+## What it does
+
+- **Quran.** 114 surahs, 6,236 ayat in the Uthmani script with juz, hizb, mushaf page and sajdah data, a
+  reader (by page or by surah) with adjustable text size, bookmarks, and Arabic full-text search that finds
+  results in well under 50 ms.
+- **Prayer times.** 12 calculation methods (including the Algerian Ministry of Religious Affairs), Standard
+  or Hanafi asr, high-latitude rules, the Hijri date, and reminders that fire on the minute, even when the app
+  is closed. Matches [adhan](https://github.com/batoulapps/adhan-js) to the second on 280 reference vectors.
+- **Qibla.** A live compass using the magnetic declination from WMM2025, with the distance to the Kaaba.
+- **A look of its own.** A photograph that follows the prayer phase (dawn to night) fades into the page, thin
+  type (Deen Sans, Amiri Quran) and a hairline icon set, in light and dark.
+- **On the Mac, in the menu bar.** The next prayer and the time left sit beside the مٌ icon; a click opens a
+  panel with the day's times, drawn by the same Flutter code. It can open at login (quietly, straight into the
+  menu bar) and can hide its Dock icon. See [docs/menu-bar.md](docs/menu-bar.md).
+- **No account needed.** Signing in with a Feeef account is optional and never gates a feature
+  ([docs/identity.md](docs/identity.md)).
+
+<p align="center">
+  <img src="docs/screenshots/hero-macos.png" alt="The macOS menu bar panel in English and light, and in Arabic and dark" width="560">
+</p>
+
+More screens, in all three languages and both themes, are in the [screenshot gallery](docs/screenshots/README.md).
+
+Not built yet: Hadith and Tafsir packs, translations, audio, mosque finder, an assistant. See the
+[roadmap](#roadmap).
 
 ## Principles
 
@@ -14,43 +58,17 @@ no network at all once its content is on the device.
    runs from files on the device. Network is only for downloading content and optional sync, never required
    to open the app.
 2. **Content you can trust.** Text is shipped verbatim from sources whose license allows it, pinned by hash,
-   and checked against known counts on every build. Every pack is signed. See
-   [docs/data-licenses.md](docs/data-licenses.md).
-3. **Small and fast.** The Quran base pack is 0.7 MB to download and opens in milliseconds. Search takes
-   well under 50 ms. No server is needed for any of it.
+   and checked against known counts on every build. Every pack is signed with a release key the app trusts.
+   See [docs/data-licenses.md](docs/data-licenses.md).
+3. **Small and fast.** The Quran base pack is 0.7 MB to download and opens in milliseconds. No server is
+   needed for any of it.
 4. **One core, many shells.** All logic lives in pure Rust (`deen-core`) that compiles for mobile, desktop
-   and WebAssembly. UI shells stay thin.
-5. **No account needed.** Signing in with a Feeef account is optional and never gates a feature
-   ([docs/identity.md](docs/identity.md)).
-6. **Honest about uncertainty.** Where a ruling, a calculation or a data source is unverified we say so in
+   and WebAssembly. The Flutter app is a thin shell over it through a two-function C ABI
+   ([docs/bridge.md](docs/bridge.md)).
+5. **Honest about uncertainty.** Where a ruling, a calculation or a data source is unverified we say so in
    the code, the docs and the UI. Nothing here is a fatwa.
 
-## What works today
-
-| Area | State |
-|---|---|
-| Prayer times | 12 calculation methods (including Algeria), Standard/Hanafi asr, high-latitude rules, rounding, sunnah times. Matches [adhan](https://github.com/batoulapps/adhan-js) to the second on 280 vectors ([conformance/](conformance)). |
-| Qibla | Great-circle bearing and distance to the Kaaba; magnetic declination from the WMM2025 model, checked against NOAA's own test values. |
-| Quran base pack | 114 surahs, 6,236 ayat with juz, hizb quarter, mushaf page and sajdah data; Arabic full-text search; signed, reproducible, verified on install. |
-| Packer | `deen-packer` fetches pinned sources, enforces the license gate and integrity checks, builds and signs packs. |
-| Design | Hairline icon set (70 icons, 8 KB) and thin type (Deen Sans, Amiri Quran) in [design/](design). |
-
-Not built yet: Hadith and Tafsir packs, translations, audio, mosque finder, the AI assistant. The app is built
-for macOS; iOS and Android projects are next. They are planned in [docs/roadmap.md](docs/roadmap.md).
-
-## Repository layout
-
-| Path | What |
-|---|---|
-| `core/deen-core` | Pure computation, no I/O: prayer times, qibla, calendar, magnetic model, Arabic text normalization. |
-| `core/deen-pack` | The pack format: SQLite schema, manifest, ed25519 signing, search, atomic install. |
-| `packer` | `deen-packer` CLI that builds packs from `data/sources.json`. |
-| `data` | Source registry (`sources.json` + schema), pack recipes. Raw downloads go in `data/raw` (git-ignored). |
-| `conformance` | Reference vectors from independent implementations and the tools that generate them. |
-| `design` | Fonts, icon font, tokens, specimen. |
-| `docs` | Architecture, decision records, data licenses, identity, releasing. |
-
-## Quick start
+## Build from source
 
 You need the Rust toolchain pinned in `rust-toolchain.toml` (rustup installs it on first use).
 
@@ -60,19 +78,43 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo deny check                  # licenses, advisories, bans
 ```
 
-Build the Quran base pack from the pinned sources:
+Build and verify the Quran base pack from the pinned sources (the Tanzil text must be placed by hand, its
+terms ask you to accept them first; see [CONTRIBUTING.md](CONTRIBUTING.md)):
 
 ```bash
-cargo run -p deen-packer -- check-sources          # license report
-cargo run -p deen-packer -- fetch                  # verify / download raw data (see CONTRIBUTING)
-cargo run -p deen-packer -- build-base --dev-key --out out/base
-cargo run -p deen-packer -- verify --dev-key out/base
+cargo run -p deen-packer -- fetch                  # verify / download raw data
+make app-pack                                      # dev-signed pack, bundled for local runs only
 ```
 
-`--dev-key` signs with a **public** development key; such packs are for testing only. Release packs are
-signed offline ([docs/releasing.md](docs/releasing.md)).
+Run the app (Flutter 3.50):
 
-`make help` lists the same commands as short targets.
+```bash
+cd app && flutter pub get && flutter run -d macos
+```
+
+The UI kit [`feeef_ui`](https://github.com/feeefapp/ui) is a private repository for now
+([ADR 0007](docs/adr/0007-feeef-ui-kit.md)), so building the **Flutter app** needs read access to it. The Rust
+core, the packer and the conformance tests build for everyone. `make help` lists the short targets.
+
+Debug builds trust a **public** development key, so a pack made with `--dev-key` runs only there. Release
+builds trust the keys in [`core/deen-pack/release_keys.json`](core/deen-pack/release_keys.json) and nothing
+else; release packs are signed offline ([docs/releasing.md](docs/releasing.md)). To make the macOS release
+(universal app, Developer ID, DMG): `scripts/release-macos.sh <signed-pack-dir>`.
+
+## Repository layout
+
+| Path | What |
+|---|---|
+| `app` | The Flutter app: macOS (with the menu bar panel), Android, iOS. Screens, reminders, the bridge to the core. |
+| `core/deen-core` | Pure computation, no I/O: prayer times, qibla, calendar, magnetic model, Arabic text normalization. |
+| `core/deen-pack` | The pack format: SQLite schema, manifest, ed25519 signing, search, atomic install. |
+| `core/deen-bridge` | The C ABI the Flutter app calls (JSON-RPC over two functions). |
+| `packer` | `deen-packer` CLI that builds packs from `data/sources.json`. |
+| `data` | Source registry (`sources.json` + schema), pack recipes. Raw downloads go in `data/raw` (git-ignored). |
+| `conformance` | Reference vectors from independent implementations and the tools that generate them. |
+| `design` | Fonts, icon font, app icon, tokens, specimen. |
+| `scripts` | Release tooling. |
+| `docs` | Architecture, decision records, data licenses, identity, releasing, screenshots. |
 
 ## Roadmap
 
@@ -80,7 +122,7 @@ signed offline ([docs/releasing.md](docs/releasing.md)).
 |---|---|---|
 | 0 | Sources and licenses | done |
 | 1 | `deen-core` (prayer, qibla), pack format and packer, Quran base pack, conformance vectors | done |
-| 2 | App v1: Quran text and audio, prayer times and adhan, qibla, ar/fr/en | next |
+| 2 | App v1: Quran text, prayer times and reminders, qibla, ar/fr/en | built; macOS preview released, Android runs on an emulator, iOS unbuilt, audio open |
 | 3 | Hadith and Tafsir packs | |
 | 4 | MCP server | |
 | 5 | AI chat with citations | |
@@ -101,4 +143,5 @@ problems as described in [SECURITY.md](SECURITY.md). Everyone taking part follow
 Code: [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option. **Content and fonts keep their own
 licenses**; they are listed in [THIRD_PARTY.md](THIRD_PARTY.md) and
 [docs/data-licenses.md](docs/data-licenses.md). In particular the Quran text is distributed verbatim under
-the Tanzil terms and must not be modified.
+the Tanzil terms and must not be modified. The photographs on the Today screen are from Unsplash and are
+credited in the app's About screen.
