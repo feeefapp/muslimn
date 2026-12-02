@@ -114,5 +114,5 @@ jobs:
 
       - name: Attach to the release
         run: |
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "macOS build of $TAG." --prerelease
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "macOS build of $TAG."
           gh release upload "$TAG" out/release/*.dmg out/release/*.zip out/release/SHA256SUMS.txt --clobber

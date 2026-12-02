@@ -54,7 +54,9 @@ jobs:
           version: 9.12.2
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          # Exact patch version: the vectors carry local times from the bundled ICU time zone data
+          # (Africa/Casablanca differs between Node 22 patch releases), so a floating 22 is not stable.
+          node-version: 22.22.2
       - run: make conformance
 
   design:
