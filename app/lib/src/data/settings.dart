@@ -7,6 +7,15 @@ import 'models.dart';
 
 enum ThemeChoice { system, light, dark }
 
+/// The five obligatory prayers, reminded about unless the person turns one off.
+const defaultReminderPrayers = {
+  Prayer.fajr,
+  Prayer.dhuhr,
+  Prayer.asr,
+  Prayer.maghrib,
+  Prayer.isha,
+};
+
 /// The user's choices, saved on the device. Reading is synchronous after [load]; every change
 /// saves in the background and notifies listeners.
 class Settings extends ChangeNotifier {
@@ -34,10 +43,14 @@ class Settings extends ChangeNotifier {
   String?
   _method; // null: Algeria for Algerian places, else Muslim World League
   bool _hanafiAsr = false;
+  int _hijriAdjust = 0;
   Place? _place;
   int _quranSize = 1;
   bool _readerByVerse = false;
   bool _onboarded = false;
+  bool _remindersOn = false;
+  Set<Prayer> _reminderPrayers = {...defaultReminderPrayers};
+  int _reminderLead = 0;
   Profile? _profile;
   final Set<String> _bookmarks = {};
   String? _lastRead;
@@ -48,12 +61,25 @@ class Settings extends ChangeNotifier {
   bool get arabicIndicDigits => _arabicIndicDigits;
   bool get use24h => _use24h;
   bool get hanafiAsr => _hanafiAsr;
+
+  /// Days (-2 to 2) added to the calculated Hijri date to match the country's announcement.
+  int get hijriAdjust => _hijriAdjust;
   Place? get place => _place;
   int get quranSize => _quranSize;
 
   /// Reader layout: false flows the text like a mushaf page, true shows one ayah per block.
   bool get readerByVerse => _readerByVerse;
   bool get onboarded => _onboarded;
+
+  /// Whether prayer reminders are on. Off until the person turns them on, which is also when the
+  /// system asks for notification permission.
+  bool get remindersOn => _remindersOn;
+
+  /// The prayers to remind about (sunrise is offered but off by default).
+  Set<Prayer> get reminderPrayers => Set.unmodifiable(_reminderPrayers);
+
+  /// Minutes before the prayer time; 0 reminds at the time.
+  int get reminderLead => _reminderLead;
   Profile? get profile => _profile;
   Set<String> get bookmarks => Set.unmodifiable(_bookmarks);
 
@@ -76,9 +102,18 @@ class Settings extends ChangeNotifier {
     _use24h = _prefs.getBool('use24h') ?? true;
     _method = _prefs.getString('method');
     _hanafiAsr = _prefs.getBool('hanafiAsr') ?? false;
+    _hijriAdjust = (_prefs.getInt('hijriAdjust') ?? 0).clamp(-2, 2);
     _quranSize = (_prefs.getInt('quranSize') ?? 1).clamp(0, 3);
     _readerByVerse = _prefs.getBool('readerByVerse') ?? false;
     _onboarded = _prefs.getBool('onboarded') ?? false;
+    _remindersOn = _prefs.getBool('remindersOn') ?? false;
+    final stored = _prefs.getStringList('reminderPrayers');
+    if (stored != null) {
+      _reminderPrayers = {
+        for (final name in stored) ?Prayer.values.asNameMap()[name],
+      };
+    }
+    _reminderLead = _prefs.getInt('reminderLead') ?? 0;
     _lastRead = _prefs.getString('lastRead');
     _bookmarks
       ..clear()
@@ -137,6 +172,11 @@ class Settings extends ChangeNotifier {
     return _save(() => _prefs.setBool('hanafiAsr', v));
   }
 
+  Future<void> setHijriAdjust(int days) {
+    _hijriAdjust = days.clamp(-2, 2);
+    return _save(() => _prefs.setInt('hijriAdjust', _hijriAdjust));
+  }
+
   Future<void> setPlace(Place v) {
     _place = v;
     return _save(() => _prefs.setString('place', jsonEncode(v.toJson())));
@@ -150,6 +190,26 @@ class Settings extends ChangeNotifier {
   Future<void> setReaderByVerse(bool v) {
     _readerByVerse = v;
     return _save(() => _prefs.setBool('readerByVerse', v));
+  }
+
+  Future<void> setRemindersOn(bool v) {
+    _remindersOn = v;
+    return _save(() => _prefs.setBool('remindersOn', v));
+  }
+
+  Future<void> setReminderPrayer(Prayer p, {required bool on}) {
+    on ? _reminderPrayers.add(p) : _reminderPrayers.remove(p);
+    return _save(
+      () => _prefs.setStringList('reminderPrayers', [
+        for (final x in Prayer.values)
+          if (_reminderPrayers.contains(x)) x.name,
+      ]),
+    );
+  }
+
+  Future<void> setReminderLead(int minutes) {
+    _reminderLead = minutes;
+    return _save(() => _prefs.setInt('reminderLead', minutes));
   }
 
   Future<void> completeOnboarding() {

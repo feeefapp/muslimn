@@ -361,5 +361,58 @@
   "timeFormatTitle": "Clock",
   "readerStyle": "Reading style",
   "codeLicenseLine": "Code: MIT or Apache 2.0, your choice",
-  "licenseVerbatim": "verbatim copies only"
+  "licenseVerbatim": "verbatim copies only",
+  "remindersTitle": "Reminders",
+  "remindersSwitch": "Prayer reminders",
+  "remindersHint": "A notification for each prayer you choose. Deen schedules them on this device and sends nothing anywhere.",
+  "remindersDenied": "Notifications are off for Deen. Turn them on in your device settings.",
+  "remindersWhich": "Remind me of",
+  "remindersWhen": "When",
+  "reminderAtTime": "At prayer time",
+  "reminderMinutesBefore": "{minutes} min before",
+  "@reminderMinutesBefore": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderBodyAt": "It is time for {prayer} in {place}.",
+  "@reminderBodyAt": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBodyBefore": "{prayer} starts in {minutes} min · {place}",
+  "@reminderBodyBefore": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "remindersOff": "Off",
+  "remindersCount": "{count, plural, one{1 prayer} other{{count} prayers}}",
+  "@remindersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hijriTitle": "Hijri date",
+  "hijriYearSuffix": "AH",
+  "hijriAdjustFooter": "Worked out by rule, so it can differ by a day from your country’s announcement. Shift it here to match.",
+  "hijriDayShift": "Shift by days"
 }

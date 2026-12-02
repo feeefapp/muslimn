@@ -34,8 +34,8 @@ no network at all once its content is on the device.
 | Packer | `deen-packer` fetches pinned sources, enforces the license gate and integrity checks, builds and signs packs. |
 | Design | Hairline icon set (70 icons, 8 KB) and thin type (Deen Sans, Amiri Quran) in [design/](design). |
 
-Not built yet: the app, Hadith and Tafsir packs, translations, audio, mosque finder, notifications, the AI
-assistant. They are planned in [docs/roadmap.md](docs/roadmap.md).
+Not built yet: Hadith and Tafsir packs, translations, audio, mosque finder, the AI assistant. The app is built
+for macOS; iOS and Android projects are next. They are planned in [docs/roadmap.md](docs/roadmap.md).
 
 ## Repository layout
 

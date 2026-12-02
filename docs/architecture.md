@@ -32,7 +32,7 @@ operating system; shells and the pack crate do that and hand the core plain valu
 | `deen-packer` | CLI that turns pinned raw datasets into signed packs | files, network (downloads only) | Enforces the license gate and the integrity checks. Never shipped in an app. |
 | `deen-bridge` | The C ABI for UI shells: one JSON request in, one JSON answer out | holds open packs and trusted keys | The only crate allowed `unsafe` (pointer handling in `ffi.rs`), so the rest stays `forbid(unsafe_code)`. Protocol in [bridge.md](bridge.md). |
 
-Planned, not built: `deen-wasm` and a notification planner (pure, in `deen-core`). The split and its reasons
+Planned, not built: `deen-wasm`. (The reminder planner turned out to live in the app, which owns the platform's notification API: [notifications.md](notifications.md).) The split and its reasons
 are in [ADR 0001](adr/0001-crate-split.md).
 
 ## The app

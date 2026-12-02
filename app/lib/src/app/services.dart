@@ -6,6 +6,7 @@ import '../data/prayer_service.dart';
 import '../data/quran_repository.dart';
 import '../data/settings.dart';
 import '../engine/engine.dart';
+import '../notify/coordinator.dart';
 
 /// Everything the screens read, built once at launch and handed down the tree.
 class Services {
@@ -17,6 +18,7 @@ class Services {
     required this.settings,
     required this.auth,
     required this.now,
+    required this.reminders,
     this.headings,
   });
 
@@ -27,12 +29,14 @@ class Services {
   final Settings settings;
   final FeeefAuth auth;
 
+  /// Prayer reminders: schedules notifications from the settings.
+  final ReminderCoordinator reminders;
+
   /// The clock. Tests and screenshots pin it.
   final DateTime Function() now;
 
-  /// The device's compass heading in degrees clockwise from true north, when the platform has
-  /// a sensor and the app has an implementation for it. Null means the qibla screen shows its
-  /// static dial.
+  /// The device's compass heading in degrees clockwise from magnetic north, when the platform
+  /// has a rotation sensor. Null means the qibla screen shows its static dial.
   final Stream<double>? headings;
 }
 

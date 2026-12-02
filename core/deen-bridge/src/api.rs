@@ -3,6 +3,7 @@
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::PathBuf;
 
+use deen_core::hijri::HijriDate;
 use deen_core::prayer::{self, Method, Params};
 use deen_core::{Coordinates, Date, magnetic, qibla, text};
 use deen_pack::quran::AyahRange;
@@ -68,6 +69,7 @@ fn run(request_json: &str) -> Reply {
         "prayer.methods" => Ok(prayer_methods()),
         "prayer.times" => prayer_times(&params),
         "qibla.compute" => qibla_compute(&params),
+        "hijri.from_gregorian" => hijri_from_gregorian(&params),
         "text.normalize" => {
             let input: String = field(&params, "text")?;
             Ok(json!(text::normalize_arabic(&input)))
@@ -267,6 +269,20 @@ fn prayer_times(params: &Value) -> Reply {
         "today": today,
         "tomorrow": tomorrow,
         "sunnah": prayer::sunnah_times(&today, &tomorrow),
+    }))
+}
+
+/// The tabular Islamic civil date of a Gregorian date, moved by `adjust` days (0 by default).
+/// `basis` says what the answer is, so callers never present it as an official date.
+fn hijri_from_gregorian(params: &Value) -> Reply {
+    let day = date(params)?;
+    let adjust: i32 = opt(params, "adjust")?.unwrap_or(0);
+    let h = HijriDate::from_gregorian(day, adjust)?;
+    Ok(json!({
+        "year": h.year(),
+        "month": h.month(),
+        "day": h.day(),
+        "basis": "tabular_civil",
     }))
 }
 

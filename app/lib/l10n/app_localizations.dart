@@ -1094,6 +1094,102 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'verbatim copies only'**
   String get licenseVerbatim;
+
+  /// No description provided for @remindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get remindersTitle;
+
+  /// No description provided for @remindersSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer reminders'**
+  String get remindersSwitch;
+
+  /// No description provided for @remindersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A notification for each prayer you choose. Deen schedules them on this device and sends nothing anywhere.'**
+  String get remindersHint;
+
+  /// No description provided for @remindersDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for Deen. Turn them on in your device settings.'**
+  String get remindersDenied;
+
+  /// No description provided for @remindersWhich.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me of'**
+  String get remindersWhich;
+
+  /// No description provided for @remindersWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get remindersWhen;
+
+  /// No description provided for @reminderAtTime.
+  ///
+  /// In en, this message translates to:
+  /// **'At prayer time'**
+  String get reminderAtTime;
+
+  /// No description provided for @reminderMinutesBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min before'**
+  String reminderMinutesBefore(int minutes);
+
+  /// No description provided for @reminderBodyAt.
+  ///
+  /// In en, this message translates to:
+  /// **'It is time for {prayer} in {place}.'**
+  String reminderBodyAt(String prayer, String place);
+
+  /// No description provided for @reminderBodyBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{prayer} starts in {minutes} min · {place}'**
+  String reminderBodyBefore(String prayer, int minutes, String place);
+
+  /// No description provided for @remindersOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get remindersOff;
+
+  /// No description provided for @remindersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 prayer} other{{count} prayers}}'**
+  String remindersCount(int count);
+
+  /// No description provided for @hijriTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri date'**
+  String get hijriTitle;
+
+  /// No description provided for @hijriYearSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'AH'**
+  String get hijriYearSuffix;
+
+  /// No description provided for @hijriAdjustFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Worked out by rule, so it can differ by a day from your country’s announcement. Shift it here to match.'**
+  String get hijriAdjustFooter;
+
+  /// No description provided for @hijriDayShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift by days'**
+  String get hijriDayShift;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

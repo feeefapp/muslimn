@@ -583,4 +583,69 @@ class L10nFr extends L10n {
 
   @override
   String get licenseVerbatim => 'copies conformes uniquement';
+
+  @override
+  String get remindersTitle => 'Rappels';
+
+  @override
+  String get remindersSwitch => 'Rappels de prière';
+
+  @override
+  String get remindersHint =>
+      'Une notification pour chaque prière choisie. Deen les programme sur cet appareil et n’envoie rien nulle part.';
+
+  @override
+  String get remindersDenied =>
+      'Les notifications sont désactivées pour Deen. Activez-les dans les réglages de l’appareil.';
+
+  @override
+  String get remindersWhich => 'Me rappeler';
+
+  @override
+  String get remindersWhen => 'Quand';
+
+  @override
+  String get reminderAtTime => 'À l’heure de la prière';
+
+  @override
+  String reminderMinutesBefore(int minutes) {
+    return '$minutes min avant';
+  }
+
+  @override
+  String reminderBodyAt(String prayer, String place) {
+    return 'C’est l’heure de $prayer à $place.';
+  }
+
+  @override
+  String reminderBodyBefore(String prayer, int minutes, String place) {
+    return '$prayer dans $minutes min · $place';
+  }
+
+  @override
+  String get remindersOff => 'Désactivés';
+
+  @override
+  String remindersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prières',
+      one: '1 prière',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hijriTitle => 'Date hégirienne';
+
+  @override
+  String get hijriYearSuffix => 'H';
+
+  @override
+  String get hijriAdjustFooter =>
+      'Calculée selon une règle : elle peut différer d’un jour de l’annonce officielle de votre pays. Décalez-la ici pour la faire coïncider.';
+
+  @override
+  String get hijriDayShift => 'Décalage en jours';
 }

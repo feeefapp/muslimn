@@ -27,7 +27,8 @@ dependencies:
       url: https://github.com/feeefapp/ui
       path: flutter
       ref: 8c94388ac12fbead6b7b7305ecbd1543e066d2fb
-
+  flutter_local_notifications: ^20.1.0
+  flutter_rotation_sensor: ^0.4.1
 dev_dependencies:
   flutter_test:
     sdk: flutter

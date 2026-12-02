@@ -6,6 +6,8 @@ import 'package:deen/src/app/bootstrap.dart';
 import 'package:deen/src/app/services.dart';
 import 'package:deen/src/auth/feeef_auth.dart';
 import 'package:deen/src/data/models.dart';
+import 'package:deen/src/notify/reminder.dart';
+import 'package:deen/src/notify/scheduler.dart';
 import 'package:deen/src/engine/engine.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -36,6 +38,26 @@ class FakeFeeefAuth implements FeeefAuth {
   Future<void> signOut() async {}
 }
 
+/// A notification centre that remembers what it was asked to schedule.
+class FakeScheduler implements ReminderScheduler {
+  FakeScheduler({this.grant = true});
+
+  bool grant;
+  List<Reminder> pending = [];
+
+  @override
+  Future<bool> requestPermission() async => grant;
+
+  @override
+  Future<void> replaceAll(
+    List<Reminder> reminders,
+    ReminderText Function(Reminder) text,
+  ) async => pending = reminders;
+
+  @override
+  Future<void> cancelAll() async => pending = [];
+}
+
 /// Builds real services: the real bridge, the real base pack (installed from the bundled assets
 /// into a temp directory), the real places list. Only the clock and the account are faked.
 ///
@@ -45,6 +67,8 @@ Future<Services> testServices(
   Map<String, Object> prefs = const {},
   DateTime? now,
   FeeefAuth? auth,
+  ReminderScheduler? scheduler,
+  Stream<double>? headings,
 }) async {
   final services = await tester.runAsync(() async {
     SharedPreferences.setMockInitialValues(prefs);
@@ -57,6 +81,8 @@ Future<Services> testServices(
       trust: const TrustConfig(developmentKey: true),
       prefs: await SharedPreferences.getInstance(),
       auth: auth ?? FakeFeeefAuth(),
+      scheduler: scheduler ?? FakeScheduler(),
+      headings: headings,
       now: () => now ?? algiersAfternoon,
     );
   });

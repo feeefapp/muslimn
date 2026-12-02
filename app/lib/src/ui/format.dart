@@ -99,6 +99,13 @@ extension DeenFormat on BuildContext {
     return '\u2066${deen.digits('$sign$text')}\u00B0\u2069';
   }
 
+  /// `21 Jumada al-thani 1448 AH` in the app language and the user's digits.
+  String hijriDate(HijriDate d) {
+    final months = _hijriMonths[languageCode] ?? _hijriMonths['en']!;
+    final year = deen.digits(d.year.toString());
+    return '${deen.number(d.day)} ${months[d.month - 1]} $year ${l10n.hijriYearSuffix}';
+  }
+
   /// Weekday, day and month: `Wed 2 Dec`.
   String shortDate(tz.TZDateTime d) {
     final names = _weekdaysShort[languageCode] ?? _weekdaysShort['en']!;
@@ -232,4 +239,51 @@ const _monthsShort = {
     'déc.',
   ],
   'ar': _monthsAr,
+};
+
+// The twelve Hijri months. Arabic and French follow ICU's names for the calendar; English uses
+// the common transliterations.
+const _hijriMonths = {
+  'en': [
+    'Muharram',
+    'Safar',
+    'Rabi’ al-awwal',
+    'Rabi’ al-thani',
+    'Jumada al-ula',
+    'Jumada al-thani',
+    'Rajab',
+    'Sha’ban',
+    'Ramadan',
+    'Shawwal',
+    'Dhu al-Qa’dah',
+    'Dhu al-Hijjah',
+  ],
+  'fr': [
+    'mouharram',
+    'safar',
+    'rabia al-awwal',
+    'rabia ath-thani',
+    'joumada al-oula',
+    'joumada ath-thania',
+    'rajab',
+    'chaabane',
+    'ramadan',
+    'chawwal',
+    'dhou al-qi’da',
+    'dhou al-hijja',
+  ],
+  'ar': [
+    'محرم',
+    'صفر',
+    'ربيع الأول',
+    'ربيع الآخر',
+    'جمادى الأولى',
+    'جمادى الآخرة',
+    'رجب',
+    'شعبان',
+    'رمضان',
+    'شوال',
+    'ذو القعدة',
+    'ذو الحجة',
+  ],
 };

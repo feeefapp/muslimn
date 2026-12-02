@@ -127,4 +127,18 @@ class PrayerService {
       'date': _dateKey(tz.TZDateTime.from(now, tz.getLocation(place.timezone))),
     }) as Map<String, dynamic>,
   );
+
+  /// The Hijri date of the civil day [date] (`YYYY-MM-DD`), moved by [adjust] days.
+  HijriDate hijri(String date, {int adjust = 0}) => HijriDate.fromJson(
+    _engine.call('hijri.from_gregorian', {
+      'date': date,
+      if (adjust != 0) 'adjust': adjust,
+    }) as Map<String, dynamic>,
+  );
+
+  /// The Hijri date of the civil day at [place] that contains [now].
+  HijriDate hijriOn(Place place, DateTime now, {int adjust = 0}) => hijri(
+    _dateKey(tz.TZDateTime.from(now, tz.getLocation(place.timezone))),
+    adjust: adjust,
+  );
 }

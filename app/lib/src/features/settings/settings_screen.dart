@@ -11,6 +11,7 @@ import '../../ui/theme.dart';
 import '../quran/text_size.dart';
 import 'about_screen.dart';
 import 'prayer_settings_screen.dart';
+import 'reminders_screen.dart';
 
 /// The fourth tab: account, language and look, prayer, reading, About.
 class SettingsScreen extends StatefulWidget {
@@ -135,6 +136,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     subtitle: Text(context.methodName(settings.method)),
                     chevron: true,
                     onClick: () => context.push(const PrayerSettingsScreen()),
+                  ),
+                  ui.ListRow(
+                    leading: const Icon(DeenIcons.bell),
+                    title: Text(l10n.remindersTitle),
+                    trailing: Text(
+                      settings.remindersOn
+                          ? l10n.remindersCount(settings.reminderPrayers.length)
+                          : l10n.remindersOff,
+                    ),
+                    chevron: true,
+                    onClick: () => context.push(const RemindersScreen()),
                   ),
                 ],
               ),

@@ -315,3 +315,32 @@ class Qibla {
   /// The bearing a magnetic compass should point at.
   double get magneticBearing => (bearing - declination) % 360;
 }
+
+/// A date in the Hijri calendar as the core's tabular civil rule gives it. A rule, not an
+/// announcement: a country may start a month a day earlier or later.
+@immutable
+class HijriDate {
+  const HijriDate({required this.year, required this.month, required this.day});
+
+  factory HijriDate.fromJson(Map<String, dynamic> j) => HijriDate(
+    year: j['year'] as int,
+    month: j['month'] as int,
+    day: j['day'] as int,
+  );
+
+  final int year;
+
+  /// 1 (Muharram) to 12 (Dhu al-Hijjah).
+  final int month;
+  final int day;
+
+  @override
+  bool operator ==(Object other) =>
+      other is HijriDate &&
+      other.year == year &&
+      other.month == month &&
+      other.day == day;
+
+  @override
+  int get hashCode => Object.hash(year, month, day);
+}

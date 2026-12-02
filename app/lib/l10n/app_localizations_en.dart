@@ -583,4 +583,69 @@ class L10nEn extends L10n {
 
   @override
   String get licenseVerbatim => 'verbatim copies only';
+
+  @override
+  String get remindersTitle => 'Reminders';
+
+  @override
+  String get remindersSwitch => 'Prayer reminders';
+
+  @override
+  String get remindersHint =>
+      'A notification for each prayer you choose. Deen schedules them on this device and sends nothing anywhere.';
+
+  @override
+  String get remindersDenied =>
+      'Notifications are off for Deen. Turn them on in your device settings.';
+
+  @override
+  String get remindersWhich => 'Remind me of';
+
+  @override
+  String get remindersWhen => 'When';
+
+  @override
+  String get reminderAtTime => 'At prayer time';
+
+  @override
+  String reminderMinutesBefore(int minutes) {
+    return '$minutes min before';
+  }
+
+  @override
+  String reminderBodyAt(String prayer, String place) {
+    return 'It is time for $prayer in $place.';
+  }
+
+  @override
+  String reminderBodyBefore(String prayer, int minutes, String place) {
+    return '$prayer starts in $minutes min · $place';
+  }
+
+  @override
+  String get remindersOff => 'Off';
+
+  @override
+  String remindersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prayers',
+      one: '1 prayer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hijriTitle => 'Hijri date';
+
+  @override
+  String get hijriYearSuffix => 'AH';
+
+  @override
+  String get hijriAdjustFooter =>
+      'Worked out by rule, so it can differ by a day from your country’s announcement. Shift it here to match.';
+
+  @override
+  String get hijriDayShift => 'Shift by days';
 }

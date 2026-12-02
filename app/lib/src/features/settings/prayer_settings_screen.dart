@@ -1,6 +1,7 @@
 import 'package:deen_design/deen_design.dart';
 import 'package:feeef_ui/feeef_ui.dart' as ui;
 import 'package:flutter/widgets.dart';
+import 'package:timezone/timezone.dart' as tz;
 
 import '../../app/services.dart';
 import '../../data/models.dart';
@@ -92,6 +93,53 @@ class PrayerSettingsScreen extends StatelessWidget {
                           value: true,
                           label: l10n.asrHanafi,
                         ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              ui.ListSection(
+                header: Text(l10n.hijriTitle),
+                footer: Text(l10n.hijriAdjustFooter),
+                children: [
+                  if (place != null)
+                    ui.ListRow(
+                      leading: const Icon(DeenIcons.moon),
+                      title: Text(
+                        context.hijriDate(
+                          services.prayer.hijriOn(
+                            place,
+                            services.now(),
+                            adjust: settings.hijriAdjust,
+                          ),
+                        ),
+                      ),
+                      subtitle: Text(
+                        context.longDate(
+                          tz.TZDateTime.from(
+                            services.now(),
+                            tz.getLocation(place.timezone),
+                          ),
+                        ),
+                      ),
+                    ),
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: ui.SegmentedControl<int>(
+                      label: l10n.hijriDayShift,
+                      equalWidth: true,
+                      value: settings.hijriAdjust,
+                      onChange: settings.setHijriAdjust,
+                      options: [
+                        for (var d = -2; d <= 2; d++)
+                          ui.SegmentOption<int>(
+                            value: d,
+                            label: deen.digits(
+                              d == 0
+                                  ? '0'
+                                  : '${d < 0 ? '\u2212' : '+'}${d.abs()}',
+                            ),
+                          ),
                       ],
                     ),
                   ),

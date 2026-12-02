@@ -4,7 +4,8 @@
   "type": "module",
   "description": "Generators for the cross-language test vectors in ../. Not shipped.",
   "scripts": {
-    "gen:prayer": "TZ=UTC node gen-prayer-vectors.mjs"
+    "gen:prayer": "TZ=UTC node gen-prayer-vectors.mjs",
+    "gen:hijri": "node gen-hijri-vectors.mjs"
   },
   "devDependencies": {
     "adhan": "4.4.6"

@@ -587,4 +587,72 @@ class L10nAr extends L10n {
 
   @override
   String get licenseVerbatim => 'نسخ حرفية فقط';
+
+  @override
+  String get remindersTitle => 'التذكيرات';
+
+  @override
+  String get remindersSwitch => 'تذكيرات الصلاة';
+
+  @override
+  String get remindersHint =>
+      'إشعار لكل صلاة تختارها. يجدولها «دين» على هذا الجهاز ولا يرسل شيئًا إلى أي مكان.';
+
+  @override
+  String get remindersDenied =>
+      'الإشعارات متوقفة لتطبيق «دين». فعّلها من إعدادات الجهاز.';
+
+  @override
+  String get remindersWhich => 'ذكّرني بـ';
+
+  @override
+  String get remindersWhen => 'التوقيت';
+
+  @override
+  String get reminderAtTime => 'عند دخول الوقت';
+
+  @override
+  String reminderMinutesBefore(int minutes) {
+    return 'قبل $minutes دقيقة';
+  }
+
+  @override
+  String reminderBodyAt(String prayer, String place) {
+    return 'حان وقت $prayer في $place.';
+  }
+
+  @override
+  String reminderBodyBefore(String prayer, int minutes, String place) {
+    return '$prayer بعد $minutes دقيقة · $place';
+  }
+
+  @override
+  String get remindersOff => 'متوقفة';
+
+  @override
+  String remindersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صلاة',
+      many: '$count صلاة',
+      few: '$count صلوات',
+      two: 'صلاتان',
+      one: 'صلاة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hijriTitle => 'التاريخ الهجري';
+
+  @override
+  String get hijriYearSuffix => 'هـ';
+
+  @override
+  String get hijriAdjustFooter =>
+      'يُحسب بالقاعدة، فقد يختلف يومًا عن إعلان بلدك. أزِحه هنا ليوافق الإعلان.';
+
+  @override
+  String get hijriDayShift => 'الإزاحة بالأيام';
 }

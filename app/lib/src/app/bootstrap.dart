@@ -14,6 +14,9 @@ import '../data/prayer_service.dart';
 import '../data/quran_repository.dart';
 import '../data/settings.dart';
 import '../engine/engine.dart';
+import '../notify/coordinator.dart';
+import '../notify/reminder.dart';
+import '../notify/scheduler.dart';
 import 'services.dart';
 
 /// Which signing keys the app trusts for content packs.
@@ -55,6 +58,7 @@ abstract final class Bootstrap {
     FeeefAuth? auth,
     DateTime Function()? now,
     Stream<double>? headings,
+    ReminderScheduler? scheduler,
   }) async {
     final core = engine ?? FfiEngine.open();
     final assets = bundle ?? rootBundle;
@@ -66,17 +70,29 @@ abstract final class Bootstrap {
     });
     await _ensureBasePack(core, assets, supportDir);
 
+    final prayer = PrayerService(core);
+    final settings = await Settings.load(
+      prefs,
+      WidgetsBinding.instance.platformDispatcher.locale.countryCode,
+    );
+    final clock = now ?? DateTime.now;
+    final reminders = ReminderCoordinator(
+      settings: settings,
+      planner: ReminderPlanner(prayer),
+      scheduler: scheduler ?? LocalNotificationScheduler(),
+      now: clock,
+      deviceLocale: () => WidgetsBinding.instance.platformDispatcher.locale,
+    )..start();
+
     return Services(
       engine: core,
       quran: QuranRepository(core),
-      prayer: PrayerService(core),
+      prayer: prayer,
       places: await Places.load(assets),
-      settings: await Settings.load(
-        prefs,
-        WidgetsBinding.instance.platformDispatcher.locale.countryCode,
-      ),
+      settings: settings,
       auth: auth ?? const NoFeeefAuth(),
-      now: now ?? DateTime.now,
+      now: clock,
+      reminders: reminders,
       headings: headings,
     );
   }

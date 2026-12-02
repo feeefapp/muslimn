@@ -165,5 +165,21 @@
   "timeFormatTitle": "Horloge",
   "readerStyle": "Mode de lecture",
   "codeLicenseLine": "Code : MIT ou Apache 2.0, au choix",
-  "licenseVerbatim": "copies conformes uniquement"
+  "licenseVerbatim": "copies conformes uniquement",
+  "remindersTitle": "Rappels",
+  "remindersSwitch": "Rappels de prière",
+  "remindersHint": "Une notification pour chaque prière choisie. Deen les programme sur cet appareil et n’envoie rien nulle part.",
+  "remindersDenied": "Les notifications sont désactivées pour Deen. Activez-les dans les réglages de l’appareil.",
+  "remindersWhich": "Me rappeler",
+  "remindersWhen": "Quand",
+  "reminderAtTime": "À l’heure de la prière",
+  "reminderMinutesBefore": "{minutes} min avant",
+  "reminderBodyAt": "C’est l’heure de {prayer} à {place}.",
+  "reminderBodyBefore": "{prayer} dans {minutes} min · {place}",
+  "remindersOff": "Désactivés",
+  "remindersCount": "{count, plural, one{1 prière} other{{count} prières}}",
+  "hijriTitle": "Date hégirienne",
+  "hijriYearSuffix": "H",
+  "hijriAdjustFooter": "Calculée selon une règle : elle peut différer d’un jour de l’annonce officielle de votre pays. Décalez-la ici pour la faire coïncider.",
+  "hijriDayShift": "Décalage en jours"
 }

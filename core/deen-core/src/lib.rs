@@ -20,11 +20,13 @@
 //! | [`magnetic`] | World Magnetic Model declination, to turn compass headings into true headings |
 //! | [`geo`] | Coordinates, great-circle distance and bearing |
 //! | [`calendar`] | Civil dates, Julian day, weekday |
+//! | [`hijri`] | The tabular Islamic civil calendar (a rule, not an announcement) |
 //! | [`text`] | Arabic normalization for search |
 
 pub mod calendar;
 pub mod error;
 pub mod geo;
+pub mod hijri;
 pub mod magnetic;
 pub mod prayer;
 pub mod qibla;
@@ -33,6 +35,7 @@ pub mod text;
 pub use calendar::{Date, Weekday};
 pub use error::Error;
 pub use geo::Coordinates;
+pub use hijri::HijriDate;
 
 /// An instant as seconds since 1970-01-01T00:00:00Z.
 pub type UnixSeconds = i64;

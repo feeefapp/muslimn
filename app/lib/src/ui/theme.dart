@@ -138,16 +138,8 @@ class DeenThemeData {
   final DeenType type;
 
   /// Localizes the digits of [text] if the numeral setting asks for it.
-  String digits(String text) {
-    if (!lang.isArabic || !arabicIndicDigits) return text;
-    const indic = '٠١٢٣٤٥٦٧٨٩';
-    final out = StringBuffer();
-    for (final unit in text.runes) {
-      final d = unit - 0x30;
-      out.writeCharCode(d >= 0 && d <= 9 ? indic.codeUnitAt(d) : unit);
-    }
-    return out.toString();
-  }
+  String digits(String text) =>
+      lang.isArabic && arabicIndicDigits ? arabicIndicDigitsOf(text) : text;
 
   String number(num value) => digits(value.toString());
 
@@ -196,4 +188,15 @@ abstract final class Metrics {
   static const double iconDense = 16;
   static const double icon = 20;
   static const double iconBar = 24;
+}
+
+/// [text] with 0-9 written as ٠-٩. For text built outside the widget tree (notifications).
+String arabicIndicDigitsOf(String text) {
+  const indic = '٠١٢٣٤٥٦٧٨٩';
+  final out = StringBuffer();
+  for (final unit in text.runes) {
+    final d = unit - 0x30;
+    out.writeCharCode(d >= 0 && d <= 9 ? indic.codeUnitAt(d) : unit);
+  }
+  return out.toString();
 }

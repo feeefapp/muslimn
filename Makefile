@@ -23,9 +23,9 @@ deny: ## licenses, advisories, bans, sources
 
 check: lint test deny ## everything CI checks for Rust
 
-conformance: ## regenerate adhan reference vectors; fail if they changed
-	cd conformance/tools && pnpm install --frozen-lockfile && TZ=UTC pnpm run gen:prayer
-	git diff --exit-code -- conformance/prayer-times.json conformance/qibla.json
+conformance: ## regenerate the reference vectors (adhan, ICU Hijri); fail if they changed
+	cd conformance/tools && pnpm install --frozen-lockfile && TZ=UTC pnpm run gen:prayer && pnpm run gen:hijri
+	git diff --exit-code -- conformance/prayer-times.json conformance/qibla.json conformance/hijri.json
 
 design: ## rebuild icon font and verify it is byte-identical
 	cd design && pnpm install --frozen-lockfile && pnpm run check

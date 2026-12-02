@@ -165,5 +165,21 @@
   "timeFormatTitle": "الساعة",
   "readerStyle": "طريقة العرض",
   "codeLicenseLine": "الشيفرة: MIT أو Apache 2.0 بحسب اختيارك",
-  "licenseVerbatim": "نسخ حرفية فقط"
+  "licenseVerbatim": "نسخ حرفية فقط",
+  "remindersTitle": "التذكيرات",
+  "remindersSwitch": "تذكيرات الصلاة",
+  "remindersHint": "إشعار لكل صلاة تختارها. يجدولها «دين» على هذا الجهاز ولا يرسل شيئًا إلى أي مكان.",
+  "remindersDenied": "الإشعارات متوقفة لتطبيق «دين». فعّلها من إعدادات الجهاز.",
+  "remindersWhich": "ذكّرني بـ",
+  "remindersWhen": "التوقيت",
+  "reminderAtTime": "عند دخول الوقت",
+  "reminderMinutesBefore": "قبل {minutes} دقيقة",
+  "reminderBodyAt": "حان وقت {prayer} في {place}.",
+  "reminderBodyBefore": "{prayer} بعد {minutes} دقيقة · {place}",
+  "remindersOff": "متوقفة",
+  "remindersCount": "{count, plural, =1{صلاة واحدة} =2{صلاتان} few{{count} صلوات} many{{count} صلاة} other{{count} صلاة}}",
+  "hijriTitle": "التاريخ الهجري",
+  "hijriYearSuffix": "هـ",
+  "hijriAdjustFooter": "يُحسب بالقاعدة، فقد يختلف يومًا عن إعلان بلدك. أزِحه هنا ليوافق الإعلان.",
+  "hijriDayShift": "الإزاحة بالأيام"
 }

@@ -112,7 +112,21 @@ class _Today extends StatelessWidget {
       backTitle: l10n.tabToday,
       subtitle: schedule == null
           ? null
-          : Text(context.longDate(schedule.today[Prayer.fajr])),
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(context.longDate(schedule.today[Prayer.fajr])),
+                Text(
+                  context.hijriDate(
+                    services.prayer.hijriOn(
+                      place,
+                      now,
+                      adjust: settings.hijriAdjust,
+                    ),
+                  ),
+                ),
+              ],
+            ),
       trailing: ui.ToolbarGroup(
         label: l10n.changePlace,
         children: [
