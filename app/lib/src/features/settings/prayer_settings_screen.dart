@@ -33,7 +33,7 @@ class PrayerSettingsScreen extends StatelessWidget {
       listenable: settings,
       builder: (context, _) {
         final place = settings.place;
-        return ui.NavigationPage(
+        return DeenPage(
           title: l10n.prayerSettingsTitle,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

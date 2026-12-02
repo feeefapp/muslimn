@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appName": "Deen",
+  "appName": "مسلمٌ",
   "tabToday": "Today",
   "tabQuran": "Quran",
   "tabQibla": "Qibla",
@@ -16,7 +16,7 @@
   "obPlaceBody": "Prayer times and the qibla depend on your city. It stays on this device.",
   "obPlaceSearch": "Search a city",
   "obSignInTitle": "Have a Feeef account?",
-  "obSignInBody": "Sign in to be recognised across Feeef apps. Deen works exactly the same without it.",
+  "obSignInBody": "Sign in to be recognised across Feeef apps. مسلمٌ works exactly the same without it.",
   "signInWithFeeef": "Sign in with Feeef",
   "continueWithout": "Continue without an account",
   "signInFailed": "Sign-in did not finish. You can try again from Settings.",
@@ -30,7 +30,7 @@
   },
   "obReadyTitle": "You are ready",
   "obReadyBody": "The Quran and prayer times are on this device. Everything works offline.",
-  "obOpenApp": "Open Deen",
+  "obOpenApp": "Open مسلمٌ",
   "stepOf": "Step {step} of {total}",
   "@stepOf": {
     "placeholders": {
@@ -302,8 +302,8 @@
     }
   },
   "signOut": "Sign out",
-  "accountHint": "Optional. Nothing in Deen needs an account.",
-  "aboutTitle": "About Deen",
+  "accountHint": "Optional. Nothing in مسلمٌ needs an account.",
+  "aboutTitle": "About مسلمٌ",
   "aboutTagline": "An open-source, offline-first Quran and prayer companion.",
   "version": "Version {v}",
   "@version": {
@@ -314,16 +314,18 @@
     }
   },
   "aboutPrivacyTitle": "Private by design",
-  "aboutPrivacyBody": "Your place, bookmarks and reading position stay on this device. Deen has no analytics and no ads.",
+  "aboutPrivacyBody": "Your place, bookmarks and reading position stay on this device. مسلمٌ has no analytics and no ads.",
   "creditsTitle": "Data and credits",
-  "creditsBody": "Deen is built on the work of others. Each source below asks for the credit shown.",
+  "creditsBody": "مسلمٌ is built on the work of others. Each source below asks for the credit shown.",
   "creditQuran": "Quran text",
   "creditPlaces": "City names and coordinates",
-  "creditPlacesLine": "GeoNames (geonames.org), Creative Commons Attribution 4.0",
+  "creditPlacesLine": "GeoNames (geonames.org), Creative Commons Attribution 4.0; some Arabic names from Wikidata (CC0)",
   "creditFonts": "Fonts",
   "creditFontsLine": "Amiri Quran and IBM Plex Sans Arabic, SIL Open Font License 1.1",
   "creditMethod": "Prayer-time method",
   "creditMethodLine": "Parameters follow the Algerian Ministry of Religious Affairs and Wakfs. Times are computed on your device, not copied from published tables.",
+  "creditPhotos": "Background photos",
+  "creditPhotosLine": "Unsplash License (free to use): Alim, Elina Sitnikova, Asfand Yar, Esmonde Yong and Nouman Younas, unsplash.com",
   "packLabel": "Content pack {id} {version}",
   "@packLabel": {
     "placeholders": {
@@ -364,8 +366,8 @@
   "licenseVerbatim": "verbatim copies only",
   "remindersTitle": "Reminders",
   "remindersSwitch": "Prayer reminders",
-  "remindersHint": "A notification for each prayer you choose. Deen schedules them on this device and sends nothing anywhere.",
-  "remindersDenied": "Notifications are off for Deen. Turn them on in your device settings.",
+  "remindersHint": "A notification for each prayer you choose. مسلمٌ schedules them on this device and sends nothing anywhere.",
+  "remindersDenied": "Notifications are off for مسلمٌ. Turn them on in your device settings.",
   "remindersWhich": "Remind me of",
   "remindersWhen": "When",
   "reminderAtTime": "At prayer time",
@@ -414,5 +416,18 @@
   "hijriTitle": "Hijri date",
   "hijriYearSuffix": "AH",
   "hijriAdjustFooter": "Worked out by rule, so it can differ by a day from your country’s announcement. Shift it here to match.",
-  "hijriDayShift": "Shift by days"
+  "hijriDayShift": "Shift by days",
+  "remindersExactTitle": "Exact timing is off",
+  "remindersExactBody": "Android may hold reminders for up to an hour. Allow “Alarms & reminders” for مسلمٌ so they arrive on the minute.",
+  "remindersExactButton": "Open settings",
+  "sectionMac": "Mac",
+  "menuBarShow": "Show in the menu bar",
+  "menuBarCountdown": "Next prayer beside the icon",
+  "menuBarHideDock": "Hide the Dock icon",
+  "menuBarHideDockHint": "مسلمٌ then lives in the menu bar. Open it from there.",
+  "menuBarLogin": "Open at login",
+  "menuBarLoginApproval": "Allow مسلمٌ in System Settings, under Login Items, to finish.",
+  "menuBarLoginOpenSettings": "Open Login Items",
+  "menuBarQuit": "Quit",
+  "menuBarNoPlace": "Choose your city in the app to see prayer times here."
 }

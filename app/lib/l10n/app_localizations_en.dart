@@ -10,7 +10,7 @@ class L10nEn extends L10n {
   L10nEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'Deen';
+  String get appName => 'مسلمٌ';
 
   @override
   String get tabToday => 'Today';
@@ -62,7 +62,7 @@ class L10nEn extends L10n {
 
   @override
   String get obSignInBody =>
-      'Sign in to be recognised across Feeef apps. Deen works exactly the same without it.';
+      'Sign in to be recognised across Feeef apps. مسلمٌ works exactly the same without it.';
 
   @override
   String get signInWithFeeef => 'Sign in with Feeef';
@@ -87,7 +87,7 @@ class L10nEn extends L10n {
       'The Quran and prayer times are on this device. Everything works offline.';
 
   @override
-  String get obOpenApp => 'Open Deen';
+  String get obOpenApp => 'Open مسلمٌ';
 
   @override
   String stepOf(int step, int total) {
@@ -483,10 +483,10 @@ class L10nEn extends L10n {
   String get signOut => 'Sign out';
 
   @override
-  String get accountHint => 'Optional. Nothing in Deen needs an account.';
+  String get accountHint => 'Optional. Nothing in مسلمٌ needs an account.';
 
   @override
-  String get aboutTitle => 'About Deen';
+  String get aboutTitle => 'About مسلمٌ';
 
   @override
   String get aboutTagline =>
@@ -502,14 +502,14 @@ class L10nEn extends L10n {
 
   @override
   String get aboutPrivacyBody =>
-      'Your place, bookmarks and reading position stay on this device. Deen has no analytics and no ads.';
+      'Your place, bookmarks and reading position stay on this device. مسلمٌ has no analytics and no ads.';
 
   @override
   String get creditsTitle => 'Data and credits';
 
   @override
   String get creditsBody =>
-      'Deen is built on the work of others. Each source below asks for the credit shown.';
+      'مسلمٌ is built on the work of others. Each source below asks for the credit shown.';
 
   @override
   String get creditQuran => 'Quran text';
@@ -519,7 +519,7 @@ class L10nEn extends L10n {
 
   @override
   String get creditPlacesLine =>
-      'GeoNames (geonames.org), Creative Commons Attribution 4.0';
+      'GeoNames (geonames.org), Creative Commons Attribution 4.0; some Arabic names from Wikidata (CC0)';
 
   @override
   String get creditFonts => 'Fonts';
@@ -534,6 +534,13 @@ class L10nEn extends L10n {
   @override
   String get creditMethodLine =>
       'Parameters follow the Algerian Ministry of Religious Affairs and Wakfs. Times are computed on your device, not copied from published tables.';
+
+  @override
+  String get creditPhotos => 'Background photos';
+
+  @override
+  String get creditPhotosLine =>
+      'Unsplash License (free to use): Alim, Elina Sitnikova, Asfand Yar, Esmonde Yong and Nouman Younas, unsplash.com';
 
   @override
   String packLabel(String id, String version) {
@@ -592,11 +599,11 @@ class L10nEn extends L10n {
 
   @override
   String get remindersHint =>
-      'A notification for each prayer you choose. Deen schedules them on this device and sends nothing anywhere.';
+      'A notification for each prayer you choose. مسلمٌ schedules them on this device and sends nothing anywhere.';
 
   @override
   String get remindersDenied =>
-      'Notifications are off for Deen. Turn them on in your device settings.';
+      'Notifications are off for مسلمٌ. Turn them on in your device settings.';
 
   @override
   String get remindersWhich => 'Remind me of';
@@ -648,4 +655,47 @@ class L10nEn extends L10n {
 
   @override
   String get hijriDayShift => 'Shift by days';
+
+  @override
+  String get remindersExactTitle => 'Exact timing is off';
+
+  @override
+  String get remindersExactBody =>
+      'Android may hold reminders for up to an hour. Allow “Alarms & reminders” for مسلمٌ so they arrive on the minute.';
+
+  @override
+  String get remindersExactButton => 'Open settings';
+
+  @override
+  String get sectionMac => 'Mac';
+
+  @override
+  String get menuBarShow => 'Show in the menu bar';
+
+  @override
+  String get menuBarCountdown => 'Next prayer beside the icon';
+
+  @override
+  String get menuBarHideDock => 'Hide the Dock icon';
+
+  @override
+  String get menuBarHideDockHint =>
+      'مسلمٌ then lives in the menu bar. Open it from there.';
+
+  @override
+  String get menuBarLogin => 'Open at login';
+
+  @override
+  String get menuBarLoginApproval =>
+      'Allow مسلمٌ in System Settings, under Login Items, to finish.';
+
+  @override
+  String get menuBarLoginOpenSettings => 'Open Login Items';
+
+  @override
+  String get menuBarQuit => 'Quit';
+
+  @override
+  String get menuBarNoPlace =>
+      'Choose your city in the app to see prayer times here.';
 }

@@ -97,6 +97,42 @@ abstract final class Bootstrap {
     );
   }
 
+  /// The services for the macOS menu bar panel, which runs in a second Flutter engine inside the
+  /// same process. It opens only what the panel reads: the core (prayer times, Hijri date), the
+  /// places and the settings. It installs no pack and never starts the reminders, which the main
+  /// engine owns.
+  static Future<Services> runPanel({
+    Engine? engine,
+    AssetBundle? bundle,
+    SharedPreferences? prefs,
+    DateTime Function()? now,
+  }) async {
+    final core = engine ?? FfiEngine.open();
+    tz_data.initializeTimeZones();
+    final prayer = PrayerService(core);
+    final settings = await Settings.load(
+      prefs,
+      WidgetsBinding.instance.platformDispatcher.locale.countryCode,
+    );
+    final clock = now ?? DateTime.now;
+    return Services(
+      engine: core,
+      quran: QuranRepository(core),
+      prayer: prayer,
+      places: await Places.load(bundle ?? rootBundle),
+      settings: settings,
+      auth: const NoFeeefAuth(),
+      now: clock,
+      reminders: ReminderCoordinator(
+        settings: settings,
+        planner: ReminderPlanner(prayer),
+        scheduler: const IdleScheduler(),
+        now: clock,
+        deviceLocale: () => WidgetsBinding.instance.platformDispatcher.locale,
+      ),
+    );
+  }
+
   /// Installs the bundled base pack on first launch or when the app ships a newer one, then
   /// opens it. A pack that is already installed opens without touching the bundled copy.
   static Future<void> _ensureBasePack(

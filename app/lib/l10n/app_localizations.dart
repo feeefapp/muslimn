@@ -102,7 +102,7 @@ abstract class L10n {
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'Deen'**
+  /// **'مسلمٌ'**
   String get appName;
 
   /// No description provided for @tabToday.
@@ -198,7 +198,7 @@ abstract class L10n {
   /// No description provided for @obSignInBody.
   ///
   /// In en, this message translates to:
-  /// **'Sign in to be recognised across Feeef apps. Deen works exactly the same without it.'**
+  /// **'Sign in to be recognised across Feeef apps. مسلمٌ works exactly the same without it.'**
   String get obSignInBody;
 
   /// No description provided for @signInWithFeeef.
@@ -240,7 +240,7 @@ abstract class L10n {
   /// No description provided for @obOpenApp.
   ///
   /// In en, this message translates to:
-  /// **'Open Deen'**
+  /// **'Open مسلمٌ'**
   String get obOpenApp;
 
   /// No description provided for @stepOf.
@@ -924,13 +924,13 @@ abstract class L10n {
   /// No description provided for @accountHint.
   ///
   /// In en, this message translates to:
-  /// **'Optional. Nothing in Deen needs an account.'**
+  /// **'Optional. Nothing in مسلمٌ needs an account.'**
   String get accountHint;
 
   /// No description provided for @aboutTitle.
   ///
   /// In en, this message translates to:
-  /// **'About Deen'**
+  /// **'About مسلمٌ'**
   String get aboutTitle;
 
   /// No description provided for @aboutTagline.
@@ -954,7 +954,7 @@ abstract class L10n {
   /// No description provided for @aboutPrivacyBody.
   ///
   /// In en, this message translates to:
-  /// **'Your place, bookmarks and reading position stay on this device. Deen has no analytics and no ads.'**
+  /// **'Your place, bookmarks and reading position stay on this device. مسلمٌ has no analytics and no ads.'**
   String get aboutPrivacyBody;
 
   /// No description provided for @creditsTitle.
@@ -966,7 +966,7 @@ abstract class L10n {
   /// No description provided for @creditsBody.
   ///
   /// In en, this message translates to:
-  /// **'Deen is built on the work of others. Each source below asks for the credit shown.'**
+  /// **'مسلمٌ is built on the work of others. Each source below asks for the credit shown.'**
   String get creditsBody;
 
   /// No description provided for @creditQuran.
@@ -984,7 +984,7 @@ abstract class L10n {
   /// No description provided for @creditPlacesLine.
   ///
   /// In en, this message translates to:
-  /// **'GeoNames (geonames.org), Creative Commons Attribution 4.0'**
+  /// **'GeoNames (geonames.org), Creative Commons Attribution 4.0; some Arabic names from Wikidata (CC0)'**
   String get creditPlacesLine;
 
   /// No description provided for @creditFonts.
@@ -1010,6 +1010,18 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Parameters follow the Algerian Ministry of Religious Affairs and Wakfs. Times are computed on your device, not copied from published tables.'**
   String get creditMethodLine;
+
+  /// No description provided for @creditPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Background photos'**
+  String get creditPhotos;
+
+  /// No description provided for @creditPhotosLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsplash License (free to use): Alim, Elina Sitnikova, Asfand Yar, Esmonde Yong and Nouman Younas, unsplash.com'**
+  String get creditPhotosLine;
 
   /// No description provided for @packLabel.
   ///
@@ -1110,13 +1122,13 @@ abstract class L10n {
   /// No description provided for @remindersHint.
   ///
   /// In en, this message translates to:
-  /// **'A notification for each prayer you choose. Deen schedules them on this device and sends nothing anywhere.'**
+  /// **'A notification for each prayer you choose. مسلمٌ schedules them on this device and sends nothing anywhere.'**
   String get remindersHint;
 
   /// No description provided for @remindersDenied.
   ///
   /// In en, this message translates to:
-  /// **'Notifications are off for Deen. Turn them on in your device settings.'**
+  /// **'Notifications are off for مسلمٌ. Turn them on in your device settings.'**
   String get remindersDenied;
 
   /// No description provided for @remindersWhich.
@@ -1190,6 +1202,84 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Shift by days'**
   String get hijriDayShift;
+
+  /// No description provided for @remindersExactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact timing is off'**
+  String get remindersExactTitle;
+
+  /// No description provided for @remindersExactBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Android may hold reminders for up to an hour. Allow “Alarms & reminders” for مسلمٌ so they arrive on the minute.'**
+  String get remindersExactBody;
+
+  /// No description provided for @remindersExactButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get remindersExactButton;
+
+  /// No description provided for @sectionMac.
+  ///
+  /// In en, this message translates to:
+  /// **'Mac'**
+  String get sectionMac;
+
+  /// No description provided for @menuBarShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show in the menu bar'**
+  String get menuBarShow;
+
+  /// No description provided for @menuBarCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Next prayer beside the icon'**
+  String get menuBarCountdown;
+
+  /// No description provided for @menuBarHideDock.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the Dock icon'**
+  String get menuBarHideDock;
+
+  /// No description provided for @menuBarHideDockHint.
+  ///
+  /// In en, this message translates to:
+  /// **'مسلمٌ then lives in the menu bar. Open it from there.'**
+  String get menuBarHideDockHint;
+
+  /// No description provided for @menuBarLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Open at login'**
+  String get menuBarLogin;
+
+  /// No description provided for @menuBarLoginApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow مسلمٌ in System Settings, under Login Items, to finish.'**
+  String get menuBarLoginApproval;
+
+  /// No description provided for @menuBarLoginOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Login Items'**
+  String get menuBarLoginOpenSettings;
+
+  /// No description provided for @menuBarQuit.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit'**
+  String get menuBarQuit;
+
+  /// No description provided for @menuBarNoPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your city in the app to see prayer times here.'**
+  String get menuBarNoPlace;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

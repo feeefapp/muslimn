@@ -62,6 +62,12 @@ class _FakeScheduler implements ReminderScheduler {
   }
 
   @override
+  Future<bool> canScheduleExactly() async => true;
+
+  @override
+  Future<void> openExactAlarmSettings() async {}
+
+  @override
   Future<void> cancelAll() async {
     cancels++;
     pending = [];

@@ -33,6 +33,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
   generate: true
@@ -42,3 +43,18 @@ flutter:
   assets:
     - assets/packs/
     - assets/places.json
+    - assets/backgrounds/
+
+# App icon: design/app-icon/make_app_icon.py draws the layers, `dart run flutter_launcher_icons`
+# writes every platform size (Android adaptive + monochrome, iOS, macOS).
+flutter_launcher_icons:
+  image_path: ../design/app-icon/icon.png
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  macos:
+    generate: true
+    image_path: ../design/app-icon/icon.png
+  adaptive_icon_background: ../design/app-icon/background.png
+  adaptive_icon_foreground: ../design/app-icon/foreground.png
+  adaptive_icon_monochrome: ../design/app-icon/monochrome.png

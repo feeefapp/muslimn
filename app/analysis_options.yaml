@@ -5,3 +5,5 @@ analyzer:
     - build/**
     - macos/**
     - lib/l10n/**  # generated
+    - android/**
+    - ios/**

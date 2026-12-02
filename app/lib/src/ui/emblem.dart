@@ -1,35 +1,59 @@
 import 'dart:math' as math;
 
+import 'package:deen_design/deen_design.dart';
 import 'package:flutter/widgets.dart';
 
 import 'theme.dart';
 
-/// Deen's mark: concentric hairline circles around an eight-pointed star (two squares turned
-/// against each other), the geometry of the rub el-hizb. Drawn, not an image, so it follows the
-/// palette and stays sharp at any size.
+/// The app's mark: the letter meem with its tanwin, مٌ (the first letter of the name مسلمٌ), in the
+/// compass rings the app grew from: two hairline circles, a ring of ticks and a soft glow of the
+/// primary colour. The letter is text in Deen Sans, the rings are drawn, so both follow the palette
+/// and stay sharp at any size.
 class DeenEmblem extends StatelessWidget {
   const DeenEmblem({this.size = 220, super.key});
 
   final double size;
+
+  /// The mark itself: a meem carrying the tanwin damma.
+  static const mark = 'مٌ';
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     return SizedBox.square(
       dimension: size,
-      child: CustomPaint(
-        painter: _EmblemPainter(ink: c.ink, primary: c.primary, dark: c.isDark),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          CustomPaint(
+            size: Size.square(size),
+            painter: _RingsPainter(
+              ink: c.ink,
+              primary: c.primary,
+              dark: c.isDark,
+            ),
+          ),
+          Text(
+            mark,
+            textDirection: TextDirection.rtl,
+            style: TextStyle(
+              fontFamily: DeenFonts.ui,
+              package: DeenFonts.package,
+              fontWeight: FontWeight.w500,
+              fontSize: size * 0.5,
+              height: 1,
+              letterSpacing: 0,
+              color: c.isDark ? c.ink : c.primary,
+            ),
+          ),
+        ],
       ),
     );
   }
 }
 
-class _EmblemPainter extends CustomPainter {
-  _EmblemPainter({
-    required this.ink,
-    required this.primary,
-    required this.dark,
-  });
+class _RingsPainter extends CustomPainter {
+  _RingsPainter({required this.ink, required this.primary, required this.dark});
 
   final Color ink;
   final Color primary;
@@ -43,54 +67,29 @@ class _EmblemPainter extends CustomPainter {
     final line = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = hair
-      ..color = ink.withValues(alpha: 0.55)
+      ..color = ink.withValues(alpha: 0.5)
       ..isAntiAlias = true;
     final faint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = hair
-      ..color = ink.withValues(alpha: 0.22);
+      ..color = ink.withValues(alpha: 0.2);
 
-    // A soft glow behind the star.
+    // A soft glow behind the letter.
     canvas.drawCircle(
       center,
-      r * 0.62,
+      r * 0.74,
       Paint()
         ..shader = RadialGradient(
           colors: [
-            primary.withValues(alpha: dark ? 0.34 : 0.42),
+            primary.withValues(alpha: dark ? 0.38 : 0.34),
             primary.withValues(alpha: 0),
           ],
-        ).createShader(Rect.fromCircle(center: center, radius: r * 0.62)),
+        ).createShader(Rect.fromCircle(center: center, radius: r * 0.74)),
     );
 
     canvas.drawCircle(center, r * 0.98, faint);
     canvas.drawCircle(center, r * 0.80, faint);
-    canvas.drawCircle(center, r * 0.62, line);
-
-    // Eight-pointed star: square and the same square turned 45 degrees, inscribed in r * 0.62.
-    final starR = r * 0.62;
-    for (final turn in [math.pi / 4, 0.0]) {
-      final path = Path();
-      for (var i = 0; i < 4; i++) {
-        final a = turn + i * math.pi / 2 - math.pi / 4;
-        final p = center + Offset(math.cos(a), math.sin(a)) * starR;
-        i == 0 ? path.moveTo(p.dx, p.dy) : path.lineTo(p.dx, p.dy);
-      }
-      path.close();
-      canvas.drawPath(path, line);
-    }
-
-    // Inner octagon where the two squares cross, and the centre point.
-    final inner = starR * math.cos(math.pi / 4) / math.cos(math.pi / 8) * 0.78;
-    final octagon = Path();
-    for (var i = 0; i < 8; i++) {
-      final a = i * math.pi / 4 - math.pi / 8;
-      final p = center + Offset(math.cos(a), math.sin(a)) * inner;
-      i == 0 ? octagon.moveTo(p.dx, p.dy) : octagon.lineTo(p.dx, p.dy);
-    }
-    octagon.close();
-    canvas.drawPath(octagon, faint);
-    canvas.drawCircle(center, hair * 2.2, Paint()..color = primary);
+    canvas.drawCircle(center, r * 0.64, line);
 
     // Tiny ticks on the outer ring, one per 15 degrees.
     for (var i = 0; i < 24; i++) {
@@ -105,6 +104,6 @@ class _EmblemPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_EmblemPainter old) =>
+  bool shouldRepaint(_RingsPainter old) =>
       old.ink != ink || old.primary != primary || old.dark != dark;
 }

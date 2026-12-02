@@ -1,7 +1,10 @@
 import 'package:feeef_ui/feeef_ui.dart' as ui;
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import 'theme.dart';
+
+export 'backdrop.dart' show DeenGlow, DeenPage;
 
 /// The Feeef UI kit (`feeef_ui`) wired to Deen: the kit's theme and strings for the current
 /// brightness and language, Deen's own type (Deen Sans, Amiri Quran), numerals and thin icons on
@@ -20,8 +23,19 @@ class DeenKit extends StatelessWidget {
   final bool arabicIndicDigits;
   final Widget child;
 
-  /// Deen's look on the kit: the lab palette with Feeef green as the primary.
-  static const config = ui.ThemeConfig(primary: Color(0xFF72CE5D));
+  /// Deen's look on the kit: the lab palette with a deep blue as the primary (the kit tints its
+  /// neutrals toward it, so blue runs through light and dark).
+  static const config = ui.ThemeConfig(primary: Color(0xFF2F6BEA));
+
+  /// The system status bar over a page of this brightness: transparent, with icons that contrast.
+  static SystemUiOverlayStyle statusBar(Brightness brightness) {
+    final light = brightness == Brightness.light;
+    return SystemUiOverlayStyle(
+      statusBarColor: const Color(0x00000000),
+      statusBarIconBrightness: light ? Brightness.dark : Brightness.light,
+      statusBarBrightness: light ? Brightness.light : Brightness.dark,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +55,12 @@ class DeenKit extends StatelessWidget {
             );
             return DeenTheme(
               data: theme,
-              child: DefaultTextStyle(style: theme.type.body, child: child),
+              // Status-bar icons follow the theme (dark icons on the light wash, light on dark).
+              // Today overrides this while its photo is on screen (`SkyBackdrop.overlay`).
+              child: AnnotatedRegion<SystemUiOverlayStyle>(
+                value: statusBar(brightness),
+                child: DefaultTextStyle(style: theme.type.body, child: child),
+              ),
             );
           },
         ),

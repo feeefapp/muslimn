@@ -35,7 +35,9 @@ class FfiEngine implements Engine {
   /// environment variable, the app bundle, and finally a `target/` directory above the working
   /// directory (development and tests) are tried in that order.
   factory FfiEngine.open({String? path}) {
-    final library = DynamicLibrary.open(path ?? _locate());
+    final library = path != null || !_isMobile
+        ? DynamicLibrary.open(path ?? _locate())
+        : _openMobile();
     return FfiEngine._(
       library.lookupFunction<_CallC, _CallDart>('deen_call'),
       library.lookupFunction<_FreeC, _FreeDart>('deen_free'),
@@ -44,6 +46,13 @@ class FfiEngine implements Engine {
 
   final _CallDart _call;
   final _FreeDart _free;
+
+  static bool get _isMobile => Platform.isIOS || Platform.isAndroid;
+
+  /// iOS: the `DeenBridge` framework the app embeds. Android: the `.so` Gradle packs per ABI.
+  static DynamicLibrary _openMobile() => DynamicLibrary.open(
+    Platform.isIOS ? 'DeenBridge.framework/DeenBridge' : 'libdeen_bridge.so',
+  );
 
   static String get _fileName => Platform.isMacOS
       ? 'libdeen_bridge.dylib'

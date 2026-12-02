@@ -10,7 +10,7 @@ class L10nAr extends L10n {
   L10nAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appName => 'دين';
+  String get appName => 'مسلمٌ';
 
   @override
   String get tabToday => 'اليوم';
@@ -61,7 +61,7 @@ class L10nAr extends L10n {
 
   @override
   String get obSignInBody =>
-      'سجّل الدخول ليتعرّف عليك تطبيقات فيف. يعمل «دين» بالطريقة نفسها من دونه.';
+      'سجّل الدخول ليتعرّف عليك تطبيقات فيف. يعمل «مسلمٌ» بالطريقة نفسها من دونه.';
 
   @override
   String get signInWithFeeef => 'الدخول بحساب فيف';
@@ -86,7 +86,7 @@ class L10nAr extends L10n {
       'القرآن ومواقيت الصلاة على هذا الجهاز. كل شيء يعمل بلا إنترنت.';
 
   @override
-  String get obOpenApp => 'افتح «دين»';
+  String get obOpenApp => 'افتح «مسلمٌ»';
 
   @override
   String stepOf(int step, int total) {
@@ -488,10 +488,10 @@ class L10nAr extends L10n {
   String get signOut => 'تسجيل الخروج';
 
   @override
-  String get accountHint => 'اختياري. لا شيء في «دين» يتطلب حسابًا.';
+  String get accountHint => 'اختياري. لا شيء في «مسلمٌ» يتطلب حسابًا.';
 
   @override
-  String get aboutTitle => 'حول «دين»';
+  String get aboutTitle => 'حول «مسلمٌ»';
 
   @override
   String get aboutTagline =>
@@ -507,14 +507,14 @@ class L10nAr extends L10n {
 
   @override
   String get aboutPrivacyBody =>
-      'يبقى مكانك وعلاماتك وموضع قراءتك على هذا الجهاز. لا إحصاءات ولا إعلانات في «دين».';
+      'يبقى مكانك وعلاماتك وموضع قراءتك على هذا الجهاز. لا إحصاءات ولا إعلانات في «مسلمٌ».';
 
   @override
   String get creditsTitle => 'البيانات والشكر';
 
   @override
   String get creditsBody =>
-      'يقوم «دين» على جهود آخرين. تطلب كل جهة أدناه الإشارة المذكورة.';
+      'يقوم «مسلمٌ» على جهود آخرين. تطلب كل جهة أدناه الإشارة المذكورة.';
 
   @override
   String get creditQuran => 'نص القرآن';
@@ -524,7 +524,7 @@ class L10nAr extends L10n {
 
   @override
   String get creditPlacesLine =>
-      'GeoNames (geonames.org)، رخصة المشاع الإبداعي النسبة 4.0';
+      'GeoNames (geonames.org)، رخصة المشاع الإبداعي النسبة 4.0؛ وبعض الأسماء العربية من ويكي بيانات (CC0)';
 
   @override
   String get creditFonts => 'الخطوط';
@@ -539,6 +539,13 @@ class L10nAr extends L10n {
   @override
   String get creditMethodLine =>
       'تتبع المعلمات وزارة الشؤون الدينية والأوقاف الجزائرية. تُحسب الأوقات على جهازك ولا تُنقل من الجداول المنشورة.';
+
+  @override
+  String get creditPhotos => 'صور الخلفية';
+
+  @override
+  String get creditPhotosLine =>
+      'رخصة Unsplash (حرة الاستخدام): Alim وElina Sitnikova وAsfand Yar وEsmonde Yong وNouman Younas، unsplash.com';
 
   @override
   String packLabel(String id, String version) {
@@ -596,11 +603,11 @@ class L10nAr extends L10n {
 
   @override
   String get remindersHint =>
-      'إشعار لكل صلاة تختارها. يجدولها «دين» على هذا الجهاز ولا يرسل شيئًا إلى أي مكان.';
+      'إشعار لكل صلاة تختارها. يجدولها «مسلمٌ» على هذا الجهاز ولا يرسل شيئًا إلى أي مكان.';
 
   @override
   String get remindersDenied =>
-      'الإشعارات متوقفة لتطبيق «دين». فعّلها من إعدادات الجهاز.';
+      'الإشعارات متوقفة لتطبيق «مسلمٌ». فعّلها من إعدادات الجهاز.';
 
   @override
   String get remindersWhich => 'ذكّرني بـ';
@@ -655,4 +662,47 @@ class L10nAr extends L10n {
 
   @override
   String get hijriDayShift => 'الإزاحة بالأيام';
+
+  @override
+  String get remindersExactTitle => 'الوقت الدقيق متوقف';
+
+  @override
+  String get remindersExactBody =>
+      'قد يؤخّر أندرويد التذكيرات حتى ساعة. اسمح لـ«مسلمٌ» باستخدام «المنبّهات والتذكيرات» لتصل في الدقيقة المحددة.';
+
+  @override
+  String get remindersExactButton => 'فتح الإعدادات';
+
+  @override
+  String get sectionMac => 'ماك';
+
+  @override
+  String get menuBarShow => 'إظهار في شريط القوائم';
+
+  @override
+  String get menuBarCountdown => 'الصلاة القادمة بجوار الأيقونة';
+
+  @override
+  String get menuBarHideDock => 'إخفاء أيقونة Dock';
+
+  @override
+  String get menuBarHideDockHint =>
+      'يبقى «مسلمٌ» في شريط القوائم، وتفتحه من هناك.';
+
+  @override
+  String get menuBarLogin => 'فتح عند تسجيل الدخول';
+
+  @override
+  String get menuBarLoginApproval =>
+      'اسمح لـ«مسلمٌ» في إعدادات النظام، ضمن عناصر تسجيل الدخول، لإتمام التفعيل.';
+
+  @override
+  String get menuBarLoginOpenSettings => 'فتح عناصر تسجيل الدخول';
+
+  @override
+  String get menuBarQuit => 'إنهاء';
+
+  @override
+  String get menuBarNoPlace =>
+      'اختر مدينتك في التطبيق لتظهر مواقيت الصلاة هنا.';
 }

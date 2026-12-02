@@ -13,12 +13,14 @@ import '../../ui/theme.dart';
 import '../places/place_picker.dart';
 import '../settings/prayer_settings_screen.dart';
 import 'day_line.dart';
+import 'sky.dart';
 
 /// The home tab: the next prayer and how long until it, the day's times, and the night.
 class TodayScreen extends StatelessWidget {
   const TodayScreen({super.key});
 
-  static const _icons = {
+  /// The icon for each prayer, shared with the macOS menu bar panel.
+  static const icons = {
     Prayer.fajr: DeenIcons.moonStars,
     Prayer.sunrise: DeenIcons.sunrise,
     Prayer.dhuhr: DeenIcons.sun,
@@ -35,7 +37,7 @@ class TodayScreen extends StatelessWidget {
       builder: (context, _) {
         final place = services.settings.place;
         if (place == null) {
-          return ui.NavigationPage(
+          return DeenPage(
             title: context.l10n.tabToday,
             child: const _NoPlace(),
           );
@@ -107,26 +109,14 @@ class _Today extends StatelessWidget {
       // Polar day or night: no times to draw; the page says so.
     }
 
-    return ui.NavigationPage(
+    return DeenPage(
       title: context.placeName(place),
       backTitle: l10n.tabToday,
-      subtitle: schedule == null
+      // The city sits in the bar's glass; the dates and the next prayer sit on the photo below.
+      titleDisplay: ui.TitleDisplay.inline,
+      background: schedule == null
           ? null
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(context.longDate(schedule.today[Prayer.fajr])),
-                Text(
-                  context.hijriDate(
-                    services.prayer.hijriOn(
-                      place,
-                      now,
-                      adjust: settings.hijriAdjust,
-                    ),
-                  ),
-                ),
-              ],
-            ),
+          : SkyBackdrop(phase: SkyPhase.at(schedule, now)),
       trailing: ui.ToolbarGroup(
         label: l10n.changePlace,
         children: [
@@ -144,8 +134,20 @@ class _Today extends StatelessWidget {
         spacing: 24,
         children: [
           if (schedule != null) ...[
-            _Hero(schedule: schedule, now: now),
-            _Times(schedule: schedule, now: now),
+            DateLines(
+              gregorian: context.longDate(schedule.today[Prayer.fajr]),
+              hijri: context.hijriDate(
+                services.prayer.hijriOn(
+                  place,
+                  now,
+                  adjust: settings.hijriAdjust,
+                ),
+              ),
+            ),
+            // Room for the photo to show before the card.
+            const SizedBox(height: 72),
+            NextPrayerCard(schedule: schedule, now: now),
+            PrayerTimesList(schedule: schedule, now: now),
             _Night(schedule: schedule),
             const _MethodFooter(),
           ] else
@@ -156,10 +158,48 @@ class _Today extends StatelessWidget {
   }
 }
 
+/// The two dates, white on the photo. Today and the macOS menu bar panel share it.
+class DateLines extends StatelessWidget {
+  const DateLines({required this.gregorian, required this.hijri, super.key});
+
+  final String gregorian;
+  final String hijri;
+
+  @override
+  Widget build(BuildContext context) {
+    final type = context.type;
+    const shadow = [Shadow(color: Color(0x8C000000), blurRadius: 12)];
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 2,
+        children: [
+          Text(
+            gregorian,
+            style: type.title.copyWith(
+              color: const Color(0xFFFFFFFF),
+              fontWeight: FontWeight.w300,
+              shadows: shadow,
+            ),
+          ),
+          Text(
+            hijri,
+            style: type.body.copyWith(
+              color: const Color(0xE6FFFFFF),
+              shadows: shadow,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// The next prayer, big, with the countdown and the day's line, on one piece of kit glass with a
 /// wash of Feeef green.
-class _Hero extends StatelessWidget {
-  const _Hero({required this.schedule, required this.now});
+class NextPrayerCard extends StatelessWidget {
+  const NextPrayerCard({required this.schedule, required this.now, super.key});
 
   final PrayerSchedule schedule;
   final DateTime now;
@@ -199,7 +239,7 @@ class _Hero extends StatelessWidget {
                 spacing: 8,
                 children: [
                   Icon(
-                    TodayScreen._icons[next.prayer],
+                    TodayScreen.icons[next.prayer],
                     size: Metrics.icon,
                     color: c.focus,
                   ),
@@ -251,8 +291,8 @@ class _Hero extends StatelessWidget {
   }
 }
 
-class _Times extends StatelessWidget {
-  const _Times({required this.schedule, required this.now});
+class PrayerTimesList extends StatelessWidget {
+  const PrayerTimesList({required this.schedule, required this.now, super.key});
 
   final PrayerSchedule schedule;
   final DateTime now;
@@ -306,7 +346,7 @@ class _Times extends StatelessWidget {
         ),
         child: SizedBox.square(
           dimension: 32,
-          child: Icon(TodayScreen._icons[prayer], size: 18, color: color),
+          child: Icon(TodayScreen.icons[prayer], size: 18, color: color),
         ),
       ),
       title: Text(

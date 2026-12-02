@@ -1,0 +1,46 @@
+PODS:
+  - DeenBridge (0.1.0)
+  - Flutter (1.0.0)
+  - flutter_local_notifications (0.0.1):
+    - Flutter
+  - flutter_rotation_sensor (0.0.1):
+    - Flutter
+  - native_device_orientation (0.0.1):
+    - Flutter
+  - shared_preferences_foundation (0.0.1):
+    - Flutter
+    - FlutterMacOS
+
+DEPENDENCIES:
+  - DeenBridge (from `deen_bridge`)
+  - Flutter (from `Flutter`)
+  - flutter_local_notifications (from `.symlinks/plugins/flutter_local_notifications/ios`)
+  - flutter_rotation_sensor (from `.symlinks/plugins/flutter_rotation_sensor/ios`)
+  - native_device_orientation (from `.symlinks/plugins/native_device_orientation/ios`)
+  - shared_preferences_foundation (from `.symlinks/plugins/shared_preferences_foundation/darwin`)
+
+EXTERNAL SOURCES:
+  DeenBridge:
+    :path: deen_bridge
+  Flutter:
+    :path: Flutter
+  flutter_local_notifications:
+    :path: ".symlinks/plugins/flutter_local_notifications/ios"
+  flutter_rotation_sensor:
+    :path: ".symlinks/plugins/flutter_rotation_sensor/ios"
+  native_device_orientation:
+    :path: ".symlinks/plugins/native_device_orientation/ios"
+  shared_preferences_foundation:
+    :path: ".symlinks/plugins/shared_preferences_foundation/darwin"
+
+SPEC CHECKSUMS:
+  DeenBridge: b33f56335cc2c50c8ca6b40bf4e624f07ac8c579
+  Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
+  flutter_local_notifications: a5a732f069baa862e728d839dd2ebb904737effb
+  flutter_rotation_sensor: 730fdea4b26a5b812ae12232c780564a377e4195
+  native_device_orientation: eaaabee89d697b397269dd282a3ae40ed8d0bc85
+  shared_preferences_foundation: a7c3904f2dedb3701dd1903cb152ef5e7df92422
+
+PODFILE CHECKSUM: fc12c00b9ab95d534b977bd51ddb7efdb232e3eb
+
+COCOAPODS: 1.16.2

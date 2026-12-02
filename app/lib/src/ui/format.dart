@@ -6,6 +6,26 @@ import '../data/models.dart';
 import '../data/settings.dart';
 import 'theme.dart';
 
+/// The prayer's name in [l10n]'s language. Also used where no widget tree is around (reminders,
+/// the macOS menu bar title).
+String prayerNameOf(L10n l10n, Prayer p) => switch (p) {
+  Prayer.fajr => l10n.prayerFajr,
+  Prayer.sunrise => l10n.prayerSunrise,
+  Prayer.dhuhr => l10n.prayerDhuhr,
+  Prayer.asr => l10n.prayerAsr,
+  Prayer.maghrib => l10n.prayerMaghrib,
+  Prayer.isha => l10n.prayerIsha,
+};
+
+/// "2 h 30 min" or "45 min" in [l10n]'s language, rounded up to the next minute so a countdown
+/// never reads 0 early. Digits are left as written; the caller applies the person's numerals.
+String durationOf(L10n l10n, Duration d) {
+  final minutes = (d.inSeconds / 60).ceil().clamp(0, 100000);
+  final h = minutes ~/ 60;
+  final m = minutes % 60;
+  return h > 0 ? l10n.durHM(h, m) : l10n.durM(m);
+}
+
 /// Text that depends on the language: numerals, clock, durations and prayer names.
 extension DeenFormat on BuildContext {
   L10n get l10n => L10n.of(this);
@@ -13,14 +33,7 @@ extension DeenFormat on BuildContext {
   /// The language code the app is showing (`ar`, `fr` or `en`).
   String get languageCode => Localizations.localeOf(this).languageCode;
 
-  String prayerName(Prayer p) => switch (p) {
-    Prayer.fajr => l10n.prayerFajr,
-    Prayer.sunrise => l10n.prayerSunrise,
-    Prayer.dhuhr => l10n.prayerDhuhr,
-    Prayer.asr => l10n.prayerAsr,
-    Prayer.maghrib => l10n.prayerMaghrib,
-    Prayer.isha => l10n.prayerIsha,
-  };
+  String prayerName(Prayer p) => prayerNameOf(l10n, p);
 
   /// `HH:mm`, or `h:mm AM` when [use24h] is false.
   String clock(DateTime t, {required bool use24h}) {
@@ -33,13 +46,7 @@ extension DeenFormat on BuildContext {
   }
 
   /// "2 h 30 min" or "45 min", rounded up to the next minute so a countdown never reads 0 early.
-  String duration(Duration d) {
-    final minutes = (d.inSeconds / 60).ceil().clamp(0, 100000);
-    final h = minutes ~/ 60;
-    final m = minutes % 60;
-    final text = h > 0 ? l10n.durHM(h, m) : l10n.durM(m);
-    return deen.digits(text);
-  }
+  String duration(Duration d) => deen.digits(durationOf(l10n, d));
 
   String methodName(String id) => switch (id) {
     'algeria' => l10n.methodAlgeria,

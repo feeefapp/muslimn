@@ -28,6 +28,7 @@ class Settings extends ChangeNotifier {
     String? deviceCountry,
   ]) async {
     final s = Settings._(prefs ?? await SharedPreferences.getInstance());
+    s._deviceCountry = deviceCountry;
     s._read(deviceCountry);
     return s;
   }
@@ -35,6 +36,7 @@ class Settings extends ChangeNotifier {
   static const _westernDigitCountries = {'DZ', 'MA', 'TN', 'LY', 'MR', 'EH'};
 
   final SharedPreferences _prefs;
+  String? _deviceCountry;
 
   String? _language; // null follows the device
   ThemeChoice _theme = ThemeChoice.system;
@@ -54,6 +56,9 @@ class Settings extends ChangeNotifier {
   Profile? _profile;
   final Set<String> _bookmarks = {};
   String? _lastRead;
+  bool _menuBar = true;
+  bool _menuBarCountdown = true;
+  bool _hideDockIcon = false;
 
   /// `ar`, `fr`, `en`, or null to follow the device.
   String? get language => _language;
@@ -86,6 +91,15 @@ class Settings extends ChangeNotifier {
   /// `surah:ayah` of the last ayah the reader showed.
   String? get lastRead => _lastRead;
 
+  /// macOS: show the next prayer in the menu bar, with a panel of the day's times.
+  bool get menuBar => _menuBar;
+
+  /// macOS: write the next prayer and the time left beside the menu bar icon.
+  bool get menuBarCountdown => _menuBarCountdown;
+
+  /// macOS: leave the Dock; the app lives in the menu bar. Only while the menu bar item is on.
+  bool get hideDockIcon => _hideDockIcon && _menuBar;
+
   /// The calculation method: the user's pick, else the authority that fits the place.
   String get method =>
       _method ?? (_place?.country == 'DZ' ? 'algeria' : 'muslim_world_league');
@@ -115,11 +129,22 @@ class Settings extends ChangeNotifier {
     }
     _reminderLead = _prefs.getInt('reminderLead') ?? 0;
     _lastRead = _prefs.getString('lastRead');
+    _menuBar = _prefs.getBool('menuBar') ?? true;
+    _menuBarCountdown = _prefs.getBool('menuBarCountdown') ?? true;
+    _hideDockIcon = _prefs.getBool('hideDockIcon') ?? false;
     _bookmarks
       ..clear()
       ..addAll(_prefs.getStringList('bookmarks') ?? const []);
     _place = _decode(_prefs.getString('place'), Place.fromJson);
     _profile = _decode(_prefs.getString('profile'), Profile.fromJson);
+  }
+
+  /// Reads the saved values again. A second Flutter engine in the same process (the macOS menu
+  /// bar panel) calls this to follow what the main window saved.
+  Future<void> reload() async {
+    await _prefs.reload();
+    _read(_deviceCountry);
+    notifyListeners();
   }
 
   static T? _decode<T>(String? raw, T Function(Map<String, dynamic>) from) {
@@ -210,6 +235,21 @@ class Settings extends ChangeNotifier {
   Future<void> setReminderLead(int minutes) {
     _reminderLead = minutes;
     return _save(() => _prefs.setInt('reminderLead', minutes));
+  }
+
+  Future<void> setMenuBar(bool v) {
+    _menuBar = v;
+    return _save(() => _prefs.setBool('menuBar', v));
+  }
+
+  Future<void> setMenuBarCountdown(bool v) {
+    _menuBarCountdown = v;
+    return _save(() => _prefs.setBool('menuBarCountdown', v));
+  }
+
+  Future<void> setHideDockIcon(bool v) {
+    _hideDockIcon = v;
+    return _save(() => _prefs.setBool('hideDockIcon', v));
   }
 
   Future<void> completeOnboarding() {

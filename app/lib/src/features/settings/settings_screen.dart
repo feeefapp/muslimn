@@ -1,10 +1,13 @@
 import 'package:deen_design/deen_design.dart';
 import 'package:feeef_ui/feeef_ui.dart' as ui;
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, TargetPlatform;
 import 'package:flutter/widgets.dart';
 
 import '../../app/services.dart';
 import '../../data/models.dart';
 import '../../data/settings.dart';
+import '../../menubar/login_item.dart';
 import '../../ui/format.dart';
 import '../../ui/kit.dart';
 import '../../ui/theme.dart';
@@ -21,9 +24,52 @@ class SettingsScreen extends StatefulWidget {
   State<SettingsScreen> createState() => _SettingsScreenState();
 }
 
-class _SettingsScreenState extends State<SettingsScreen> {
+class _SettingsScreenState extends State<SettingsScreen>
+    with WidgetsBindingObserver {
   bool _busy = false;
   bool _failed = false;
+
+  // macOS: whether the app opens at login. The system owns the answer, and the person can change
+  // it in System Settings, so it is read again when the window comes back.
+  static const _login = LoginItem();
+  LoginItemState _loginState = LoginItemState.unavailable;
+
+  bool get _isMac => defaultTargetPlatform == TargetPlatform.macOS;
+
+  @override
+  void initState() {
+    super.initState();
+    if (_isMac) {
+      WidgetsBinding.instance.addObserver(this);
+      _readLogin();
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _readLogin();
+  }
+
+  Future<void> _readLogin() async {
+    final state = await _login.state();
+    if (mounted) setState(() => _loginState = state);
+  }
+
+  Future<void> _setLogin(bool on) async {
+    try {
+      final state = await _login.set(on);
+      if (mounted) setState(() => _loginState = state);
+    } on Object {
+      // macOS refused; show where it stands.
+      await _readLogin();
+    }
+  }
 
   Future<void> _signIn() async {
     final services = context.services;
@@ -63,7 +109,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       builder: (context, _) {
         final profile = settings.profile;
         final language = settings.language;
-        return ui.NavigationPage(
+        return DeenPage(
           title: l10n.settingsTitle,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -150,6 +196,63 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                 ],
               ),
+              if (_isMac)
+                ui.ListSection(
+                  header: Text(l10n.sectionMac),
+                  footer: _loginState == LoginItemState.approval
+                      ? Text(l10n.menuBarLoginApproval)
+                      : settings.menuBar
+                      ? Text(l10n.menuBarHideDockHint)
+                      : null,
+                  children: [
+                    ui.ListRow(
+                      leading: const Icon(DeenIcons.mosque),
+                      title: Text(l10n.menuBarShow),
+                      trailing: ui.SlideSwitch(
+                        label: l10n.menuBarShow,
+                        checked: settings.menuBar,
+                        onCheckedChange: settings.setMenuBar,
+                      ),
+                    ),
+                    if (settings.menuBar) ...[
+                      ui.ListRow(
+                        leading: const Icon(DeenIcons.clock),
+                        title: Text(l10n.menuBarCountdown),
+                        trailing: ui.SlideSwitch(
+                          label: l10n.menuBarCountdown,
+                          checked: settings.menuBarCountdown,
+                          onCheckedChange: settings.setMenuBarCountdown,
+                        ),
+                      ),
+                      ui.ListRow(
+                        leading: const Icon(DeenIcons.eyeSlash),
+                        title: Text(l10n.menuBarHideDock),
+                        trailing: ui.SlideSwitch(
+                          label: l10n.menuBarHideDock,
+                          checked: settings.hideDockIcon,
+                          onCheckedChange: settings.setHideDockIcon,
+                        ),
+                      ),
+                    ],
+                    if (_loginState != LoginItemState.unavailable)
+                      ui.ListRow(
+                        leading: const Icon(DeenIcons.sunrise),
+                        title: Text(l10n.menuBarLogin),
+                        trailing: ui.SlideSwitch(
+                          label: l10n.menuBarLogin,
+                          checked: _loginState.checked,
+                          onCheckedChange: _setLogin,
+                        ),
+                      ),
+                    if (_loginState == LoginItemState.approval)
+                      ui.ListRow(
+                        leading: const Icon(DeenIcons.settings),
+                        title: Text(l10n.menuBarLoginOpenSettings),
+                        chevron: true,
+                        onClick: _login.openSettings,
+                      ),
+                  ],
+                ),
               ui.ListSection(
                 header: Text(l10n.sectionReading),
                 children: [

@@ -28,7 +28,7 @@ class QiblaScreen extends StatelessWidget {
       listenable: services.settings,
       builder: (context, _) {
         final place = services.settings.place;
-        return ui.NavigationPage(
+        return DeenPage(
           title: l10n.qiblaTitle,
           trailing: place == null
               ? null

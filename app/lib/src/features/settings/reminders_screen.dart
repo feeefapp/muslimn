@@ -6,6 +6,7 @@ import '../../app/services.dart';
 import '../../notify/reminder.dart';
 import '../../ui/format.dart';
 import '../../ui/theme.dart';
+import '../../ui/kit.dart';
 
 /// Prayer reminders: the master switch, which prayers, and how long before.
 class RemindersScreen extends StatefulWidget {
@@ -15,8 +16,36 @@ class RemindersScreen extends StatefulWidget {
   State<RemindersScreen> createState() => _RemindersScreenState();
 }
 
-class _RemindersScreenState extends State<RemindersScreen> {
+class _RemindersScreenState extends State<RemindersScreen>
+    with WidgetsBindingObserver {
   bool _denied = false;
+
+  /// False when the platform may delay reminders (Android without exact alarms).
+  bool _exact = true;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _checkExact();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  // Back from the system's settings page: the person may have allowed it.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _checkExact();
+  }
+
+  Future<void> _checkExact() async {
+    final exact = await context.services.reminders.canScheduleExactly();
+    if (mounted) setState(() => _exact = exact);
+  }
 
   Future<void> _toggle(bool on) async {
     final reminders = context.services.reminders;
@@ -27,6 +56,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
     }
     final granted = await reminders.enable();
     if (mounted) setState(() => _denied = !granted);
+    await _checkExact();
   }
 
   @override
@@ -40,7 +70,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
       listenable: settings,
       builder: (context, _) {
         final on = settings.remindersOn;
-        return ui.NavigationPage(
+        return DeenPage(
           title: l10n.remindersTitle,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -67,6 +97,27 @@ class _RemindersScreenState extends State<RemindersScreen> {
                   child: Text(
                     l10n.remindersDenied,
                     style: context.type.bodySmall,
+                  ),
+                ),
+              if (on && !_exact)
+                ui.Notice(
+                  tone: ui.NoticeTone.warning,
+                  icon: const Icon(DeenIcons.warning, size: 16),
+                  title: Text(l10n.remindersExactTitle),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 12,
+                    children: [
+                      Text(
+                        l10n.remindersExactBody,
+                        style: context.type.bodySmall,
+                      ),
+                      ui.Button(
+                        variant: ui.ButtonVariant.tonal,
+                        onClick: services.reminders.openExactAlarmSettings,
+                        children: [Text(l10n.remindersExactButton)],
+                      ),
+                    ],
                   ),
                 ),
               if (on) ...[

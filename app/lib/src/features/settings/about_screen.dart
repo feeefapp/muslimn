@@ -7,6 +7,7 @@ import '../../app/services.dart';
 import '../../ui/emblem.dart';
 import '../../ui/format.dart';
 import '../../ui/theme.dart';
+import '../../ui/kit.dart';
 
 /// What Deen is, what it keeps private, and every source it owes credit to.
 class AboutScreen extends StatelessWidget {
@@ -22,7 +23,7 @@ class AboutScreen extends StatelessWidget {
     final pack = services.quran.info();
     final licenseNotice = pack.licenseNotice?.trim() ?? '';
 
-    return ui.NavigationPage(
+    return DeenPage(
       title: l10n.aboutTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -64,6 +65,7 @@ class AboutScreen extends StatelessWidget {
               _credit(title: l10n.creditPlaces, line: l10n.creditPlacesLine),
               _credit(title: l10n.creditFonts, line: l10n.creditFontsLine),
               _credit(title: l10n.creditMethod, line: l10n.creditMethodLine),
+              _credit(title: l10n.creditPhotos, line: l10n.creditPhotosLine),
             ],
           ),
           ui.ListSection(

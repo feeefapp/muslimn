@@ -98,7 +98,7 @@ class PlacePickerScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settings = context.services.settings;
-    return ui.NavigationPage(
+    return DeenPage(
       title: context.l10n.placeTitle,
       child: PlaceSearch(
         selected: settings.place,

@@ -10,7 +10,7 @@ class L10nFr extends L10n {
   L10nFr([String locale = 'fr']) : super(locale);
 
   @override
-  String get appName => 'Deen';
+  String get appName => 'مسلمٌ';
 
   @override
   String get tabToday => 'Aujourd’hui';
@@ -62,7 +62,7 @@ class L10nFr extends L10n {
 
   @override
   String get obSignInBody =>
-      'Connectez-vous pour être reconnu dans les applications Feeef. Deen fonctionne exactement pareil sans compte.';
+      'Connectez-vous pour être reconnu dans les applications Feeef. مسلمٌ fonctionne exactement pareil sans compte.';
 
   @override
   String get signInWithFeeef => 'Se connecter avec Feeef';
@@ -87,7 +87,7 @@ class L10nFr extends L10n {
       'Le Coran et les heures de prière sont sur cet appareil. Tout fonctionne hors ligne.';
 
   @override
-  String get obOpenApp => 'Ouvrir Deen';
+  String get obOpenApp => 'Ouvrir مسلمٌ';
 
   @override
   String stepOf(int step, int total) {
@@ -483,10 +483,10 @@ class L10nFr extends L10n {
   String get signOut => 'Se déconnecter';
 
   @override
-  String get accountHint => 'Facultatif. Rien dans Deen n’exige de compte.';
+  String get accountHint => 'Facultatif. Rien dans مسلمٌ n’exige de compte.';
 
   @override
-  String get aboutTitle => 'À propos de Deen';
+  String get aboutTitle => 'À propos de مسلمٌ';
 
   @override
   String get aboutTagline =>
@@ -502,14 +502,14 @@ class L10nFr extends L10n {
 
   @override
   String get aboutPrivacyBody =>
-      'Votre lieu, vos signets et votre position de lecture restent sur cet appareil. Deen n’a ni statistiques ni publicités.';
+      'Votre lieu, vos signets et votre position de lecture restent sur cet appareil. مسلمٌ n’a ni statistiques ni publicités.';
 
   @override
   String get creditsTitle => 'Données et crédits';
 
   @override
   String get creditsBody =>
-      'Deen s’appuie sur le travail d’autres personnes. Chaque source ci-dessous demande le crédit indiqué.';
+      'مسلمٌ s’appuie sur le travail d’autres personnes. Chaque source ci-dessous demande le crédit indiqué.';
 
   @override
   String get creditQuran => 'Texte du Coran';
@@ -519,7 +519,7 @@ class L10nFr extends L10n {
 
   @override
   String get creditPlacesLine =>
-      'GeoNames (geonames.org), Creative Commons Attribution 4.0';
+      'GeoNames (geonames.org), Creative Commons Attribution 4.0 ; certains noms arabes viennent de Wikidata (CC0)';
 
   @override
   String get creditFonts => 'Polices';
@@ -534,6 +534,13 @@ class L10nFr extends L10n {
   @override
   String get creditMethodLine =>
       'Les paramètres suivent le ministère algérien des Affaires religieuses et des Wakfs. Les heures sont calculées sur votre appareil, non recopiées des tableaux publiés.';
+
+  @override
+  String get creditPhotos => 'Photos de fond';
+
+  @override
+  String get creditPhotosLine =>
+      'Licence Unsplash (libre d’usage) : Alim, Elina Sitnikova, Asfand Yar, Esmonde Yong et Nouman Younas, unsplash.com';
 
   @override
   String packLabel(String id, String version) {
@@ -592,11 +599,11 @@ class L10nFr extends L10n {
 
   @override
   String get remindersHint =>
-      'Une notification pour chaque prière choisie. Deen les programme sur cet appareil et n’envoie rien nulle part.';
+      'Une notification pour chaque prière choisie. مسلمٌ les programme sur cet appareil et n’envoie rien nulle part.';
 
   @override
   String get remindersDenied =>
-      'Les notifications sont désactivées pour Deen. Activez-les dans les réglages de l’appareil.';
+      'Les notifications sont désactivées pour مسلمٌ. Activez-les dans les réglages de l’appareil.';
 
   @override
   String get remindersWhich => 'Me rappeler';
@@ -648,4 +655,47 @@ class L10nFr extends L10n {
 
   @override
   String get hijriDayShift => 'Décalage en jours';
+
+  @override
+  String get remindersExactTitle => 'L’heure exacte est désactivée';
+
+  @override
+  String get remindersExactBody =>
+      'Android peut retarder les rappels jusqu’à une heure. Autorisez « Alarmes et rappels » pour مسلمٌ afin qu’ils arrivent à la minute près.';
+
+  @override
+  String get remindersExactButton => 'Ouvrir les réglages';
+
+  @override
+  String get sectionMac => 'Mac';
+
+  @override
+  String get menuBarShow => 'Afficher dans la barre des menus';
+
+  @override
+  String get menuBarCountdown => 'Prochaine prière à côté de l’icône';
+
+  @override
+  String get menuBarHideDock => 'Masquer l’icône du Dock';
+
+  @override
+  String get menuBarHideDockHint =>
+      'مسلمٌ reste alors dans la barre des menus. Ouvrez-le depuis là.';
+
+  @override
+  String get menuBarLogin => 'Ouvrir à la connexion';
+
+  @override
+  String get menuBarLoginApproval =>
+      'Autorisez مسلمٌ dans Réglages Système, sous Éléments de connexion, pour terminer.';
+
+  @override
+  String get menuBarLoginOpenSettings => 'Ouvrir les éléments de connexion';
+
+  @override
+  String get menuBarQuit => 'Quitter';
+
+  @override
+  String get menuBarNoPlace =>
+      'Choisissez votre ville dans l’app pour voir ici les horaires de prière.';
 }

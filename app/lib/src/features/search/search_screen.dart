@@ -40,7 +40,7 @@ class _SearchScreenState extends State<SearchScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
 
-    return ui.NavigationPage(
+    return DeenPage(
       title: l10n.searchTitle,
       child: ListenableBuilder(
         listenable: _controller,

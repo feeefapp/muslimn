@@ -8,6 +8,7 @@ import '../../data/models.dart';
 import '../../ui/format.dart';
 import '../../ui/marker.dart';
 import '../../ui/theme.dart';
+import '../../ui/kit.dart';
 import 'ayah_sheet.dart';
 import 'text_size.dart';
 
@@ -149,7 +150,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
           final basmala = services.quran.info().basmala;
           final showBasmala =
               _surah.id != 1 && _surah.id != 9 && basmala != null;
-          return ui.NavigationPage(
+          return DeenPage(
             title: context.surahName(_surah),
             titleDisplay: ui.TitleDisplay.inline,
             contentPadding: 16,

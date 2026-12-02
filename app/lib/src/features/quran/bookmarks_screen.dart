@@ -28,7 +28,7 @@ class BookmarksScreen extends StatelessWidget {
               int.parse(key.split(':')[1]),
             ),
         ]..sort((a, b) => a.ordinal.compareTo(b.ordinal));
-        return ui.NavigationPage(
+        return DeenPage(
           title: context.l10n.bookmarks,
           child: ayat.isEmpty
               ? const _Empty()

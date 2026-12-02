@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:deen/src/app/app.dart';
 import 'package:deen/src/app/bootstrap.dart';
 import 'package:deen/src/app/services.dart';
+import 'package:deen/src/features/prayer/sky.dart';
 import 'package:deen/src/auth/feeef_auth.dart';
 import 'package:deen/src/data/models.dart';
 import 'package:deen/src/notify/reminder.dart';
@@ -56,6 +58,16 @@ class FakeScheduler implements ReminderScheduler {
 
   @override
   Future<void> cancelAll() async => pending = [];
+
+  /// Whether the fake platform lets reminders arrive on the minute.
+  bool exact = true;
+  int exactSettingsOpened = 0;
+
+  @override
+  Future<bool> canScheduleExactly() async => exact;
+
+  @override
+  Future<void> openExactAlarmSettings() async => exactSettingsOpened++;
 }
 
 /// Builds real services: the real bridge, the real base pack (installed from the bundled assets
@@ -107,7 +119,34 @@ void usePhone(WidgetTester tester, {double width = 390, double height = 844}) {
 bool _fontsLoaded = false;
 
 /// Registers the design package's fonts so screenshots render real glyphs, not test boxes.
+/// Decodes Today's photos into the image cache, so a screenshot taken a moment later shows them
+/// (a test clock never waits for the real decoder).
+Future<void> loadPhotos(WidgetTester tester) async {
+  await tester.runAsync(() async {
+    for (final phase in SkyPhase.values) {
+      final done = Completer<void>();
+      final stream = ResizeImage(
+        AssetImage(phase.asset),
+        width: 1080,
+      ).resolve(ImageConfiguration.empty);
+      late final ImageStreamListener listener;
+      listener = ImageStreamListener(
+        (_, _) {
+          if (!done.isCompleted) done.complete();
+          stream.removeListener(listener);
+        },
+        onError: (error, stack) {
+          if (!done.isCompleted) done.completeError(error, stack);
+        },
+      );
+      stream.addListener(listener);
+      await done.future;
+    }
+  });
+}
+
 Future<void> loadFonts(WidgetTester tester) async {
+  await loadPhotos(tester);
   if (_fontsLoaded) return;
   await tester.runAsync(() async {
     Future<void> load(String family, List<String> files) async {
@@ -144,13 +183,20 @@ Future<void> pumpApp(
   WidgetTester tester,
   Services services, {
   Widget? home,
+  bool transparent = false,
 }) async {
   await tester.pumpWidget(
     RepaintBoundary(
       key: _boundaryKey,
-      child: DeenApp(services: services, home: home),
+      child: DeenApp(services: services, home: home, transparent: transparent),
     ),
   );
+  await settle(tester);
+}
+
+/// Pumps any root widget inside the screenshot boundary (the boot splash sits above the app).
+Future<void> pumpRoot(WidgetTester tester, Widget root) async {
+  await tester.pumpWidget(RepaintBoundary(key: _boundaryKey, child: root));
   await settle(tester);
 }
 

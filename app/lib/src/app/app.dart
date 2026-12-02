@@ -14,12 +14,21 @@ class DeenApp extends StatelessWidget {
   /// The widest the app's content gets, in logical pixels.
   static const double maxContentWidth = 560;
 
-  const DeenApp({required this.services, this.home, super.key});
+  const DeenApp({
+    required this.services,
+    this.home,
+    this.transparent = false,
+    super.key,
+  });
 
   final Services services;
 
   /// Replaces the first screen. Tests and screenshots use it to open a screen directly.
   final Widget? home;
+
+  /// Paints no ground colour, so a window of any shape can show what is behind it (the macOS menu
+  /// bar panel, whose corners and arrow are transparent).
+  final bool transparent;
 
   @override
   Widget build(BuildContext context) {
@@ -61,9 +70,8 @@ class DeenApp extends StatelessWidget {
                 language: DeenLang.of(Localizations.localeOf(context)),
                 arabicIndicDigits: settings.arabicIndicDigits,
                 child: Builder(
-                  builder: (context) => ColoredBox(
-                    color: context.colors.ground,
-                    child: Align(
+                  builder: (context) {
+                    final content = Align(
                       alignment: Alignment.topCenter,
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(
@@ -71,8 +79,14 @@ class DeenApp extends StatelessWidget {
                         ),
                         child: child ?? const SizedBox.shrink(),
                       ),
-                    ),
-                  ),
+                    );
+                    return transparent
+                        ? content
+                        : ColoredBox(
+                            color: context.colors.ground,
+                            child: content,
+                          );
+                  },
                 ),
               );
             },

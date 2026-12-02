@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 
 import '../../l10n/app_localizations.dart';
-import '../data/models.dart';
 import '../data/settings.dart';
+import '../ui/format.dart' show prayerNameOf;
 import '../ui/theme.dart';
 import 'reminder.dart';
 import 'scheduler.dart';
@@ -68,6 +68,12 @@ class ReminderCoordinator with WidgetsBindingObserver {
 
   Future<void> disable() => _settings.setRemindersOn(false);
 
+  /// See [ReminderScheduler.canScheduleExactly].
+  Future<bool> canScheduleExactly() => _scheduler.canScheduleExactly();
+
+  /// See [ReminderScheduler.openExactAlarmSettings].
+  Future<void> openExactAlarmSettings() => _scheduler.openExactAlarmSettings();
+
   void _onSettings() => unawaited(reschedule());
 
   /// Replaces the pending notifications with a fresh plan, if it differs from the last one.
@@ -111,7 +117,7 @@ class ReminderCoordinator with WidgetsBindingObserver {
     );
     _scheduled = true;
     await _scheduler.replaceAll(reminders, (r) {
-      final prayer = _prayerName(l10n, r.prayer);
+      final prayer = prayerNameOf(l10n, r.prayer);
       return ReminderText(
         title: prayer,
         body: digits(
@@ -122,13 +128,4 @@ class ReminderCoordinator with WidgetsBindingObserver {
       );
     });
   }
-
-  static String _prayerName(L10n l10n, Prayer p) => switch (p) {
-    Prayer.fajr => l10n.prayerFajr,
-    Prayer.sunrise => l10n.prayerSunrise,
-    Prayer.dhuhr => l10n.prayerDhuhr,
-    Prayer.asr => l10n.prayerAsr,
-    Prayer.maghrib => l10n.prayerMaghrib,
-    Prayer.isha => l10n.prayerIsha,
-  };
 }

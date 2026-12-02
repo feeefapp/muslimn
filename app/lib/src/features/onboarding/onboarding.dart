@@ -6,6 +6,7 @@ import '../../app/services.dart';
 import '../../ui/emblem.dart';
 import '../../ui/format.dart';
 import '../../ui/theme.dart';
+import '../../ui/kit.dart';
 import '../places/place_picker.dart';
 
 /// First launch: language, place, an optional Feeef account, done. Nothing here needs the
@@ -194,7 +195,7 @@ class _Welcome extends StatelessWidget {
       236.0,
     );
 
-    return ui.NavigationPage(
+    return DeenPage(
       title: l10n.appName,
       titleDisplay: ui.TitleDisplay.inline,
       hideBar: true,
@@ -236,10 +237,12 @@ class _Welcome extends StatelessWidget {
                   const SizedBox(height: 18),
                   Text(
                     l10n.appName,
-                    style: type.label.copyWith(
-                      color: c.muted,
-                      fontSize: type.lang.isArabic ? 20 : 14,
-                      letterSpacing: type.lang.isArabic ? 0 : 8,
+                    textDirection: TextDirection.rtl,
+                    style: type.headline.copyWith(
+                      color: c.ink,
+                      fontSize: 34,
+                      fontWeight: FontWeight.w300,
+                      letterSpacing: 0,
                     ),
                   ),
                   const SizedBox(height: 32),
@@ -280,7 +283,7 @@ class _PlaceStep extends StatelessWidget {
     final l10n = context.l10n;
     final settings = context.services.settings;
 
-    return ui.NavigationPage(
+    return DeenPage(
       title: l10n.obPlaceTitle,
       titleDisplay: ui.TitleDisplay.large,
       subtitle: Text(l10n.obPlaceBody),
@@ -320,7 +323,7 @@ class _AccountStep extends StatelessWidget {
     final c = context.colors;
     final profile = context.services.settings.profile;
 
-    return ui.NavigationPage(
+    return DeenPage(
       title: l10n.obSignInTitle,
       titleDisplay: ui.TitleDisplay.large,
       subtitle: Text(l10n.obSignInBody),
@@ -392,7 +395,7 @@ class _Ready extends StatelessWidget {
     final type = context.type;
     final c = context.colors;
 
-    return ui.NavigationPage(
+    return DeenPage(
       title: l10n.obReadyTitle,
       titleDisplay: ui.TitleDisplay.large,
       subtitle: Text(l10n.obReadyBody),

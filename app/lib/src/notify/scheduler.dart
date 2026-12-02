@@ -15,6 +15,38 @@ abstract interface class ReminderScheduler {
   );
 
   Future<void> cancelAll();
+
+  /// Whether a reminder can arrive at its exact minute. True everywhere except Android 12 and
+  /// later, where the person allows "Alarms & reminders" for the app in Settings; without it Android
+  /// may hold a reminder for up to an hour.
+  Future<bool> canScheduleExactly();
+
+  /// Opens the system page where the person allows exact alarms. Does nothing off Android.
+  Future<void> openExactAlarmSettings();
+}
+
+/// A scheduler that does nothing. For a second Flutter engine in the same process (the macOS menu
+/// bar panel) that must never touch the reminders the main engine plans.
+class IdleScheduler implements ReminderScheduler {
+  const IdleScheduler();
+
+  @override
+  Future<bool> requestPermission() async => false;
+
+  @override
+  Future<void> replaceAll(
+    List<Reminder> reminders,
+    ReminderText Function(Reminder) text,
+  ) async {}
+
+  @override
+  Future<void> cancelAll() async {}
+
+  @override
+  Future<bool> canScheduleExactly() async => true;
+
+  @override
+  Future<void> openExactAlarmSettings() async {}
 }
 
 /// The words of one notification, already localized.
@@ -44,7 +76,7 @@ class LocalNotificationScheduler implements ReminderScheduler {
 
   Future<void> _init() => _ready ??= _plugin.initialize(
     settings: const InitializationSettings(
-      android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+      android: AndroidInitializationSettings('@drawable/ic_stat_deen'),
       iOS: DarwinInitializationSettings(
         requestAlertPermission: false,
         requestBadgePermission: false,
@@ -80,11 +112,26 @@ class LocalNotificationScheduler implements ReminderScheduler {
       return await mac.requestPermissions(alert: true, sound: true) ?? false;
     }
     if (android != null) {
-      final ok = await android.requestNotificationsPermission() ?? false;
-      await android.requestExactAlarmsPermission();
-      return ok;
+      return await android.requestNotificationsPermission() ?? false;
     }
     return false;
+  }
+
+  AndroidFlutterLocalNotificationsPlugin? get _android => _plugin
+      .resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin
+      >();
+
+  @override
+  Future<bool> canScheduleExactly() async {
+    final android = _android;
+    if (android == null) return true;
+    return await android.canScheduleExactNotifications() ?? false;
+  }
+
+  @override
+  Future<void> openExactAlarmSettings() async {
+    await _android?.requestExactAlarmsPermission();
   }
 
   @override
@@ -94,6 +141,9 @@ class LocalNotificationScheduler implements ReminderScheduler {
   ) async {
     await _init();
     await _plugin.cancelAll();
+    // Without the exact-alarm permission a reminder still arrives, but Android may hold it for up
+    // to an hour; the Reminders screen tells the person how to allow it.
+    final exact = await canScheduleExactly();
     for (final r in reminders) {
       final words = text(r);
       await _plugin.zonedSchedule(
@@ -106,7 +156,9 @@ class LocalNotificationScheduler implements ReminderScheduler {
           iOS: DarwinNotificationDetails(),
           macOS: DarwinNotificationDetails(),
         ),
-        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        androidScheduleMode: exact
+            ? AndroidScheduleMode.exactAllowWhileIdle
+            : AndroidScheduleMode.inexactAllowWhileIdle,
       );
     }
   }

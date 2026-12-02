@@ -47,7 +47,7 @@ class _QuranHomeState extends State<QuranHome> {
       listenable: settings,
       builder: (context, _) {
         final last = settings.lastRead;
-        return ui.NavigationPage(
+        return DeenPage(
           title: l10n.quranTitle,
           trailing: ui.ToolbarGroup(
             label: l10n.quranTitle,
