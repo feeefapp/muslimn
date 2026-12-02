@@ -19,9 +19,8 @@ The app is called **مسلمٌ** ("a Muslim", written with tanwin; its mark is t
 **macOS (12 or later, Apple silicon and Intel):** get the latest DMG from
 [Releases](https://github.com/feeefapp/muslimn/releases/latest), open it and drag the app to Applications.
 
-> The first builds are signed with a Developer ID but **not yet notarized**, so macOS asks before the first
-> open: right-click the app and choose **Open**, or allow it under *System Settings, Privacy & Security,
-> Open Anyway*. Check the download against `SHA256SUMS.txt` on the release page.
+> The app is signed with a Developer ID and **notarized by Apple**, so it opens normally. Check the download
+> against `SHA256SUMS.txt` on the release page.
 
 Android and iOS projects are in the repository; build them from source for now (see
 [Build from source](#build-from-source)). There is no store release yet.

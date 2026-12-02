@@ -62,8 +62,10 @@ key as a first key and rotate it as described in the ceremony.
 2. `scripts/release-macos.sh <pack dir>` builds the universal app, signs it with the Developer ID in the
    keychain, and writes the DMG, a zip, the pack files and `SHA256SUMS.txt` to `out/release/`. It puts the
    dev-signed pack that local runs bundle back afterwards.
-3. Notarize: store credentials once (`xcrun notarytool store-credentials <profile>`) and run the script with
-   `DEEN_NOTARY_PROFILE=<profile>`. Without it the DMG is signed only and macOS asks on the first open.
+3. Notarize: store credentials once (`xcrun notarytool store-credentials <profile>`, with an App Store Connect
+   API key: `--key AuthKey_X.p8 --key-id X --issuer <issuer id>`) and run the script with
+   `DEEN_NOTARY_PROFILE=<profile>`. The DMG is submitted and stapled. Without it the DMG is signed only and
+   macOS asks on the first open. Release 0.1.0 is notarized (profile `muslimn-notary`, on the maintainer's Mac).
 4. Tag `vX.Y.Z`, create the release and upload `out/release/*` (the pack assets belong to the `packs-` release).
 
 `.github/workflows/release-macos.yml` does steps 2 to 4 on a tag. It needs the secrets listed at its top
@@ -80,4 +82,5 @@ version. These come from the manifest; the app renders them.
 - Choose and document where release packs are hosted (a plain object store plus a CDN is enough; no server
   logic is needed).
 - The offline signing helper (today `deen-packer build-base --key-file` does it on whichever machine holds the key).
-- Notarize the macOS DMG and make CI do it.
+- Make CI notarize (it needs the Developer ID certificate and the API key as secrets; today releases are
+  built and notarized on the maintainer's Mac).
