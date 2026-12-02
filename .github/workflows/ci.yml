@@ -1,0 +1,154 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  RUSTFLAGS: "-D warnings"
+
+jobs:
+  rust:
+    name: Rust (fmt, clippy, tests, docs)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The toolchain is pinned in rust-toolchain.toml; rustup installs it on first use.
+      - run: rustup show
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-nextest
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo nextest run --workspace --locked
+      - run: cargo test --workspace --doc --locked
+      - run: cargo doc --workspace --no-deps --locked
+        env:
+          RUSTDOCFLAGS: "-D warnings"
+
+  deny:
+    name: Dependencies (licenses, advisories, bans)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EmbarkStudios/cargo-deny-action@v2
+
+  conformance:
+    name: Conformance vectors are current
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.12.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: make conformance
+
+  design:
+    name: Icon font and fonts rebuild identically
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.12.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r design/requirements.txt
+      - run: make design
+        env:
+          REQUIRE_PY: "1"
+
+  app:
+    name: Flutter app (analyze, tests that need no pack)
+    runs-on: ubuntu-latest
+    # Needs the FEEEF_UI_TOKEN secret, which forks do not get (ADR 0007).
+    if: ${{ github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show
+      - uses: Swatinem/rust-cache@v2
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.0"
+          channel: stable
+          cache: true
+      - run: cargo build -p deen-bridge --features dev-key --locked
+      # feeef_ui is a private git dependency (ADR 0007): a read-only token for github.com/feeefapp
+      # lets git resolve it. Without the secret (forks) this job cannot build.
+      - name: Let git read the Feeef UI kit
+        env:
+          FEEEF_UI_TOKEN: ${{ secrets.FEEEF_UI_TOKEN }}
+        run: |
+          git config --global url."https://x-access-token:${FEEEF_UI_TOKEN}@github.com/feeefapp/".insteadOf "https://github.com/feeefapp/"
+      - working-directory: app
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test test/auth_test.dart test/app_info_test.dart test/data_test.dart test/engine_test.dart
+
+  pack:
+    name: Base pack builds and verifies (needs the raw Tanzil text)
+    runs-on: ubuntu-latest
+    # The Tanzil text cannot be downloaded by a script (its page requires accepting terms), so this
+    # job runs only when a maintainer has made it available as the TANZIL_TEXT_B64 secret.
+    if: ${{ github.event_name == 'push' }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show
+      - uses: Swatinem/rust-cache@v2
+      - name: Place the Tanzil text
+        env:
+          TANZIL_TEXT_B64: ${{ secrets.TANZIL_TEXT_B64 }}
+        run: |
+          if [ -z "$TANZIL_TEXT_B64" ]; then echo "::notice::TANZIL_TEXT_B64 not set; skipping pack build"; echo SKIP=1 >> "$GITHUB_ENV"; exit 0; fi
+          mkdir -p data/raw/tanzil-uthmani
+          echo "$TANZIL_TEXT_B64" | base64 -d > data/raw/tanzil-uthmani/quran-uthmani.txt
+      - if: env.SKIP != '1'
+        run: cargo run -q -p deen-packer --locked -- fetch
+      - if: env.SKIP != '1'
+        run: cargo test -p deen-packer --locked --test real_base_pack -- --nocapture
+      - if: env.SKIP != '1'
+        run: |
+          cargo run -q -p deen-packer --locked -- build-base --dev-key --out out/base
+          cargo run -q -p deen-packer --locked -- verify --dev-key out/base
+      # The full app suite needs the real pack: widget tests and the screenshots render real text.
+      - if: env.SKIP != '1'
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.0"
+          channel: stable
+          cache: true
+      - if: env.SKIP != '1'
+        env:
+          FEEEF_UI_TOKEN: ${{ secrets.FEEEF_UI_TOKEN }}
+        run: git config --global url."https://x-access-token:${FEEEF_UI_TOKEN}@github.com/feeefapp/".insteadOf "https://github.com/feeefapp/"
+      - if: env.SKIP != '1'
+        run: |
+          cp out/base/base.db.zst out/base/manifest.json out/base/manifest.sig app/assets/packs/
+          cargo build -p deen-bridge --features dev-key --locked
+          cd app && flutter pub get && flutter test
+        env:
+          DEEN_SHOT_DIR: ${{ runner.temp }}/screenshots
+      - if: env.SKIP != '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-screenshots
+          path: ${{ runner.temp }}/screenshots

@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deen design specimen</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="icons/dist/deen-icons.css">
+<style>
+:root {
+  --bg: #fbfaf6; --panel: #ffffff; --ink: #1a1d1b; --muted: #636864; --line: rgba(26,29,27,.14); --hair: rgba(26,29,27,.08);
+  --accent: #1d6b57; --accent-ink: #ffffff; --tint: rgba(29,107,87,.08);
+  --ui: "Deen Sans", system-ui, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+  --quran: "Amiri Quran", "Amiri", "Scheherazade New", serif;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0f1211; --panel: #151918; --ink: #e9eeeb; --muted: #98a19c; --line: rgba(233,238,235,.18); --hair: rgba(233,238,235,.09);
+  --accent: #5cc4a6; --accent-ink: #0b1a15; --tint: rgba(92,196,166,.1);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1211; --panel: #151918; --ink: #e9eeeb; --muted: #98a19c; --line: rgba(233,238,235,.18); --hair: rgba(233,238,235,.09);
+    --accent: #5cc4a6; --accent-ink: #0b1a15; --tint: rgba(92,196,166,.1);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; color: var(--ink); background: var(--bg); font: 300 16px/1.75 var(--ui); -webkit-font-smoothing: antialiased; }
+:lang(fr), :lang(en) { line-height: 1.5; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 96px; }
+header.bar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--hair); }
+header.bar .wrap { display: flex; align-items: center; gap: 12px; padding-block: 12px; }
+header.bar h1 { margin: 0; font-weight: 200; font-size: 28px; line-height: 1.4; flex: 1; }
+button.t { font: 500 13px/1 var(--ui); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+button.t[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+h2 { font-weight: 200; font-size: 30px; line-height: 1.45; margin: 56px 0 4px; }
+h2 + p.note { margin: 0 0 20px; color: var(--muted); font-size: 14px; line-height: 1.6; max-width: 70ch; }
+h3 { font-weight: 500; font-size: 13px; line-height: 1.4; margin: 28px 0 10px; color: var(--muted); letter-spacing: .02em; text-transform: uppercase; }
+h3 small { font-weight: 300; margin-inline-start: 6px; }
+.panel { background: var(--panel); border: 1px solid var(--hair); border-radius: 16px; padding: 20px; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; direction: ltr; unicode-bidi: isolate; }
+
+/* icon grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px; }
+.cell { margin: 0; background: var(--panel); border: 1px solid var(--hair); border-radius: 12px; padding: 14px 10px 10px; text-align: center; }
+.grid .di { transform: none !important; }
+.cell .row { display: flex; align-items: center; justify-content: center; gap: 14px; height: 44px; color: var(--ink); }
+.cell figcaption { margin-top: 10px; direction: ltr; line-height: 1.3; }
+.cell figcaption b { display: block; font-weight: 500; font-size: 12px; word-break: break-all; }
+.cell figcaption small { display: block; font-size: 11px; color: var(--muted); }
+.cell figcaption em { font-style: normal; display: inline-block; margin-top: 4px; font-size: 10px; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 1px 7px; }
+
+/* direction check */
+.dircheck { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.dircheck .panel { display: grid; gap: 14px; }
+.dircheck .tag { font: 500 12px/1 var(--ui); color: var(--muted); }
+.ico-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.ico-row span { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; color: var(--muted); direction: ltr; }
+.backbtn { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
+
+/* type */
+.scale { display: grid; gap: 0; border: 1px solid var(--hair); border-radius: 16px; overflow: hidden; background: var(--panel); }
+.scale .head, .scale .line { display: grid; grid-template-columns: 110px repeat(3, 1fr); gap: 16px; padding: 16px 20px; align-items: baseline; }
+.scale .head { font: 500 12px/1 var(--ui); color: var(--muted); background: var(--tint); }
+.scale .line { border-top: 1px solid var(--hair); }
+.scale .role { font: 500 12px/1.4 var(--ui); color: var(--muted); }
+.scale .role small { display: block; font-weight: 300; }
+.scale .sample { overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .scale .head { display: none; }
+  .scale .line { grid-template-columns: 1fr; gap: 6px; }
+}
+.weights { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.weights .panel div { font-size: 28px; line-height: 1.5; }
+.weights .panel small { color: var(--muted); font-size: 12px; font-weight: 500; }
+.nums { font-size: 28px; line-height: 1.5; }
+.nums span { display: block; direction: ltr; text-align: start; font-variant-numeric: tabular-nums; }
+
+/* quran */
+.quran { font-family: var(--quran); font-weight: 400; font-size: 34px; line-height: 2.2; text-align: justify; text-align-last: center; font-feature-settings: "liga", "calt", "mark", "mkmk"; }
+.quran.sm { font-size: 24px; line-height: 2; }
+.quran .bis { display: block; text-align: center; }
+.marks { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+.marks div { text-align: center; border: 1px solid var(--hair); border-radius: 10px; padding: 6px 2px 4px; }
+.marks b { display: block; font: 400 36px/1.9 var(--quran); }
+.marks small { font: 400 10px/1.4 ui-monospace, Menlo, monospace; color: var(--muted); }
+.quran-ctl { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; color: var(--muted); font-size: 13px; }
+.quran-ctl input { accent-color: var(--accent); }
+
+/* in context */
+.ctx { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; align-items: start; }
+.times { list-style: none; margin: 0; padding: 0; }
+.times li { display: flex; align-items: center; gap: 14px; padding: 12px 4px; border-top: 1px solid var(--hair); }
+.times li:first-child { border-top: 0; }
+.times li .name { flex: 1; font-size: 17px; line-height: 1.75; }
+.times li .at { font-size: 20px; line-height: 1.4; font-variant-numeric: tabular-nums; direction: ltr; }
+.times li.now { color: var(--accent); }
+.times li.now .name { font-weight: 500; }
+.times li .di { color: var(--muted); }
+.times li.now .di { color: var(--accent); }
+.tabbar { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid var(--hair); border-radius: 22px; padding: 8px 4px; background: var(--panel); }
+.tabbar a { display: grid; justify-items: center; gap: 4px; padding: 8px 0; color: var(--muted); font: 300 12px/1.5 var(--ui); text-decoration: none; border-radius: 16px; }
+.tabbar a[aria-current] { color: var(--ink); font-weight: 500; background: var(--tint); }
+.foot { margin-top: 56px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <h1>هوية «دين» البصرية</h1>
+  <button class="t" id="btn-theme" type="button" aria-pressed="false">Dark</button>
+  <button class="t" id="btn-dir" type="button" aria-pressed="true">RTL</button>
+</div></header>
+
+<main class="wrap">
+
+<h2>الأيقونات</h2>
+<p class="note" lang="en" dir="ltr">Phosphor thin geometry plus original Deen glyphs: one 256 grid, 8-unit round stroke, so 0.5px at 16, 0.75px at 24, 1px at 32. Each cell shows 16, 24 and 32. Pills mark icons that mirror in right-to-left; the catalog always shows the raw glyph, the check below shows the flip.</p>
+<!--icons:start-->
+<h3 lang="en" dir="ltr">Prayer and time<small>10</small></h3>
+<div class="grid">
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-bell"></i><i class="di di-24 di-bell"></i><i class="di di-32 di-bell"></i></div>
+  <figcaption><b>bell</b><small>U+E003</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-bell-slash"></i><i class="di di-24 di-bell-slash"></i><i class="di di-32 di-bell-slash"></i></div>
+  <figcaption><b>bell-slash</b><small>U+E004</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-calendar"></i><i class="di di-24 di-calendar"></i><i class="di di-32 di-calendar"></i></div>
+  <figcaption><b>calendar</b><small>U+E009</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-clock"></i><i class="di di-24 di-clock"></i><i class="di di-32 di-clock"></i></div>
+  <figcaption><b>clock</b><small>U+E011</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-moon"></i><i class="di di-24 di-moon"></i><i class="di di-32 di-moon"></i></div>
+  <figcaption><b>moon</b><small>U+E021</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-moon-stars"></i><i class="di di-24 di-moon-stars"></i><i class="di di-32 di-moon-stars"></i></div>
+  <figcaption><b>moon-stars</b><small>U+E022</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-sun"></i><i class="di di-24 di-sun"></i><i class="di di-32 di-sun"></i></div>
+  <figcaption><b>sun</b><small>U+E03A</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-sun-horizon"></i><i class="di di-24 di-sun-horizon"></i><i class="di di-32 di-sun-horizon"></i></div>
+  <figcaption><b>sun-horizon</b><small>U+E03B</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-sunrise"></i><i class="di di-24 di-sunrise"></i><i class="di di-32 di-sunrise"></i></div>
+  <figcaption><b>sunrise</b><small>U+E03C · custom</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-sunset"></i><i class="di di-24 di-sunset"></i><i class="di di-32 di-sunset"></i></div>
+  <figcaption><b>sunset</b><small>U+E03D · custom</small></figcaption>
+</figure>
+</div>
+<h3 lang="en" dir="ltr">Islamic<small>8</small></h3>
+<div class="grid">
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-kaaba"></i><i class="di di-24 di-kaaba"></i><i class="di di-32 di-kaaba"></i></div>
+  <figcaption><b>kaaba</b><small>U+E01D · custom</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-mosque"></i><i class="di di-24 di-mosque"></i><i class="di di-32 di-mosque"></i></div>
+  <figcaption><b>mosque</b><small>U+E025 · custom</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-prayer-rug"></i><i class="di di-24 di-prayer-rug"></i><i class="di di-32 di-prayer-rug"></i></div>
+  <figcaption><b>prayer-rug</b><small>U+E02A · custom</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-qibla"></i><i class="di di-24 di-qibla"></i><i class="di di-32 di-qibla"></i></div>
+  <figcaption><b>qibla</b><small>U+E02B · custom</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-rehal"></i><i class="di di-24 di-rehal"></i><i class="di di-32 di-rehal"></i></div>
+  <figcaption><b>rehal</b><small>U+E02D · custom</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-rub-el-hizb"></i><i class="di di-24 di-rub-el-hizb"></i><i class="di di-32 di-rub-el-hizb"></i></div>
+  <figcaption><b>rub-el-hizb</b><small>U+E02F · custom</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-star-and-crescent"></i><i class="di di-24 di-star-and-crescent"></i><i class="di di-32 di-star-and-crescent"></i></div>
+  <figcaption><b>star-and-crescent</b><small>U+E039</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-tasbih"></i><i class="di di-24 di-tasbih"></i><i class="di di-32 di-tasbih"></i></div>
+  <figcaption><b>tasbih</b><small>U+E03E · custom</small></figcaption>
+</figure>
+</div>
+<h3 lang="en" dir="ltr">Reading<small>5</small></h3>
+<div class="grid">
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-book-bookmark"></i><i class="di di-24 di-book-bookmark"></i><i class="di di-32 di-book-bookmark"></i></div>
+  <figcaption><b>book-bookmark</b><small>U+E005</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-book-open"></i><i class="di di-24 di-book-open"></i><i class="di di-32 di-book-open"></i></div>
+  <figcaption><b>book-open</b><small>U+E006</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-book-open-text"></i><i class="di di-24 di-book-open-text"></i><i class="di di-32 di-book-open-text"></i></div>
+  <figcaption><b>book-open-text</b><small>U+E007</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-quotes"></i><i class="di di-24 di-quotes"></i><i class="di di-32 di-quotes"></i></div>
+  <figcaption><b>quotes</b><small>U+E02C</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-scroll"></i><i class="di di-24 di-scroll"></i><i class="di di-32 di-scroll"></i></div>
+  <figcaption><b>scroll</b><small>U+E030</small></figcaption>
+</figure>
+</div>
+<h3 lang="en" dir="ltr">Interface<small>27</small></h3>
+<div class="grid">
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-bookmark"></i><i class="di di-24 di-bookmark"></i><i class="di di-32 di-bookmark"></i></div>
+  <figcaption><b>bookmark</b><small>U+E008</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-chat"></i><i class="di di-24 di-chat"></i><i class="di di-32 di-chat"></i></div>
+  <figcaption><b>chat</b><small>U+E00E</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-check"></i><i class="di di-24 di-check"></i><i class="di di-32 di-check"></i></div>
+  <figcaption><b>check</b><small>U+E00F</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-check-circle"></i><i class="di di-24 di-check-circle"></i><i class="di di-32 di-check-circle"></i></div>
+  <figcaption><b>check-circle</b><small>U+E010</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-contrast"></i><i class="di di-24 di-contrast"></i><i class="di di-32 di-contrast"></i></div>
+  <figcaption><b>contrast</b><small>U+E012</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-copy"></i><i class="di di-24 di-copy"></i><i class="di di-32 di-copy"></i></div>
+  <figcaption><b>copy</b><small>U+E013</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-edit"></i><i class="di di-24 di-edit"></i><i class="di di-32 di-edit"></i></div>
+  <figcaption><b>edit</b><small>U+E015</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-filter"></i><i class="di di-24 di-filter"></i><i class="di di-32 di-filter"></i></div>
+  <figcaption><b>filter</b><small>U+E018</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-globe"></i><i class="di di-24 di-globe"></i><i class="di di-32 di-globe"></i></div>
+  <figcaption><b>globe</b><small>U+E019</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-heart"></i><i class="di di-24 di-heart"></i><i class="di di-32 di-heart"></i></div>
+  <figcaption><b>heart</b><small>U+E01B</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-info"></i><i class="di di-24 di-info"></i><i class="di di-32 di-info"></i></div>
+  <figcaption><b>info</b><small>U+E01C</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-list"></i><i class="di di-24 di-list"></i><i class="di di-32 di-list"></i></div>
+  <figcaption><b>list</b><small>U+E01E</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-minus"></i><i class="di di-24 di-minus"></i><i class="di di-32 di-minus"></i></div>
+  <figcaption><b>minus</b><small>U+E020</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-more"></i><i class="di di-24 di-more"></i><i class="di di-32 di-more"></i></div>
+  <figcaption><b>more</b><small>U+E023</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-more-vertical"></i><i class="di di-24 di-more-vertical"></i><i class="di di-32 di-more-vertical"></i></div>
+  <figcaption><b>more-vertical</b><small>U+E024</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-plus"></i><i class="di di-24 di-plus"></i><i class="di di-32 di-plus"></i></div>
+  <figcaption><b>plus</b><small>U+E029</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-search"></i><i class="di di-24 di-search"></i><i class="di di-32 di-search"></i></div>
+  <figcaption><b>search</b><small>U+E031</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-settings"></i><i class="di di-24 di-settings"></i><i class="di di-32 di-settings"></i></div>
+  <figcaption><b>settings</b><small>U+E032</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-share"></i><i class="di di-24 di-share"></i><i class="di di-32 di-share"></i></div>
+  <figcaption><b>share</b><small>U+E033</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-sliders"></i><i class="di di-24 di-sliders"></i><i class="di di-32 di-sliders"></i></div>
+  <figcaption><b>sliders</b><small>U+E036</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-sparkle"></i><i class="di di-24 di-sparkle"></i><i class="di di-32 di-sparkle"></i></div>
+  <figcaption><b>sparkle</b><small>U+E037</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-text-size"></i><i class="di di-24 di-text-size"></i><i class="di di-32 di-text-size"></i></div>
+  <figcaption><b>text-size</b><small>U+E03F</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-translate"></i><i class="di di-24 di-translate"></i><i class="di di-32 di-translate"></i></div>
+  <figcaption><b>translate</b><small>U+E040</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-trash"></i><i class="di di-24 di-trash"></i><i class="di di-32 di-trash"></i></div>
+  <figcaption><b>trash</b><small>U+E041</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-user"></i><i class="di di-24 di-user"></i><i class="di di-32 di-user"></i></div>
+  <figcaption><b>user</b><small>U+E042</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-warning"></i><i class="di di-24 di-warning"></i><i class="di di-32 di-warning"></i></div>
+  <figcaption><b>warning</b><small>U+E043</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-x"></i><i class="di di-24 di-x"></i><i class="di di-32 di-x"></i></div>
+  <figcaption><b>x</b><small>U+E045</small></figcaption>
+</figure>
+</div>
+<h3 lang="en" dir="ltr">Direction<small>7</small></h3>
+<div class="grid">
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-arrow-left"></i><i class="di di-24 di-arrow-left"></i><i class="di di-32 di-arrow-left"></i></div>
+  <figcaption><b>arrow-left</b><small>U+E000</small><em>mirrors</em></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-arrow-right"></i><i class="di di-24 di-arrow-right"></i><i class="di di-32 di-arrow-right"></i></div>
+  <figcaption><b>arrow-right</b><small>U+E001</small><em>mirrors</em></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-arrow-up-right"></i><i class="di di-24 di-arrow-up-right"></i><i class="di di-32 di-arrow-up-right"></i></div>
+  <figcaption><b>arrow-up-right</b><small>U+E002</small><em>mirrors</em></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-caret-down"></i><i class="di di-24 di-caret-down"></i><i class="di di-32 di-caret-down"></i></div>
+  <figcaption><b>caret-down</b><small>U+E00A</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-caret-left"></i><i class="di di-24 di-caret-left"></i><i class="di di-32 di-caret-left"></i></div>
+  <figcaption><b>caret-left</b><small>U+E00B</small><em>mirrors</em></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-caret-right"></i><i class="di di-24 di-caret-right"></i><i class="di di-32 di-caret-right"></i></div>
+  <figcaption><b>caret-right</b><small>U+E00C</small><em>mirrors</em></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-caret-up"></i><i class="di di-24 di-caret-up"></i><i class="di di-32 di-caret-up"></i></div>
+  <figcaption><b>caret-up</b><small>U+E00D</small></figcaption>
+</figure>
+</div>
+<h3 lang="en" dir="ltr">Audio<small>7</small></h3>
+<div class="grid">
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-headphones"></i><i class="di di-24 di-headphones"></i><i class="di di-32 di-headphones"></i></div>
+  <figcaption><b>headphones</b><small>U+E01A</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-pause"></i><i class="di di-24 di-pause"></i><i class="di di-32 di-pause"></i></div>
+  <figcaption><b>pause</b><small>U+E027</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-play"></i><i class="di di-24 di-play"></i><i class="di di-32 di-play"></i></div>
+  <figcaption><b>play</b><small>U+E028</small><em>mirrors</em></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-repeat"></i><i class="di di-24 di-repeat"></i><i class="di di-32 di-repeat"></i></div>
+  <figcaption><b>repeat</b><small>U+E02E</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-skip-back"></i><i class="di di-24 di-skip-back"></i><i class="di di-32 di-skip-back"></i></div>
+  <figcaption><b>skip-back</b><small>U+E034</small><em>mirrors</em></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-skip-forward"></i><i class="di di-24 di-skip-forward"></i><i class="di di-32 di-skip-forward"></i></div>
+  <figcaption><b>skip-forward</b><small>U+E035</small><em>mirrors</em></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-speaker-high"></i><i class="di di-24 di-speaker-high"></i><i class="di di-32 di-speaker-high"></i></div>
+  <figcaption><b>speaker-high</b><small>U+E038</small></figcaption>
+</figure>
+</div>
+<h3 lang="en" dir="ltr">Data and state<small>6</small></h3>
+<div class="grid">
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-download"></i><i class="di di-24 di-download"></i><i class="di di-32 di-download"></i></div>
+  <figcaption><b>download</b><small>U+E014</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-eye"></i><i class="di di-24 di-eye"></i><i class="di di-32 di-eye"></i></div>
+  <figcaption><b>eye</b><small>U+E016</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-eye-slash"></i><i class="di di-24 di-eye-slash"></i><i class="di di-32 di-eye-slash"></i></div>
+  <figcaption><b>eye-slash</b><small>U+E017</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-location"></i><i class="di di-24 di-location"></i><i class="di di-32 di-location"></i></div>
+  <figcaption><b>location</b><small>U+E01F</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-package"></i><i class="di di-24 di-package"></i><i class="di di-32 di-package"></i></div>
+  <figcaption><b>package</b><small>U+E026</small></figcaption>
+</figure>
+<figure class="cell">
+  <div class="row"><i class="di di-16 di-wifi-off"></i><i class="di di-24 di-wifi-off"></i><i class="di di-32 di-wifi-off"></i></div>
+  <figcaption><b>wifi-off</b><small>U+E044</small></figcaption>
+</figure>
+</div>
+<!--icons:end-->
+
+<h2>اتجاه القراءة</h2>
+<p class="note" lang="en" dir="ltr">The same markup in an LTR and an RTL box. Flagged icons flip by themselves; the unflagged row must look identical in both.</p>
+<div class="dircheck">
+  <div class="panel" dir="ltr" lang="en">
+    <span class="tag">dir="ltr"</span>
+    <a class="backbtn"><i class="di di-20 di-arrow-left"></i> Back</a>
+    <div class="ico-row">
+      <span><i class="di di-24 di-caret-left"></i>caret-left</span><span><i class="di di-24 di-caret-right"></i>caret-right</span>
+      <span><i class="di di-24 di-skip-back"></i>skip-back</span><span><i class="di di-24 di-play"></i>play</span><span><i class="di di-24 di-skip-forward"></i>skip-forward</span>
+      <span><i class="di di-24 di-arrow-up-right"></i>arrow-up-right</span>
+    </div>
+    <div class="ico-row">
+      <span><i class="di di-24 di-bell"></i>bell</span><span><i class="di di-24 di-qibla"></i>qibla</span><span><i class="di di-24 di-pause"></i>pause</span><span><i class="di di-24 di-caret-down"></i>caret-down</span><span><i class="di di-24 di-more"></i>more</span>
+    </div>
+  </div>
+  <div class="panel" dir="rtl" lang="ar">
+    <span class="tag">dir="rtl"</span>
+    <a class="backbtn"><i class="di di-20 di-arrow-left"></i> رجوع</a>
+    <div class="ico-row">
+      <span><i class="di di-24 di-caret-left"></i>caret-left</span><span><i class="di di-24 di-caret-right"></i>caret-right</span>
+      <span><i class="di di-24 di-skip-back"></i>skip-back</span><span><i class="di di-24 di-play"></i>play</span><span><i class="di di-24 di-skip-forward"></i>skip-forward</span>
+      <span><i class="di di-24 di-arrow-up-right"></i>arrow-up-right</span>
+    </div>
+    <div class="ico-row">
+      <span><i class="di di-24 di-bell"></i>bell</span><span><i class="di di-24 di-qibla"></i>qibla</span><span><i class="di di-24 di-pause"></i>pause</span><span><i class="di di-24 di-caret-down"></i>caret-down</span><span><i class="di di-24 di-more"></i>more</span>
+    </div>
+  </div>
+</div>
+
+<h2>سلّم الخطوط</h2>
+<p class="note" lang="en" dir="ltr">Deen Sans in three weights: 200 display (24px and up), 300 reading text, 500 labels and emphasis. Arabic gets larger sizes and taller lines than French and English; it is never letter-spaced.</p>
+<div class="scale" id="scale"></div>
+
+<h3 lang="en" dir="ltr">Weights</h3>
+<div class="weights">
+  <div class="panel"><small dir="ltr">200 ExtraLight · display</small><div style="font-weight:200" lang="ar">مواقيت الصلاة</div><div style="font-weight:200" lang="fr" dir="ltr">Horaires de prière</div><div style="font-weight:200" lang="en" dir="ltr">Prayer times</div></div>
+  <div class="panel"><small dir="ltr">300 Light · body</small><div style="font-weight:300" lang="ar">مواقيت الصلاة</div><div style="font-weight:300" lang="fr" dir="ltr">Horaires de prière</div><div style="font-weight:300" lang="en" dir="ltr">Prayer times</div></div>
+  <div class="panel"><small dir="ltr">500 Medium · emphasis</small><div style="font-weight:500" lang="ar">مواقيت الصلاة</div><div style="font-weight:500" lang="fr" dir="ltr">Horaires de prière</div><div style="font-weight:500" lang="en" dir="ltr">Prayer times</div></div>
+</div>
+
+<h3 lang="en" dir="ltr">Numerals, tabular</h3>
+<div class="panel nums">
+  <span>05:42 &nbsp; 12:38 &nbsp; 15:51 &nbsp; 18:24 &nbsp; 19:49</span>
+  <span>11:11 &nbsp; 00:00 &nbsp; 88:88 &nbsp; 1447 &#x2009;AH &nbsp; 14 Rajab</span>
+  <span lang="ar" dir="rtl" style="direction:rtl;text-align:start">٠٥:٤٢ &nbsp; ١٢:٣٨ &nbsp; ١٥:٥١ &nbsp; ١٨:٢٤ &nbsp; ١٩:٤٩ &nbsp; ١٤٤٧ هـ</span>
+</div>
+
+<h3 lang="en" dir="ltr">Latin, French typography</h3>
+<div class="panel" lang="fr" dir="ltr" style="font-size:18px">
+  Où est la qibla ? «&#x202F;Fajr&#x202F;» à 05:42 ; Dhuhr à 12:38. L’heure du <i style="font-style:normal">cœur</i> et de l’œuvre, déjà prête : ÀÂÇÉÈÊËÎÏÔÙÛÜŸ àâçéèêëîïôùûüÿ — « Œ œ » … €
+</div>
+
+<h2>القرآن الكريم</h2>
+<p class="note" lang="en" dir="ltr">Amiri Quran Regular, every glyph and feature kept. Typography sample of Al-Fatiha and Al-Baqarah 2:1-5 with waqf signs, dagger alef, maddah, small waw and ayah-end markers; not a mushaf, verify any text against its source.</p>
+<div class="panel">
+  <div class="quran-ctl" dir="ltr"><label for="qsize">Size</label><input id="qsize" type="range" min="22" max="48" value="34"><span class="mono" id="qsize-v">34</span></div>
+  <div class="quran" id="q1" lang="ar" dir="rtl">
+    <span class="bis">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ&nbsp;۝١</span>
+    ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ&nbsp;۝٢ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ&nbsp;۝٣ مَـٰلِكِ يَوْمِ ٱلدِّينِ&nbsp;۝٤ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ&nbsp;۝٥ ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ&nbsp;۝٦ صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ&nbsp;۝٧
+  </div>
+</div>
+<div class="panel" style="margin-top:12px">
+  <div class="quran" id="q2" lang="ar" dir="rtl">
+    الٓمٓ&nbsp;۝١ ذَٰلِكَ ٱلْكِتَـٰبُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِّلْمُتَّقِينَ&nbsp;۝٢ ٱلَّذِينَ يُؤْمِنُونَ بِٱلْغَيْبِ وَيُقِيمُونَ ٱلصَّلَوٰةَ وَمِمَّا رَزَقْنَـٰهُمْ يُنفِقُونَ&nbsp;۝٣ وَٱلَّذِينَ يُؤْمِنُونَ بِمَآ أُنزِلَ إِلَيْكَ وَمَآ أُنزِلَ مِن قَبْلِكَ وَبِٱلْـَٔاخِرَةِ هُمْ يُوقِنُونَ&nbsp;۝٤ أُو۟لَـٰٓئِكَ عَلَىٰ هُدًى مِّن رَّبِّهِمْ ۖ وَأُو۟لَـٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ&nbsp;۝٥
+  </div>
+</div>
+<div class="panel" style="margin-top:12px">
+  <div class="marks" id="marks" dir="ltr"></div>
+</div>
+
+<h2>في السياق</h2>
+<p class="note" lang="en" dir="ltr">Icons next to Arabic text and tabular digits: centre lines must agree, and the active row uses colour, not a heavier stroke.</p>
+<div class="ctx">
+  <div class="panel">
+    <ul class="times" id="times">
+      <li><i class="di di-24 di-moon-stars"></i><span class="name">الفجر</span><span class="at">05:42</span><i class="di di-20 di-bell"></i></li>
+      <li><i class="di di-24 di-sunrise"></i><span class="name">الشروق</span><span class="at">07:08</span><i class="di di-20 di-bell-slash"></i></li>
+      <li class="now"><i class="di di-24 di-sun"></i><span class="name">الظهر</span><span class="at">12:38</span><i class="di di-20 di-bell"></i></li>
+      <li><i class="di di-24 di-sun-horizon"></i><span class="name">العصر</span><span class="at">15:51</span><i class="di di-20 di-bell"></i></li>
+      <li><i class="di di-24 di-sunset"></i><span class="name">المغرب</span><span class="at">18:24</span><i class="di di-20 di-bell"></i></li>
+      <li><i class="di di-24 di-moon"></i><span class="name">العشاء</span><span class="at">19:49</span><i class="di di-20 di-bell"></i></li>
+    </ul>
+  </div>
+  <div class="panel">
+    <nav class="tabbar" aria-label="tabs">
+      <a href="#" aria-current="page"><i class="di di-24 di-mosque"></i>اليوم</a>
+      <a href="#"><i class="di di-24 di-book-open"></i>القرآن</a>
+      <a href="#"><i class="di di-24 di-scroll"></i>الحديث</a>
+      <a href="#"><i class="di di-24 di-qibla"></i>القبلة</a>
+      <a href="#"><i class="di di-24 di-more"></i>المزيد</a>
+    </nav>
+    <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;align-items:center">
+      <button class="t"><i class="di di-20 di-play"></i> استماع</button>
+      <button class="t"><i class="di di-20 di-bookmark"></i> حفظ</button>
+      <button class="t"><i class="di di-20 di-share"></i> مشاركة</button>
+      <button class="t"><i class="di di-20 di-download"></i> تنزيل</button>
+      <button class="t"><i class="di di-20 di-wifi-off"></i> دون اتصال</button>
+    </div>
+    <p style="margin:20px 0 0;display:flex;gap:10px;align-items:center;font-size:17px"><i class="di di-24 di-rehal"></i><i class="di di-24 di-tasbih"></i><i class="di di-24 di-prayer-rug"></i><i class="di di-24 di-kaaba"></i><i class="di di-24 di-rub-el-hizb"></i><i class="di di-24 di-star-and-crescent"></i></p>
+  </div>
+</div>
+
+<p class="foot" lang="en" dir="ltr">Deen design foundation · icons <span class="mono" id="f-icons"></span> · built fonts Deen Sans 200/300/500 and Amiri Quran 400 · pixel ratio <span class="mono" id="f-dpr"></span></p>
+</main>
+
+<!--tokens:start-->
+<script type="application/json" id="tokens">{"$comment":"Deen design tokens. Sizes are CSS px / Flutter logical px. lineHeight is a unitless multiplier of fontSize. Arabic is the primary script, so it gets its own, taller values instead of inheriting Latin ones.","version":1,"font":{"ui":{"family":"Deen Sans","flutterFamily":"DeenSans","stack":["Deen Sans","system-ui","Segoe UI","Roboto","Noto Sans Arabic","sans-serif"],"weights":{"display":200,"body":300,"emphasis":500},"rule":"One weight per role. 200 only at 24px and above (headings, big numerals); 300 for all reading text; 500 for labels, buttons and the active tab. Never synthesize bold."},"quran":{"family":"Amiri Quran","flutterFamily":"AmiriQuran","stack":["Amiri Quran","Amiri","Scheherazade New","serif"],"weights":{"text":400},"rule":"Quran text only, Regular only. The face carries 1.8em ascent and 0.63em descent, so always set an explicit line height."},"icons":{"family":"DeenIcons","flutterFamily":"DeenIcons","unitsPerEm":1024}},"type":{"scale":{"display":{"weight":"display","ar":{"size":44,"lineHeight":1.4},"fr":{"size":40,"lineHeight":1.15},"en":{"size":40,"lineHeight":1.15}},"headline":{"weight":"display","ar":{"size":30,"lineHeight":1.45},"fr":{"size":28,"lineHeight":1.2},"en":{"size":28,"lineHeight":1.2}},"title":{"weight":"body","ar":{"size":22,"lineHeight":1.5},"fr":{"size":20,"lineHeight":1.3},"en":{"size":20,"lineHeight":1.3}},"body":{"weight":"body","ar":{"size":17,"lineHeight":1.75},"fr":{"size":16,"lineHeight":1.5},"en":{"size":16,"lineHeight":1.5}},"bodySmall":{"weight":"body","ar":{"size":15,"lineHeight":1.7},"fr":{"size":14,"lineHeight":1.5},"en":{"size":14,"lineHeight":1.5}},"label":{"weight":"emphasis","ar":{"size":14,"lineHeight":1.5},"fr":{"size":13,"lineHeight":1.3},"en":{"size":13,"lineHeight":1.3}},"caption":{"weight":"body","ar":{"size":13,"lineHeight":1.6},"fr":{"size":12,"lineHeight":1.4},"en":{"size":12,"lineHeight":1.4}}},"letterSpacing":{"ar":0,"fr":"0.01em","en":"0.01em","note":"Never track Arabic: it breaks the joins."},"numerals":{"ar":"Arabic-Indic (U+0660-0669) by default, user can switch to Western","fr":"Western","en":"Western","tabular":"Latin digits in Deen Sans are tabular by design; use them for prayer times and countdowns"},"quran":{"sizes":{"sm":{"size":24,"lineHeight":2},"md":{"size":28,"lineHeight":2.1},"lg":{"size":34,"lineHeight":2.2},"xl":{"size":40,"lineHeight":2.3}},"note":"User-adjustable. Keep lineHeight at or above 2.0 so tajweed marks above and below never touch the neighbouring line."}},"icon":{"sizes":[16,20,24],"default":24,"grid":256,"strokeUnits":8,"strokeRule":"8 of 256 units (1/32 of the icon box, round caps and joins): 0.5px at 16, 0.625px at 20, 0.75px at 24, 1px at 32. Same on every icon, so custom icons are drawn with an 8 stroke and nothing else.","strokePx":{"16":0.5,"20":0.625,"24":0.75,"32":1},"minSizeOn1xScreens":20,"tabBar":24,"inline":20,"dense":16,"mirrorInRtl":"icons flagged \"rtl\": \"mirror\" in icons/icons.json"},"space":{"unit":4,"scale":{"0":0,"1":4,"2":8,"3":12,"4":16,"5":20,"6":24,"8":32,"10":40,"12":48,"16":64}}}</script>
+<!--tokens:end-->
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var tokens = JSON.parse(document.getElementById('tokens').textContent);
+
+  // theme and direction toggles
+  var bt = document.getElementById('btn-theme'), bd = document.getElementById('btn-dir');
+  function dark() { return root.getAttribute('data-theme') === 'dark'; }
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  if (prefersDark) root.setAttribute('data-theme', 'dark');
+  function sync() {
+    bt.setAttribute('aria-pressed', dark() ? 'true' : 'false'); bt.textContent = dark() ? 'Light' : 'Dark';
+    bd.setAttribute('aria-pressed', root.dir === 'rtl' ? 'true' : 'false'); bd.textContent = root.dir === 'rtl' ? 'RTL' : 'LTR';
+  }
+  bt.onclick = function () { root.setAttribute('data-theme', dark() ? 'light' : 'dark'); sync(); };
+  bd.onclick = function () { root.dir = root.dir === 'rtl' ? 'ltr' : 'rtl'; root.lang = root.dir === 'rtl' ? 'ar' : 'en'; sync(); };
+  sync();
+
+  // type scale from tokens.json
+  var weights = tokens.font.ui.weights;
+  var samples = {
+    display:   { ar: 'مواقيت الصلاة', fr: 'Horaires de prière', en: 'Prayer times' },
+    headline:  { ar: 'القرآن الكريم', fr: 'Le Saint Coran', en: 'The Holy Quran' },
+    title:     { ar: 'صلاة الظهر بعد ساعتين', fr: 'Dhuhr dans deux heures', en: 'Dhuhr in two hours' },
+    body:      { ar: 'تُحسب أوقات الصلاة على جهازك دون اتصال بالإنترنت، وتبقى متاحة في كل مكان.', fr: 'Les horaires de prière sont calculés sur votre appareil, sans connexion, partout dans le monde.', en: 'Prayer times are computed on your device, offline, anywhere in the world.' },
+    bodySmall: { ar: 'اتجاه القبلة من موقعك الحالي: ٩٧° شمال شرق.', fr: 'Direction de la qibla depuis votre position : 97° nord-est.', en: 'Qibla direction from your position: 97° north-east.' },
+    label:     { ar: 'تنزيل الحزمة', fr: 'Télécharger le pack', en: 'Download pack' },
+    caption:   { ar: 'آخر تحديث قبل ٣ أيام · ١٢٫٤ م.ب', fr: 'Mis à jour il y a 3 jours · 12,4 Mo', en: 'Updated 3 days ago · 12.4 MB' }
+  };
+  var host = document.getElementById('scale');
+  var h = document.createElement('div'); h.className = 'head'; h.innerHTML = '<span></span><span lang="ar">العربية</span><span lang="fr" dir="ltr">Français</span><span lang="en" dir="ltr">English</span>';
+  host.appendChild(h);
+  Object.keys(tokens.type.scale).forEach(function (role) {
+    var r = tokens.type.scale[role], w = weights[r.weight];
+    var row = document.createElement('div'); row.className = 'line';
+    var cells = '<span class="role" dir="ltr">' + role + '<small>' + w + '</small></span>';
+    ['ar', 'fr', 'en'].forEach(function (lang) {
+      var t = r[lang];
+      cells += '<span class="sample" lang="' + lang + '" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '" style="font-weight:' + w + ';font-size:' + t.size + 'px;line-height:' + t.lineHeight + (lang === 'ar' ? ';letter-spacing:0' : '') + '">' + samples[role][lang] + '<small class="mono" style="display:block;font-size:11px;line-height:1.4;color:var(--muted);font-weight:300;font-family:ui-monospace,Menlo,monospace">' + t.size + ' / ' + t.lineHeight + '</small></span>';
+    });
+    row.innerHTML = cells; host.appendChild(row);
+  });
+
+  // Quranic marks on a dotted-circle carrier, by code point
+  var marks = [0x653, 0x654, 0x655, 0x670, 0x6D6, 0x6D7, 0x6D8, 0x6D9, 0x6DA, 0x6DB, 0x6DC, 0x6DF, 0x6E0, 0x6E1, 0x6E2, 0x6E3, 0x6E4, 0x6E5, 0x6E6, 0x6E7, 0x6E8, 0x6EA, 0x6EB, 0x6EC, 0x6ED];
+  var mh = document.getElementById('marks');
+  marks.forEach(function (cp) {
+    var d = document.createElement('div'); d.innerHTML = '<b lang="ar" dir="rtl">\u25CC' + String.fromCodePoint(cp) + '</b><small>U+' + cp.toString(16).toUpperCase().padStart(4, '0') + '</small>'; mh.appendChild(d);
+  });
+  [[0x6DE, 'rub el hizb'], [0x6E9, 'sajda']].forEach(function (x) {
+    var d = document.createElement('div'); d.innerHTML = '<b lang="ar" dir="rtl">' + String.fromCodePoint(x[0]) + '</b><small>U+' + x[0].toString(16).toUpperCase().padStart(4, '0') + '</small>'; mh.appendChild(d);
+  });
+
+  // quran size
+  var range = document.getElementById('qsize'), out = document.getElementById('qsize-v');
+  range.oninput = function () { out.textContent = range.value; document.getElementById('q1').style.fontSize = document.getElementById('q2').style.fontSize = range.value + 'px'; };
+
+  document.getElementById('f-icons').textContent = document.querySelectorAll('.cell').length + ' glyphs';
+  document.getElementById('f-dpr').textContent = String(window.devicePixelRatio);
+})();
+</script>
+</body>
+</html>

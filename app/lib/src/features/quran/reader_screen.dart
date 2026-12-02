@@ -1,0 +1,487 @@
+import 'package:deen_design/deen_design.dart';
+import 'package:feeef_ui/feeef_ui.dart' as ui;
+import 'package:flutter/gestures.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../app/services.dart';
+import '../../data/models.dart';
+import '../../ui/format.dart';
+import '../../ui/marker.dart';
+import '../../ui/theme.dart';
+import 'ayah_sheet.dart';
+import 'text_size.dart';
+
+/// Reads one surah, either flowing like a mushaf page or one ayah per block. Tapping an ayah
+/// opens its actions; the reading position is remembered.
+class ReaderScreen extends StatefulWidget {
+  const ReaderScreen({
+    required this.surah,
+    this.initialAyah,
+    this.highlight = false,
+    super.key,
+  });
+
+  final int surah;
+  final int? initialAyah;
+
+  /// Select [initialAyah] on arrival (coming from a search result or a bookmark).
+  final bool highlight;
+
+  @override
+  State<ReaderScreen> createState() => _ReaderScreenState();
+}
+
+class _ReaderScreenState extends State<ReaderScreen> {
+  static const _flowChunk = 6;
+
+  late final List<Ayah> _ayat;
+  late final Surah _surah;
+  final Map<int, GlobalKey> _keys = {};
+  int? _selected;
+
+  /// Height the page keeps clear under its floating bar (bar plus safe area), read from the kit
+  /// while the content builds; the scroll stop uses it to find the first visible block.
+  double _topReserve = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    final repo = context.services.quran;
+    _surah = repo.surah(widget.surah);
+    _ayat = repo.ayat(widget.surah);
+    if (widget.highlight) _selected = widget.initialAyah;
+    final start = widget.initialAyah ?? 1;
+    context.services.settings.setLastRead('${widget.surah}:$start');
+    // Twice: the first frame measures the floating bar, which moves the content.
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _scrollToInitial(),
+      ),
+    );
+  }
+
+  GlobalKey _key(int firstAyah) => _keys.putIfAbsent(firstAyah, GlobalKey.new);
+
+  /// The first ayah of the block (a paragraph in flow mode, the ayah itself otherwise) that
+  /// contains [number].
+  int _blockStart(int number, bool byVerse) =>
+      byVerse ? number : ((number - 1) ~/ _flowChunk) * _flowChunk + 1;
+
+  void _scrollToInitial() {
+    final initial = widget.initialAyah;
+    if (initial == null || initial <= 1 || !mounted) return;
+    final byVerse = context.services.settings.readerByVerse;
+    final target = _keys[_blockStart(initial, byVerse)]?.currentContext;
+    if (target != null) {
+      Scrollable.ensureVisible(
+        target,
+        alignment: 0.18,
+        duration: Duration.zero,
+      );
+    }
+  }
+
+  /// Remembers the first block that is at least partly below the top bar.
+  bool _onScrollEnd(ScrollNotification n) {
+    if (n is! ScrollEndNotification || n.metrics.axis != Axis.vertical) {
+      return false;
+    }
+    final viewport = n.context?.findRenderObject();
+    final origin = viewport is RenderBox && viewport.attached
+        ? viewport.localToGlobal(Offset.zero).dy
+        : 0.0;
+    final top = origin + _topReserve;
+    final byVerse = context.services.settings.readerByVerse;
+    final starts = byVerse
+        ? [for (final a in _ayat) a.number]
+        : [for (var i = 1; i <= _ayat.length; i += _flowChunk) i];
+    for (final start in starts) {
+      final box = _keys[start]?.currentContext?.findRenderObject();
+      if (box is! RenderBox || !box.attached) continue;
+      final y = box.localToGlobal(Offset.zero).dy;
+      if (y + box.size.height > top + 12) {
+        context.services.settings.setLastRead('${widget.surah}:$start');
+        break;
+      }
+    }
+    return false;
+  }
+
+  Future<void> _open(Ayah ayah) async {
+    setState(() => _selected = ayah.number);
+    await showAyahSheet(context, ayah);
+    if (mounted) setState(() => _selected = null);
+  }
+
+  Future<void> _sizeSheet() => ui.showSheet<void>(
+    context,
+    builder: (_) => ui.Sheet(
+      label: context.l10n.textSize,
+      title: Text(context.l10n.textSize),
+      detents: const [ui.SheetDetent.fit],
+      child: ui.ListSection(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: TextSizePanel(sample: _ayat.first.text),
+          ),
+        ],
+      ),
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final services = context.services;
+    final settings = services.settings;
+    // The page's scroll view is the kit's; its notifications bubble up to here.
+    return NotificationListener<ScrollNotification>(
+      onNotification: _onScrollEnd,
+      child: ListenableBuilder(
+        listenable: settings,
+        builder: (context, _) {
+          final byVerse = settings.readerByVerse;
+          final style = context.type.quran(
+            settings.quranSize,
+            context.colors.ink,
+          );
+          final basmala = services.quran.info().basmala;
+          final showBasmala =
+              _surah.id != 1 && _surah.id != 9 && basmala != null;
+          return ui.NavigationPage(
+            title: context.surahName(_surah),
+            titleDisplay: ui.TitleDisplay.inline,
+            contentPadding: 16,
+            trailing: ui.ToolbarGroup(
+              label: context.surahName(_surah),
+              children: [
+                ui.IconButton(
+                  variant: ui.ButtonVariant.text,
+                  appearance: ui.ButtonAppearance.toolbar,
+                  ariaLabel: byVerse
+                      ? l10n.readerPageMode
+                      : l10n.readerSurahMode,
+                  icon: Icon(byVerse ? DeenIcons.bookOpenText : DeenIcons.list),
+                  onClick: () => settings.setReaderByVerse(!byVerse),
+                ),
+                ui.IconButton(
+                  variant: ui.ButtonVariant.text,
+                  appearance: ui.ButtonAppearance.toolbar,
+                  ariaLabel: l10n.textSize,
+                  icon: const Icon(DeenIcons.textSize),
+                  onClick: _sizeSheet,
+                ),
+              ],
+            ),
+            child: Builder(
+              builder: (context) {
+                _topReserve = ui.ScrollTopReserve.of(context);
+                return Column(
+                  children: [
+                    _SurahBanner(surah: _surah),
+                    if (showBasmala) ...[
+                      const SizedBox(height: 14),
+                      Text(
+                        basmala,
+                        textAlign: TextAlign.center,
+                        textDirection: TextDirection.rtl,
+                        style: style,
+                      ),
+                    ],
+                    const SizedBox(height: 10),
+                    if (byVerse)
+                      for (final a in _ayat)
+                        KeyedSubtree(
+                          key: _key(a.number),
+                          child: _VerseBlock(
+                            ayah: a,
+                            style: style,
+                            selected: _selected == a.number,
+                            bookmarked: settings.bookmarks.contains(a.key),
+                            onTap: () => _open(a),
+                          ),
+                        )
+                    else
+                      for (var i = 0; i < _ayat.length; i += _flowChunk)
+                        KeyedSubtree(
+                          key: _key(i + 1),
+                          child: _FlowParagraph(
+                            ayat: _ayat.sublist(
+                              i,
+                              (i + _flowChunk).clamp(0, _ayat.length),
+                            ),
+                            style: style,
+                            selected: _selected,
+                            onTap: _open,
+                          ),
+                        ),
+                  ],
+                );
+              },
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// The surah's title card: name, meaning and facts, framed by hairlines.
+class _SurahBanner extends StatelessWidget {
+  const _SurahBanner({required this.surah});
+
+  final Surah surah;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final type = context.type;
+    final l10n = context.l10n;
+    final arabic = type.lang.isArabic;
+    final facts = context.deen.digits(
+      '${context.revelationName(surah.revelation)} · ${l10n.ayahCount(surah.ayahCount)}',
+    );
+    final sizes = ui.ThemeProvider.of(context).sizes;
+    return DecoratedBox(
+      decoration: ShapeDecoration(
+        color: c.soft,
+        shape: ui.SuperellipseBorder(radius: sizes.listRadius),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
+        child: SizedBox(
+          width: double.infinity,
+          child: Column(
+            children: [
+              Text(
+                surah.nameAr,
+                textDirection: TextDirection.rtl,
+                style: type.display.copyWith(
+                  fontSize: arabic ? 40 : 38,
+                  height: 1.5,
+                  // Arabic is never tracked: it breaks the joins.
+                  letterSpacing: 0,
+                ),
+              ),
+              if (!arabic)
+                Text(
+                  '${surah.nameTranslit} · ${surah.nameMeaning}',
+                  textAlign: TextAlign.center,
+                  style: type.bodySmall.copyWith(color: c.muted),
+                ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Expanded(
+                    child: SizedBox(
+                      height: 1,
+                      child: ColoredBox(color: c.line),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    child: Icon(DeenIcons.rubElHizb, size: 22, color: c.muted),
+                  ),
+                  Expanded(
+                    child: SizedBox(
+                      height: 1,
+                      child: ColoredBox(color: c.line),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Text(facts, style: type.caption.copyWith(color: c.muted)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Several ayat as one justified paragraph, each followed by its number ring.
+class _FlowParagraph extends StatefulWidget {
+  const _FlowParagraph({
+    required this.ayat,
+    required this.style,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final List<Ayah> ayat;
+  final TextStyle style;
+  final int? selected;
+  final ValueChanged<Ayah> onTap;
+
+  @override
+  State<_FlowParagraph> createState() => _FlowParagraphState();
+}
+
+class _FlowParagraphState extends State<_FlowParagraph> {
+  final List<TapGestureRecognizer> _recognizers = [];
+
+  void _rebuildRecognizers() {
+    for (final r in _recognizers) {
+      r.dispose();
+    }
+    _recognizers
+      ..clear()
+      ..addAll([
+        for (final a in widget.ayat)
+          TapGestureRecognizer()..onTap = () => widget.onTap(a),
+      ]);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _rebuildRecognizers();
+  }
+
+  @override
+  void didUpdateWidget(_FlowParagraph old) {
+    super.didUpdateWidget(old);
+    if (old.ayat != widget.ayat) _rebuildRecognizers();
+  }
+
+  @override
+  void dispose() {
+    for (final r in _recognizers) {
+      r.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final highlight = c.primary.withValues(alpha: c.isDark ? 0.34 : 0.42);
+    final fontSize = widget.style.fontSize ?? 28;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: Text.rich(
+        TextSpan(
+          children: [
+            for (var i = 0; i < widget.ayat.length; i++) ...[
+              TextSpan(
+                text: widget.ayat[i].text,
+                recognizer: _recognizers[i],
+                style: widget.selected == widget.ayat[i].number
+                    ? TextStyle(backgroundColor: highlight)
+                    : null,
+              ),
+              TextSpan(text: ' ', style: const TextStyle(fontSize: 1)),
+              WidgetSpan(
+                alignment: PlaceholderAlignment.middle,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => widget.onTap(widget.ayat[i]),
+                  child: AyahMark(
+                    widget.ayat[i].number,
+                    fontSize: fontSize,
+                    selected: widget.selected == widget.ayat[i].number,
+                  ),
+                ),
+              ),
+              const TextSpan(text: ' '),
+            ],
+          ],
+        ),
+        textDirection: TextDirection.rtl,
+        textAlign: TextAlign.justify,
+        style: widget.style,
+      ),
+    );
+  }
+}
+
+/// One ayah in its own block with its number and a bookmark mark. It tints while pressed.
+class _VerseBlock extends StatefulWidget {
+  const _VerseBlock({
+    required this.ayah,
+    required this.style,
+    required this.selected,
+    required this.bookmarked,
+    required this.onTap,
+  });
+
+  final Ayah ayah;
+  final TextStyle style;
+  final bool selected;
+  final bool bookmarked;
+  final VoidCallback onTap;
+
+  @override
+  State<_VerseBlock> createState() => _VerseBlockState();
+}
+
+class _VerseBlockState extends State<_VerseBlock> {
+  bool _down = false;
+
+  void _press(bool down) {
+    if (_down != down) setState(() => _down = down);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final selected = widget.selected;
+    return Semantics(
+      button: true,
+      label: context.deen.number(widget.ayah.number),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTapDown: (_) => _press(true),
+        onTapUp: (_) => _press(false),
+        onTapCancel: () => _press(false),
+        onTap: widget.onTap,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: selected
+                ? c.primary.withValues(alpha: c.isDark ? 0.26 : 0.34)
+                : _down
+                ? c.soft
+                : null,
+            borderRadius: BorderRadius.circular(16),
+            border: Border(
+              bottom: BorderSide(
+                color: selected
+                    ? const Color(0x00000000)
+                    : c.line.withValues(alpha: 0.6),
+              ),
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 14, 12, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    StarNumber(widget.ayah.number, size: 34),
+                    const Spacer(),
+                    if (widget.bookmarked)
+                      Icon(
+                        DeenIcons.bookmark,
+                        size: Metrics.icon,
+                        color: c.focus,
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  widget.ayah.text,
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.start,
+                  style: widget.style,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

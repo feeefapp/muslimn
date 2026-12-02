@@ -1,0 +1,21 @@
+name: Data error (text, number, translation, time)
+description: A wrong letter, verse number, page, grading, or prayer time
+labels: [data, priority]
+body:
+  - type: input
+    id: ref
+    attributes:
+      label: Reference
+      description: "For example quran:2:255, page 42, or a city and date for a prayer time."
+    validations: { required: true }
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What Deen shows
+    validations: { required: true }
+  - type: textarea
+    id: right
+    attributes:
+      label: What it should be, and the evidence
+      description: A link to the authoritative source (mushaf page, ministry timetable, dataset version). We do not accept corrections from memory.
+    validations: { required: true }

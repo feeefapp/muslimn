@@ -1,0 +1,365 @@
+{
+  "@@locale": "en",
+  "appName": "Deen",
+  "tabToday": "Today",
+  "tabQuran": "Quran",
+  "tabQibla": "Qibla",
+  "tabSettings": "Settings",
+  "obWelcomeTitle": "Quran, prayer times and qibla. All on your device.",
+  "obWelcomeBody": "No account and no internet needed. Free, open source, and private.",
+  "obStart": "Get started",
+  "obContinue": "Continue",
+  "obBack": "Back",
+  "obSkip": "Skip",
+  "obLanguageTitle": "Choose your language",
+  "obPlaceTitle": "Where are you?",
+  "obPlaceBody": "Prayer times and the qibla depend on your city. It stays on this device.",
+  "obPlaceSearch": "Search a city",
+  "obSignInTitle": "Have a Feeef account?",
+  "obSignInBody": "Sign in to be recognised across Feeef apps. Deen works exactly the same without it.",
+  "signInWithFeeef": "Sign in with Feeef",
+  "continueWithout": "Continue without an account",
+  "signInFailed": "Sign-in did not finish. You can try again from Settings.",
+  "welcomeUser": "Welcome, {name}",
+  "@welcomeUser": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "obReadyTitle": "You are ready",
+  "obReadyBody": "The Quran and prayer times are on this device. Everything works offline.",
+  "obOpenApp": "Open Deen",
+  "stepOf": "Step {step} of {total}",
+  "@stepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quranTitle": "Quran",
+  "segSurahs": "Surahs",
+  "segJuz": "Juz",
+  "continueReading": "Continue reading",
+  "startReading": "Start reading",
+  "meccan": "Meccan",
+  "medinan": "Medinan",
+  "ayahCount": "{count, plural, one{1 ayah} other{{count} ayat}}",
+  "@ayahCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "juzTitle": "Juz {n}",
+  "@juzTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pageTitle": "Page {n}",
+  "@pageTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "readerSurahMode": "Surah",
+  "readerPageMode": "Page",
+  "textSize": "Text size",
+  "copyAyah": "Copy ayah",
+  "copyWithReference": "Copy with reference",
+  "bookmarkAdd": "Add bookmark",
+  "bookmarkRemove": "Remove bookmark",
+  "copied": "Copied",
+  "ayahPosition": "Juz {juz} · Page {page}",
+  "@ayahPosition": {
+    "placeholders": {
+      "juz": {
+        "type": "int"
+      },
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "sajdahRecommended": "Prostration (recommended)",
+  "sajdahObligatory": "Prostration (obligatory)",
+  "ayahRef": "{surah} {number}",
+  "@ayahRef": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bookmarks": "Bookmarks",
+  "noBookmarks": "No bookmarks yet. Tap an ayah to add one.",
+  "openSurah": "Open {name}",
+  "@openSurah": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "searchTitle": "Search",
+  "searchHint": "Search the Quran",
+  "searchEmpty": "Type a word. Diacritics and spelling variants are matched for you.",
+  "searchNone": "No ayah matches “{query}”",
+  "@searchNone": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchCount": "{count, plural, one{1 result} other{{count} results}}",
+  "@searchCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchArabicOnly": "Search runs on the Arabic text.",
+  "clear": "Clear",
+  "close": "Close",
+  "prayerFajr": "Fajr",
+  "prayerSunrise": "Sunrise",
+  "prayerDhuhr": "Dhuhr",
+  "prayerAsr": "Asr",
+  "prayerMaghrib": "Maghrib",
+  "prayerIsha": "Isha",
+  "nextPrayer": "Next prayer",
+  "inDuration": "in {duration}",
+  "@inDuration": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "durHM": "{h} h {m} min",
+  "@durHM": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "durM": "{m} min",
+  "@durM": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "tomorrowAt": "Tomorrow {time}",
+  "@tomorrowAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "today": "Today",
+  "nowPrayer": "Now",
+  "nightMiddle": "Middle of the night",
+  "nightLastThird": "Last third of the night",
+  "nightTitle": "The night",
+  "methodTitle": "Calculation method",
+  "methodAlgeria": "Algerian Ministry of Religious Affairs",
+  "methodMuslimWorldLeague": "Muslim World League",
+  "methodEgyptian": "Egyptian General Authority of Survey",
+  "methodKarachi": "University of Islamic Sciences, Karachi",
+  "methodUmmAlQura": "Umm al-Qura University, Makkah",
+  "methodDubai": "Gulf Region (Dubai)",
+  "methodKuwait": "Kuwait",
+  "methodQatar": "Qatar",
+  "methodSingapore": "Singapore",
+  "methodTehran": "University of Tehran",
+  "methodTurkey": "Diyanet, Turkey",
+  "methodMoonsighting": "Moonsighting Committee",
+  "methodNorthAmerica": "ISNA, North America",
+  "methodAngles": "Fajr {fajr} · Isha {isha}",
+  "@methodAngles": {
+    "placeholders": {
+      "fajr": {
+        "type": "String"
+      },
+      "isha": {
+        "type": "String"
+      }
+    }
+  },
+  "ishaAfterMaghrib": "{m} min after Maghrib",
+  "@ishaAfterMaghrib": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "asrTitle": "Asr",
+  "asrStandard": "Standard (Shafi’i, Maliki, Hanbali)",
+  "asrHanafi": "Hanafi",
+  "changePlace": "Change place",
+  "placeTitle": "Place",
+  "timeFormat24": "24-hour time",
+  "am": "AM",
+  "pm": "PM",
+  "polarTitle": "The sun does not set here",
+  "polarBody": "At this latitude and date the prayer angles are not reached. Pick another place or method.",
+  "qiblaTitle": "Qibla",
+  "qiblaBearing": "{deg} from north",
+  "@qiblaBearing": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaDistance": "{km} km to the Kaaba",
+  "@qiblaDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaNoSensor": "No compass sensor here. Face {direction} to pray.",
+  "@qiblaNoSensor": {
+    "placeholders": {
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaFromTrueNorth": "Measured from true north",
+  "qiblaMagnetic": "Magnetic compass: {deg} (declination {decl})",
+  "@qiblaMagnetic": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      },
+      "decl": {
+        "type": "String"
+      }
+    }
+  },
+  "dirN": "north",
+  "dirNE": "north-east",
+  "dirE": "east",
+  "dirSE": "south-east",
+  "dirS": "south",
+  "dirSW": "south-west",
+  "dirW": "west",
+  "dirNW": "north-west",
+  "compassN": "N",
+  "compassE": "E",
+  "compassS": "S",
+  "compassW": "W",
+  "settingsTitle": "Settings",
+  "sectionAccount": "Account",
+  "sectionLook": "Language and look",
+  "sectionPrayer": "Prayer times",
+  "sectionReading": "Reading",
+  "sectionAbout": "About",
+  "language": "Language",
+  "languageSystem": "Device language",
+  "langAr": "العربية",
+  "langFr": "Français",
+  "langEn": "English",
+  "appearance": "Appearance",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "arabicIndicDigits": "Arabic-Indic digits (٠١٢)",
+  "notSignedIn": "Not signed in",
+  "signedInAs": "Signed in as {name}",
+  "@signedInAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "signOut": "Sign out",
+  "accountHint": "Optional. Nothing in Deen needs an account.",
+  "aboutTitle": "About Deen",
+  "aboutTagline": "An open-source, offline-first Quran and prayer companion.",
+  "version": "Version {v}",
+  "@version": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutPrivacyTitle": "Private by design",
+  "aboutPrivacyBody": "Your place, bookmarks and reading position stay on this device. Deen has no analytics and no ads.",
+  "creditsTitle": "Data and credits",
+  "creditsBody": "Deen is built on the work of others. Each source below asks for the credit shown.",
+  "creditQuran": "Quran text",
+  "creditPlaces": "City names and coordinates",
+  "creditPlacesLine": "GeoNames (geonames.org), Creative Commons Attribution 4.0",
+  "creditFonts": "Fonts",
+  "creditFontsLine": "Amiri Quran and IBM Plex Sans Arabic, SIL Open Font License 1.1",
+  "creditMethod": "Prayer-time method",
+  "creditMethodLine": "Parameters follow the Algerian Ministry of Religious Affairs and Wakfs. Times are computed on your device, not copied from published tables.",
+  "packLabel": "Content pack {id} {version}",
+  "@packLabel": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "licenseLabel": "License: {license}",
+  "@licenseLabel": {
+    "placeholders": {
+      "license": {
+        "type": "String"
+      }
+    }
+  },
+  "openSource": "Open source",
+  "verifiedPack": "Signed and verified on this device",
+  "mistakeNote": "Found a mistake in the text? Please tell us so it can be reviewed by scholars.",
+  "searchCountMore": "More than {count} results",
+  "@searchCountMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "qiblaAligned": "You face the qibla",
+  "qiblaTurnHint": "Turn until the Kaaba points up.",
+  "prayerSettingsTitle": "Prayer settings",
+  "asrStandardShort": "Standard",
+  "timeFormatTitle": "Clock",
+  "readerStyle": "Reading style",
+  "codeLicenseLine": "Code: MIT or Apache 2.0, your choice",
+  "licenseVerbatim": "verbatim copies only"
+}

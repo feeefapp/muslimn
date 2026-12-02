@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.db binary
+*.zst binary
+*.ttf binary
+*.woff2 binary

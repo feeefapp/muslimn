@@ -1,0 +1,39 @@
+diff --git a/dist/chunk-I73JJ2KG.js b/dist/chunk-I73JJ2KG.js
+index 3c7ba017785cc1d6ea00bc7ae95c2c7af903695a..1e7a266f6ee3958383da7eca1cabf8cfeb0e45ce 100644
+--- a/dist/chunk-I73JJ2KG.js
++++ b/dist/chunk-I73JJ2KG.js
+@@ -181,7 +181,7 @@ var loadPaths = async (dir) => {
+   if (!files.length) {
+     throw new Error(`No SVGs found in ${dir}`);
+   }
+-  return files;
++  return files.sort();
+ };
+ var failForConflictingId = ({ relativePath: pathA, id }, { relativePath: pathB }) => {
+   throw new Error(
+diff --git a/dist/cli/index.cjs b/dist/cli/index.cjs
+index d37fa5246d4c8ab2c8c221d09601ab7c89204d12..a6288585b8b96ea5c2abd0cfa039e7ad3b58cf3b 100644
+--- a/dist/cli/index.cjs
++++ b/dist/cli/index.cjs
+@@ -287,7 +287,7 @@ var loadPaths = async (dir) => {
+   if (!files.length) {
+     throw new Error(`No SVGs found in ${dir}`);
+   }
+-  return files;
++  return files.sort();
+ };
+ var failForConflictingId = ({ relativePath: pathA, id }, { relativePath: pathB }) => {
+   throw new Error(
+diff --git a/dist/index.cjs b/dist/index.cjs
+index 744da25ae9a7a38ea5a6a5979d856751e4ddeb4f..f0839f2eb723d167c20b3de0a910875ca8aa13ac 100644
+--- a/dist/index.cjs
++++ b/dist/index.cjs
+@@ -151,7 +151,7 @@ var loadPaths = async (dir) => {
+   if (!files.length) {
+     throw new Error(`No SVGs found in ${dir}`);
+   }
+-  return files;
++  return files.sort();
+ };
+ var failForConflictingId = ({ relativePath: pathA, id }, { relativePath: pathB }) => {
+   throw new Error(

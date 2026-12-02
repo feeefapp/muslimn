@@ -1,0 +1,62 @@
+import 'package:flutter/widgets.dart';
+
+import '../auth/feeef_auth.dart';
+import '../data/places.dart';
+import '../data/prayer_service.dart';
+import '../data/quran_repository.dart';
+import '../data/settings.dart';
+import '../engine/engine.dart';
+
+/// Everything the screens read, built once at launch and handed down the tree.
+class Services {
+  Services({
+    required this.engine,
+    required this.quran,
+    required this.prayer,
+    required this.places,
+    required this.settings,
+    required this.auth,
+    required this.now,
+    this.headings,
+  });
+
+  final Engine engine;
+  final QuranRepository quran;
+  final PrayerService prayer;
+  final Places places;
+  final Settings settings;
+  final FeeefAuth auth;
+
+  /// The clock. Tests and screenshots pin it.
+  final DateTime Function() now;
+
+  /// The device's compass heading in degrees clockwise from true north, when the platform has
+  /// a sensor and the app has an implementation for it. Null means the qibla screen shows its
+  /// static dial.
+  final Stream<double>? headings;
+}
+
+class ServicesScope extends InheritedWidget {
+  const ServicesScope({
+    required this.services,
+    required super.child,
+    super.key,
+  });
+
+  final Services services;
+
+  /// The services never change after launch, so this does not register a dependency and is safe
+  /// to call from `initState`.
+  static Services of(BuildContext context) {
+    final scope = context.getInheritedWidgetOfExactType<ServicesScope>();
+    assert(scope != null, 'No ServicesScope above this context');
+    return scope!.services;
+  }
+
+  @override
+  bool updateShouldNotify(ServicesScope old) => false;
+}
+
+extension ServicesContext on BuildContext {
+  Services get services => ServicesScope.of(this);
+}

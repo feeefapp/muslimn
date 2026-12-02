@@ -1,0 +1,37 @@
+[package]
+name = "deen-pack"
+version = "0.1.0"
+description = "Read-only Deen content packs: SQLite + manifest + ed25519 signature, search and verse lookup."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[features]
+default = ["install"]
+# Writing packs (used by deen-packer and tests). The app and the MCP server only read.
+build = ["dep:getrandom"]
+# zstd download decompression + atomic install.
+install = ["dep:zstd"]
+
+[dependencies]
+deen-core.workspace = true
+ed25519-dalek.workspace = true
+getrandom = { workspace = true, optional = true }
+hex.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+zstd = { workspace = true, optional = true }
+
+[dev-dependencies]
+# Tests build packs, so they need the writer even when the crate is tested alone.
+deen-pack = { path = ".", features = ["build"] }
+tempfile.workspace = true
+
+[lints]
+workspace = true

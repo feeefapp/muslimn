@@ -1,0 +1,32 @@
+[package]
+name = "deen-packer"
+version = "0.1.0"
+description = "Builds signed Deen packs from the raw datasets listed in data/sources.json."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "deen-packer"
+path = "src/main.rs"
+
+[dependencies]
+deen-core.workspace = true
+deen-pack = { workspace = true, features = ["build"] }
+anyhow.workspace = true
+clap.workspace = true
+hex.workspace = true
+roxmltree.workspace = true
+serde.workspace = true
+serde_json = { workspace = true, features = ["preserve_order"] }
+sha2.workspace = true
+ureq.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,43 @@
+name: deen
+description: "Deen, an offline-first Quran, prayer times and qibla app."
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  deen_design:
+    path: ../design
+  ffi: ^2.1.4
+  intl: any
+  path: ^1.9.1
+  path_provider: ^2.1.5
+  shared_preferences: ^2.5.3
+  timezone: ^0.10.1
+  crypto: ^3.0.8
+  # The Feeef UI kit: glass, tab bar, navigation stack, lists, buttons. Pinned to a pushed revision;
+  # pubspec_overrides.yaml (git-ignored) reads the working tree locally.
+  feeef_ui:
+    git:
+      url: https://github.com/feeefapp/ui
+      path: flutter
+      ref: 8c94388ac12fbead6b7b7305ecbd1543e066d2fb
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  generate: true
+  # No Material or Cupertino: the app draws its own widgets (lib/src/ui) on the hairline design.
+  uses-material-design: false
+
+  assets:
+    - assets/packs/
+    - assets/places.json

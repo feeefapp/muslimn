@@ -1,0 +1,31 @@
+name: deen_design
+description: Deen's hairline icon set and thin fonts, as a Flutter package that registers its own fonts.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.4
+  flutter: ">=3.35.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+# The package registers its fonts, so an app only depends on it. Use them as
+# `TextStyle(fontFamily: DeenFonts.ui, package: DeenFonts.package)` (see lib/deen_design.dart).
+flutter:
+  fonts:
+    - family: DeenIcons
+      fonts:
+        - asset: icons/dist/deen-icons.ttf
+    - family: DeenSans
+      fonts:
+        - asset: fonts/dist/DeenSans-ExtraLight.ttf
+          weight: 200
+        - asset: fonts/dist/DeenSans-Light.ttf
+          weight: 300
+        - asset: fonts/dist/DeenSans-Medium.ttf
+          weight: 500
+    - family: AmiriQuran
+      fonts:
+        - asset: fonts/dist/AmiriQuran-Regular.ttf

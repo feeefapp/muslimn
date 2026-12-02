@@ -1,0 +1,182 @@
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'models.dart';
+
+enum ThemeChoice { system, light, dark }
+
+/// The user's choices, saved on the device. Reading is synchronous after [load]; every change
+/// saves in the background and notifies listeners.
+class Settings extends ChangeNotifier {
+  Settings._(this._prefs);
+
+  /// [deviceCountry] picks the numeral default: the Maghreb writes Arabic with 0-9, the rest of
+  /// the Arabic-speaking world with ٠-٩.
+  static Future<Settings> load([
+    SharedPreferences? prefs,
+    String? deviceCountry,
+  ]) async {
+    final s = Settings._(prefs ?? await SharedPreferences.getInstance());
+    s._read(deviceCountry);
+    return s;
+  }
+
+  static const _westernDigitCountries = {'DZ', 'MA', 'TN', 'LY', 'MR', 'EH'};
+
+  final SharedPreferences _prefs;
+
+  String? _language; // null follows the device
+  ThemeChoice _theme = ThemeChoice.system;
+  bool _arabicIndicDigits = true;
+  bool _use24h = true;
+  String?
+  _method; // null: Algeria for Algerian places, else Muslim World League
+  bool _hanafiAsr = false;
+  Place? _place;
+  int _quranSize = 1;
+  bool _readerByVerse = false;
+  bool _onboarded = false;
+  Profile? _profile;
+  final Set<String> _bookmarks = {};
+  String? _lastRead;
+
+  /// `ar`, `fr`, `en`, or null to follow the device.
+  String? get language => _language;
+  ThemeChoice get theme => _theme;
+  bool get arabicIndicDigits => _arabicIndicDigits;
+  bool get use24h => _use24h;
+  bool get hanafiAsr => _hanafiAsr;
+  Place? get place => _place;
+  int get quranSize => _quranSize;
+
+  /// Reader layout: false flows the text like a mushaf page, true shows one ayah per block.
+  bool get readerByVerse => _readerByVerse;
+  bool get onboarded => _onboarded;
+  Profile? get profile => _profile;
+  Set<String> get bookmarks => Set.unmodifiable(_bookmarks);
+
+  /// `surah:ayah` of the last ayah the reader showed.
+  String? get lastRead => _lastRead;
+
+  /// The calculation method: the user's pick, else the authority that fits the place.
+  String get method =>
+      _method ?? (_place?.country == 'DZ' ? 'algeria' : 'muslim_world_league');
+  bool get methodIsDefault => _method == null;
+
+  void _read(String? deviceCountry) {
+    _language = _prefs.getString('language');
+    _theme =
+        ThemeChoice.values.asNameMap()[_prefs.getString('theme')] ??
+        ThemeChoice.system;
+    _arabicIndicDigits =
+        _prefs.getBool('arabicIndicDigits') ??
+        !_westernDigitCountries.contains(deviceCountry);
+    _use24h = _prefs.getBool('use24h') ?? true;
+    _method = _prefs.getString('method');
+    _hanafiAsr = _prefs.getBool('hanafiAsr') ?? false;
+    _quranSize = (_prefs.getInt('quranSize') ?? 1).clamp(0, 3);
+    _readerByVerse = _prefs.getBool('readerByVerse') ?? false;
+    _onboarded = _prefs.getBool('onboarded') ?? false;
+    _lastRead = _prefs.getString('lastRead');
+    _bookmarks
+      ..clear()
+      ..addAll(_prefs.getStringList('bookmarks') ?? const []);
+    _place = _decode(_prefs.getString('place'), Place.fromJson);
+    _profile = _decode(_prefs.getString('profile'), Profile.fromJson);
+  }
+
+  static T? _decode<T>(String? raw, T Function(Map<String, dynamic>) from) {
+    if (raw == null) return null;
+    try {
+      return from(jsonDecode(raw) as Map<String, dynamic>);
+    } on Object {
+      return null; // A damaged value resets to the default instead of crashing at launch.
+    }
+  }
+
+  Future<void> _save(Future<bool> Function() write) async {
+    notifyListeners();
+    await write();
+  }
+
+  Future<void> setLanguage(String? v) {
+    _language = v;
+    return _save(
+      () => v == null
+          ? _prefs.remove('language')
+          : _prefs.setString('language', v),
+    );
+  }
+
+  Future<void> setTheme(ThemeChoice v) {
+    _theme = v;
+    return _save(() => _prefs.setString('theme', v.name));
+  }
+
+  Future<void> setArabicIndicDigits(bool v) {
+    _arabicIndicDigits = v;
+    return _save(() => _prefs.setBool('arabicIndicDigits', v));
+  }
+
+  Future<void> setUse24h(bool v) {
+    _use24h = v;
+    return _save(() => _prefs.setBool('use24h', v));
+  }
+
+  Future<void> setMethod(String? v) {
+    _method = v;
+    return _save(
+      () => v == null ? _prefs.remove('method') : _prefs.setString('method', v),
+    );
+  }
+
+  Future<void> setHanafiAsr(bool v) {
+    _hanafiAsr = v;
+    return _save(() => _prefs.setBool('hanafiAsr', v));
+  }
+
+  Future<void> setPlace(Place v) {
+    _place = v;
+    return _save(() => _prefs.setString('place', jsonEncode(v.toJson())));
+  }
+
+  Future<void> setQuranSize(int v) {
+    _quranSize = v.clamp(0, 3);
+    return _save(() => _prefs.setInt('quranSize', _quranSize));
+  }
+
+  Future<void> setReaderByVerse(bool v) {
+    _readerByVerse = v;
+    return _save(() => _prefs.setBool('readerByVerse', v));
+  }
+
+  Future<void> completeOnboarding() {
+    _onboarded = true;
+    return _save(() => _prefs.setBool('onboarded', true));
+  }
+
+  Future<void> setProfile(Profile? v) {
+    _profile = v;
+    return _save(
+      () => v == null
+          ? _prefs.remove('profile')
+          : _prefs.setString('profile', jsonEncode(v.toJson())),
+    );
+  }
+
+  Future<void> toggleBookmark(String key) {
+    if (!_bookmarks.remove(key)) _bookmarks.add(key);
+    return _save(
+      () => _prefs.setStringList('bookmarks', _bookmarks.toList()..sort()),
+    );
+  }
+
+  Future<void> setLastRead(String key) {
+    if (_lastRead == key) return Future.value();
+    _lastRead = key;
+    // Reading position changes while scrolling; it is saved but does not rebuild the app.
+    return _prefs.setString('lastRead', key).then((_) {});
+  }
+}

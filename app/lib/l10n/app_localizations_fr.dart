@@ -1,0 +1,586 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for French (`fr`).
+class L10nFr extends L10n {
+  L10nFr([String locale = 'fr']) : super(locale);
+
+  @override
+  String get appName => 'Deen';
+
+  @override
+  String get tabToday => 'Aujourd’hui';
+
+  @override
+  String get tabQuran => 'Coran';
+
+  @override
+  String get tabQibla => 'Qibla';
+
+  @override
+  String get tabSettings => 'Réglages';
+
+  @override
+  String get obWelcomeTitle =>
+      'Coran, heures de prière et qibla. Tout sur votre appareil.';
+
+  @override
+  String get obWelcomeBody =>
+      'Aucun compte ni connexion requis. Gratuit, open source et privé.';
+
+  @override
+  String get obStart => 'Commencer';
+
+  @override
+  String get obContinue => 'Continuer';
+
+  @override
+  String get obBack => 'Retour';
+
+  @override
+  String get obSkip => 'Passer';
+
+  @override
+  String get obLanguageTitle => 'Choisissez votre langue';
+
+  @override
+  String get obPlaceTitle => 'Où êtes-vous ?';
+
+  @override
+  String get obPlaceBody =>
+      'Les heures de prière et la qibla dépendent de votre ville. Elle reste sur cet appareil.';
+
+  @override
+  String get obPlaceSearch => 'Rechercher une ville';
+
+  @override
+  String get obSignInTitle => 'Vous avez un compte Feeef ?';
+
+  @override
+  String get obSignInBody =>
+      'Connectez-vous pour être reconnu dans les applications Feeef. Deen fonctionne exactement pareil sans compte.';
+
+  @override
+  String get signInWithFeeef => 'Se connecter avec Feeef';
+
+  @override
+  String get continueWithout => 'Continuer sans compte';
+
+  @override
+  String get signInFailed =>
+      'La connexion n’a pas abouti. Vous pouvez réessayer depuis les réglages.';
+
+  @override
+  String welcomeUser(String name) {
+    return 'Bienvenue, $name';
+  }
+
+  @override
+  String get obReadyTitle => 'Tout est prêt';
+
+  @override
+  String get obReadyBody =>
+      'Le Coran et les heures de prière sont sur cet appareil. Tout fonctionne hors ligne.';
+
+  @override
+  String get obOpenApp => 'Ouvrir Deen';
+
+  @override
+  String stepOf(int step, int total) {
+    return 'Étape $step sur $total';
+  }
+
+  @override
+  String get quranTitle => 'Coran';
+
+  @override
+  String get segSurahs => 'Sourates';
+
+  @override
+  String get segJuz => 'Juz';
+
+  @override
+  String get continueReading => 'Reprendre la lecture';
+
+  @override
+  String get startReading => 'Commencer la lecture';
+
+  @override
+  String get meccan => 'Mecquoise';
+
+  @override
+  String get medinan => 'Médinoise';
+
+  @override
+  String ayahCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count versets',
+      one: '1 verset',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String juzTitle(int n) {
+    return 'Juz $n';
+  }
+
+  @override
+  String pageTitle(int n) {
+    return 'Page $n';
+  }
+
+  @override
+  String get readerSurahMode => 'Sourate';
+
+  @override
+  String get readerPageMode => 'Page';
+
+  @override
+  String get textSize => 'Taille du texte';
+
+  @override
+  String get copyAyah => 'Copier le verset';
+
+  @override
+  String get copyWithReference => 'Copier avec la référence';
+
+  @override
+  String get bookmarkAdd => 'Ajouter un signet';
+
+  @override
+  String get bookmarkRemove => 'Retirer le signet';
+
+  @override
+  String get copied => 'Copié';
+
+  @override
+  String ayahPosition(int juz, int page) {
+    return 'Juz $juz · Page $page';
+  }
+
+  @override
+  String get sajdahRecommended => 'Prosternation (recommandée)';
+
+  @override
+  String get sajdahObligatory => 'Prosternation (obligatoire)';
+
+  @override
+  String ayahRef(String surah, String number) {
+    return '$surah $number';
+  }
+
+  @override
+  String get bookmarks => 'Signets';
+
+  @override
+  String get noBookmarks => 'Aucun signet. Touchez un verset pour en ajouter.';
+
+  @override
+  String openSurah(String name) {
+    return 'Ouvrir $name';
+  }
+
+  @override
+  String get searchTitle => 'Recherche';
+
+  @override
+  String get searchHint => 'Rechercher dans le Coran';
+
+  @override
+  String get searchEmpty =>
+      'Tapez un mot. Les signes diacritiques et les variantes d’écriture sont gérés.';
+
+  @override
+  String searchNone(String query) {
+    return 'Aucun verset ne correspond à « $query »';
+  }
+
+  @override
+  String searchCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count résultats',
+      one: '1 résultat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchArabicOnly => 'La recherche porte sur le texte arabe.';
+
+  @override
+  String get clear => 'Effacer';
+
+  @override
+  String get close => 'Fermer';
+
+  @override
+  String get prayerFajr => 'Fajr';
+
+  @override
+  String get prayerSunrise => 'Lever du soleil';
+
+  @override
+  String get prayerDhuhr => 'Dhor';
+
+  @override
+  String get prayerAsr => 'Asr';
+
+  @override
+  String get prayerMaghrib => 'Maghrib';
+
+  @override
+  String get prayerIsha => 'Isha';
+
+  @override
+  String get nextPrayer => 'Prochaine prière';
+
+  @override
+  String inDuration(String duration) {
+    return 'dans $duration';
+  }
+
+  @override
+  String durHM(int h, int m) {
+    return '$h h $m min';
+  }
+
+  @override
+  String durM(int m) {
+    return '$m min';
+  }
+
+  @override
+  String tomorrowAt(String time) {
+    return 'Demain $time';
+  }
+
+  @override
+  String get today => 'Aujourd’hui';
+
+  @override
+  String get nowPrayer => 'Maintenant';
+
+  @override
+  String get nightMiddle => 'Milieu de la nuit';
+
+  @override
+  String get nightLastThird => 'Dernier tiers de la nuit';
+
+  @override
+  String get nightTitle => 'La nuit';
+
+  @override
+  String get methodTitle => 'Méthode de calcul';
+
+  @override
+  String get methodAlgeria => 'Ministère algérien des Affaires religieuses';
+
+  @override
+  String get methodMuslimWorldLeague => 'Ligue islamique mondiale';
+
+  @override
+  String get methodEgyptian => 'Autorité égyptienne de topographie';
+
+  @override
+  String get methodKarachi => 'Université des sciences islamiques, Karachi';
+
+  @override
+  String get methodUmmAlQura => 'Université Oumm al-Qora, La Mecque';
+
+  @override
+  String get methodDubai => 'Région du Golfe (Dubaï)';
+
+  @override
+  String get methodKuwait => 'Koweït';
+
+  @override
+  String get methodQatar => 'Qatar';
+
+  @override
+  String get methodSingapore => 'Singapour';
+
+  @override
+  String get methodTehran => 'Université de Téhéran';
+
+  @override
+  String get methodTurkey => 'Diyanet, Turquie';
+
+  @override
+  String get methodMoonsighting => 'Comité d’observation de la lune';
+
+  @override
+  String get methodNorthAmerica => 'ISNA, Amérique du Nord';
+
+  @override
+  String methodAngles(String fajr, String isha) {
+    return 'Fajr $fajr · Isha $isha';
+  }
+
+  @override
+  String ishaAfterMaghrib(int m) {
+    return '$m min après Maghrib';
+  }
+
+  @override
+  String get asrTitle => 'Asr';
+
+  @override
+  String get asrStandard => 'Standard (chaféite, malikite, hanbalite)';
+
+  @override
+  String get asrHanafi => 'Hanafite';
+
+  @override
+  String get changePlace => 'Changer de lieu';
+
+  @override
+  String get placeTitle => 'Lieu';
+
+  @override
+  String get timeFormat24 => 'Format 24 heures';
+
+  @override
+  String get am => 'AM';
+
+  @override
+  String get pm => 'PM';
+
+  @override
+  String get polarTitle => 'Le soleil ne se couche pas ici';
+
+  @override
+  String get polarBody =>
+      'À cette latitude et à cette date, les angles de prière ne sont pas atteints. Choisissez un autre lieu ou une autre méthode.';
+
+  @override
+  String get qiblaTitle => 'Qibla';
+
+  @override
+  String qiblaBearing(String deg) {
+    return '$deg depuis le nord';
+  }
+
+  @override
+  String qiblaDistance(String km) {
+    return '$km km jusqu’à la Kaaba';
+  }
+
+  @override
+  String qiblaNoSensor(String direction) {
+    return 'Pas de boussole sur cet appareil. Tournez-vous vers $direction.';
+  }
+
+  @override
+  String get qiblaFromTrueNorth => 'Mesuré depuis le nord vrai';
+
+  @override
+  String qiblaMagnetic(String deg, String decl) {
+    return 'Boussole magnétique : $deg (déclinaison $decl)';
+  }
+
+  @override
+  String get dirN => 'le nord';
+
+  @override
+  String get dirNE => 'le nord-est';
+
+  @override
+  String get dirE => 'l’est';
+
+  @override
+  String get dirSE => 'le sud-est';
+
+  @override
+  String get dirS => 'le sud';
+
+  @override
+  String get dirSW => 'le sud-ouest';
+
+  @override
+  String get dirW => 'l’ouest';
+
+  @override
+  String get dirNW => 'le nord-ouest';
+
+  @override
+  String get compassN => 'N';
+
+  @override
+  String get compassE => 'E';
+
+  @override
+  String get compassS => 'S';
+
+  @override
+  String get compassW => 'O';
+
+  @override
+  String get settingsTitle => 'Réglages';
+
+  @override
+  String get sectionAccount => 'Compte';
+
+  @override
+  String get sectionLook => 'Langue et apparence';
+
+  @override
+  String get sectionPrayer => 'Heures de prière';
+
+  @override
+  String get sectionReading => 'Lecture';
+
+  @override
+  String get sectionAbout => 'À propos';
+
+  @override
+  String get language => 'Langue';
+
+  @override
+  String get languageSystem => 'Langue de l’appareil';
+
+  @override
+  String get langAr => 'العربية';
+
+  @override
+  String get langFr => 'Français';
+
+  @override
+  String get langEn => 'English';
+
+  @override
+  String get appearance => 'Apparence';
+
+  @override
+  String get themeSystem => 'Système';
+
+  @override
+  String get themeLight => 'Clair';
+
+  @override
+  String get themeDark => 'Sombre';
+
+  @override
+  String get arabicIndicDigits => 'Chiffres arabes orientaux (٠١٢)';
+
+  @override
+  String get notSignedIn => 'Non connecté';
+
+  @override
+  String signedInAs(String name) {
+    return 'Connecté en tant que $name';
+  }
+
+  @override
+  String get signOut => 'Se déconnecter';
+
+  @override
+  String get accountHint => 'Facultatif. Rien dans Deen n’exige de compte.';
+
+  @override
+  String get aboutTitle => 'À propos de Deen';
+
+  @override
+  String get aboutTagline =>
+      'Un compagnon open source du Coran et de la prière, pensé pour le hors ligne.';
+
+  @override
+  String version(String v) {
+    return 'Version $v';
+  }
+
+  @override
+  String get aboutPrivacyTitle => 'Privé par conception';
+
+  @override
+  String get aboutPrivacyBody =>
+      'Votre lieu, vos signets et votre position de lecture restent sur cet appareil. Deen n’a ni statistiques ni publicités.';
+
+  @override
+  String get creditsTitle => 'Données et crédits';
+
+  @override
+  String get creditsBody =>
+      'Deen s’appuie sur le travail d’autres personnes. Chaque source ci-dessous demande le crédit indiqué.';
+
+  @override
+  String get creditQuran => 'Texte du Coran';
+
+  @override
+  String get creditPlaces => 'Noms et coordonnées des villes';
+
+  @override
+  String get creditPlacesLine =>
+      'GeoNames (geonames.org), Creative Commons Attribution 4.0';
+
+  @override
+  String get creditFonts => 'Polices';
+
+  @override
+  String get creditFontsLine =>
+      'Amiri Quran et IBM Plex Sans Arabic, SIL Open Font License 1.1';
+
+  @override
+  String get creditMethod => 'Méthode des heures de prière';
+
+  @override
+  String get creditMethodLine =>
+      'Les paramètres suivent le ministère algérien des Affaires religieuses et des Wakfs. Les heures sont calculées sur votre appareil, non recopiées des tableaux publiés.';
+
+  @override
+  String packLabel(String id, String version) {
+    return 'Pack de contenu $id $version';
+  }
+
+  @override
+  String licenseLabel(String license) {
+    return 'Licence : $license';
+  }
+
+  @override
+  String get openSource => 'Open source';
+
+  @override
+  String get verifiedPack => 'Signé et vérifié sur cet appareil';
+
+  @override
+  String get mistakeNote =>
+      'Une erreur dans le texte ? Signalez-la pour qu’elle soit revue par des savants.';
+
+  @override
+  String searchCountMore(int count) {
+    return 'Plus de $count résultats';
+  }
+
+  @override
+  String get qiblaAligned => 'Vous faites face à la qibla';
+
+  @override
+  String get qiblaTurnHint => 'Tournez jusqu’à ce que la Kaaba soit en haut.';
+
+  @override
+  String get prayerSettingsTitle => 'Réglages de prière';
+
+  @override
+  String get asrStandardShort => 'Standard';
+
+  @override
+  String get timeFormatTitle => 'Horloge';
+
+  @override
+  String get readerStyle => 'Mode de lecture';
+
+  @override
+  String get codeLicenseLine => 'Code : MIT ou Apache 2.0, au choix';
+
+  @override
+  String get licenseVerbatim => 'copies conformes uniquement';
+}

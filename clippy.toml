@@ -1,0 +1,5 @@
+# unwrap/expect/panic are fine in tests; the workspace lints deny them everywhere else.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-indexing-slicing-in-tests = true

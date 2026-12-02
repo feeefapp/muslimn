@@ -1,0 +1,30 @@
+/* Deen fonts. Paths are relative to this file. Weights shipped: 200 display, 300 body, 500 emphasis. */
+@font-face {
+  font-family: "Deen Sans";
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+  src: url("dist/DeenSans-ExtraLight.woff2") format("woff2"), url("dist/DeenSans-ExtraLight.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Deen Sans";
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src: url("dist/DeenSans-Light.woff2") format("woff2"), url("dist/DeenSans-Light.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Deen Sans";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("dist/DeenSans-Medium.woff2") format("woff2"), url("dist/DeenSans-Medium.ttf") format("truetype");
+}
+/* Quran text: one weight, Regular. Never synthesize bold: it smears tajweed marks. */
+@font-face {
+  font-family: "Amiri Quran";
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  src: url("dist/AmiriQuran-Regular.woff2") format("woff2"), url("dist/AmiriQuran-Regular.ttf") format("truetype");
+}

@@ -1,0 +1,12 @@
+{
+  "name": "deen-conformance-tools",
+  "private": true,
+  "type": "module",
+  "description": "Generators for the cross-language test vectors in ../. Not shipped.",
+  "scripts": {
+    "gen:prayer": "TZ=UTC node gen-prayer-vectors.mjs"
+  },
+  "devDependencies": {
+    "adhan": "4.4.6"
+  }
+}

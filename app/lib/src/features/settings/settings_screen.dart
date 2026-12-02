@@ -1,0 +1,337 @@
+import 'package:deen_design/deen_design.dart';
+import 'package:feeef_ui/feeef_ui.dart' as ui;
+import 'package:flutter/widgets.dart';
+
+import '../../app/services.dart';
+import '../../data/models.dart';
+import '../../data/settings.dart';
+import '../../ui/format.dart';
+import '../../ui/kit.dart';
+import '../../ui/theme.dart';
+import '../quran/text_size.dart';
+import 'about_screen.dart';
+import 'prayer_settings_screen.dart';
+
+/// The fourth tab: account, language and look, prayer, reading, About.
+class SettingsScreen extends StatefulWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  bool _busy = false;
+  bool _failed = false;
+
+  Future<void> _signIn() async {
+    final services = context.services;
+    setState(() {
+      _busy = true;
+      _failed = false;
+    });
+    try {
+      final profile = await services.auth.signIn();
+      if (profile != null) await services.settings.setProfile(profile);
+      if (!mounted) return;
+      setState(() => _busy = false);
+    } on Object {
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _failed = true;
+      });
+    }
+  }
+
+  Future<void> _signOut() async {
+    final services = context.services;
+    await services.auth.signOut();
+    await services.settings.setProfile(null);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final services = context.services;
+    final settings = services.settings;
+    final l10n = context.l10n;
+    final sample = services.quran.info().basmala ?? '';
+
+    return ListenableBuilder(
+      listenable: settings,
+      builder: (context, _) {
+        final profile = settings.profile;
+        final language = settings.language;
+        return ui.NavigationPage(
+          title: l10n.settingsTitle,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 24,
+            children: [
+              if (profile != null || services.auth.available)
+                ui.ListSection(
+                  header: Text(l10n.sectionAccount),
+                  footer: Text(l10n.accountHint),
+                  children: [
+                    _Account(
+                      profile: profile,
+                      busy: _busy,
+                      failed: _failed,
+                      onSignIn: _signIn,
+                      onSignOut: _signOut,
+                    ),
+                  ],
+                ),
+              ui.ListSection(
+                header: Text(l10n.sectionLook),
+                children: [
+                  ui.ListRow(
+                    leading: const Icon(DeenIcons.translate),
+                    title: Text(l10n.language),
+                    trailing: Text(
+                      language == null
+                          ? l10n.languageSystem
+                          : _nativeName(context, language),
+                    ),
+                    chevron: true,
+                    onClick: () => ui.showSheet<void>(
+                      context,
+                      builder: (_) => ui.Sheet(
+                        label: l10n.language,
+                        title: Text(l10n.language),
+                        child: const _LanguageChoices(),
+                      ),
+                    ),
+                  ),
+                  _Segments<ThemeChoice>(
+                    icon: DeenIcons.contrast,
+                    title: l10n.appearance,
+                    options: [
+                      (ThemeChoice.system, l10n.themeSystem),
+                      (ThemeChoice.light, l10n.themeLight),
+                      (ThemeChoice.dark, l10n.themeDark),
+                    ],
+                    value: settings.theme,
+                    onChanged: settings.setTheme,
+                  ),
+                  if (context.languageCode == 'ar')
+                    ui.ListRow(
+                      leading: const Icon(DeenIcons.textSize),
+                      title: Text(l10n.arabicIndicDigits),
+                      trailing: ui.SlideSwitch(
+                        label: l10n.arabicIndicDigits,
+                        checked: settings.arabicIndicDigits,
+                        onCheckedChange: settings.setArabicIndicDigits,
+                      ),
+                    ),
+                ],
+              ),
+              ui.ListSection(
+                header: Text(l10n.sectionPrayer),
+                children: [
+                  ui.ListRow(
+                    leading: const Icon(DeenIcons.sliders),
+                    title: Text(l10n.prayerSettingsTitle),
+                    subtitle: Text(context.methodName(settings.method)),
+                    chevron: true,
+                    onClick: () => context.push(const PrayerSettingsScreen()),
+                  ),
+                ],
+              ),
+              ui.ListSection(
+                header: Text(l10n.sectionReading),
+                children: [
+                  _Segments<bool>(
+                    icon: DeenIcons.bookOpenText,
+                    title: l10n.readerStyle,
+                    options: [
+                      (false, l10n.readerPageMode),
+                      (true, l10n.readerSurahMode),
+                    ],
+                    value: settings.readerByVerse,
+                    onChanged: settings.setReaderByVerse,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: TextSizePanel(sample: sample, title: true),
+                  ),
+                ],
+              ),
+              ui.ListSection(
+                header: Text(l10n.sectionAbout),
+                children: [
+                  ui.ListRow(
+                    leading: const Icon(DeenIcons.info),
+                    title: Text(l10n.aboutTitle),
+                    chevron: true,
+                    onClick: () => context.push(const AboutScreen()),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  static String _nativeName(BuildContext context, String code) =>
+      switch (code) {
+        'ar' => context.l10n.langAr,
+        'fr' => context.l10n.langFr,
+        _ => context.l10n.langEn,
+      };
+}
+
+/// A row with an icon and title above a segmented control.
+class _Segments<T> extends StatelessWidget {
+  const _Segments({
+    required this.icon,
+    required this.title,
+    required this.options,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final IconData icon;
+  final String title;
+  final List<(T, String)> options;
+  final T value;
+  final ValueChanged<T> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 12,
+        children: [
+          Row(spacing: 14, children: [Icon(icon), Text(title)]),
+          ui.SegmentedControl<T>(
+            label: title,
+            equalWidth: true,
+            value: value,
+            onChange: onChanged,
+            options: [
+              for (final (v, label) in options)
+                ui.SegmentOption<T>(value: v, label: label),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Account extends StatelessWidget {
+  const _Account({
+    required this.profile,
+    required this.busy,
+    required this.failed,
+    required this.onSignIn,
+    required this.onSignOut,
+  });
+
+  final Profile? profile;
+  final bool busy;
+  final bool failed;
+  final VoidCallback onSignIn;
+  final VoidCallback onSignOut;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final type = context.type;
+    final l10n = context.l10n;
+    final p = profile;
+    if (p != null) {
+      return ui.ListRow(
+        leading: DecoratedBox(
+          decoration: ShapeDecoration(
+            shape: const CircleBorder(),
+            color: c.primary.withValues(alpha: 0.45),
+          ),
+          child: SizedBox(
+            width: 40,
+            height: 40,
+            child: Center(
+              child: Text(
+                p.display.characters.first.toUpperCase(),
+                style: type.title.copyWith(fontWeight: FontWeight.w500),
+              ),
+            ),
+          ),
+        ),
+        title: Text(l10n.signedInAs(p.display)),
+        subtitle: p.email.isNotEmpty && p.email != p.display
+            ? Text(p.email)
+            : null,
+        trailing: ui.Button(
+          variant: ui.ButtonVariant.text,
+          controlSize: ui.ControlSize.small,
+          onClick: onSignOut,
+          children: [Text(l10n.signOut)],
+        ),
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 12,
+        children: [
+          Row(
+            spacing: 12,
+            children: [const Icon(DeenIcons.user), Text(l10n.notSignedIn)],
+          ),
+          ui.Button(
+            variant: ui.ButtonVariant.filled,
+            loading: busy,
+            onClick: busy ? null : onSignIn,
+            children: [Text(l10n.signInWithFeeef)],
+          ),
+          if (failed)
+            Text(
+              l10n.signInFailed,
+              style: type.caption.copyWith(color: c.danger),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LanguageChoices extends StatelessWidget {
+  const _LanguageChoices();
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = context.services.settings;
+    final l10n = context.l10n;
+    final choices = <(String?, String)>[
+      (null, l10n.languageSystem),
+      ('ar', l10n.langAr),
+      ('fr', l10n.langFr),
+      ('en', l10n.langEn),
+    ];
+    return ListenableBuilder(
+      listenable: settings,
+      builder: (context, _) => ui.ListSection(
+        children: [
+          for (final (code, label) in choices)
+            ui.ListRow(
+              title: Text(label),
+              trailing: settings.language == code
+                  ? const Icon(DeenIcons.check)
+                  : null,
+              onClick: () async {
+                await settings.setLanguage(code);
+                if (context.mounted) Navigator.of(context).maybePop();
+              },
+            ),
+        ],
+      ),
+    );
+  }
+}

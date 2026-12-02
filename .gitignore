@@ -1,0 +1,17 @@
+/target
+**/node_modules
+.DS_Store
+# Build output of packs; produced by `make packs`, never committed.
+/out
+# Raw upstream datasets; fetched by `make fetch`, pinned by sha256 in data/sources.json.
+/data/raw
+# The dev-signed pack the app bundles for local runs; `make app-pack` creates it, release CI replaces it.
+/app/assets/packs/*
+!/app/assets/packs/.gitkeep
+# Local signing keys. The release key never lives on a dev machine.
+*.key
+*.secret
+.env
+
+# Local path overrides (the Feeef UI kit from the working tree).
+pubspec_overrides.yaml

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/feeefapp/deen/data/sources.schema.json",
+  "title": "Deen data sources",
+  "description": "Provenance and license record for every dataset that can enter a Deen pack. The packer refuses to build a pack from a dataset whose verdict is not `ok` or `ok-with-conditions`.",
+  "type": "object",
+  "required": ["version", "retrieved", "datasets"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "retrieved": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Date the license facts below were last checked against the sources."
+    },
+    "datasets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/dataset" }
+    }
+  },
+  "$defs": {
+    "dataset": {
+      "type": "object",
+      "required": ["id", "kind", "name", "language", "homepage", "license", "status", "phase"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "Stable kebab-case id, never reused."
+        },
+        "kind": {
+          "enum": [
+            "quran-text",
+            "quran-metadata",
+            "quran-audio",
+            "translation",
+            "hadith",
+            "tafsir",
+            "mosques",
+            "basemap",
+            "geomagnetic",
+            "method"
+          ]
+        },
+        "name": { "type": "string" },
+        "language": { "type": "string", "description": "BCP 47 tag, or `und` for language-neutral data." },
+        "homepage": { "type": "string", "format": "uri" },
+        "download": { "type": ["string", "null"], "description": "Canonical machine-readable download URL, if any." },
+        "file": {
+          "type": ["string", "null"],
+          "description": "File name the packer stores the download as, under data/raw/<id>/."
+        },
+        "format": { "type": ["string", "null"] },
+        "version": { "type": ["string", "null"], "description": "Upstream version, tag or commit." },
+        "sha256": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "sha256 of the exact bytes the packer reads. Null until the dataset is fetched and pinned."
+        },
+        "license": {
+          "type": "object",
+          "required": ["spdx", "verdict"],
+          "additionalProperties": false,
+          "properties": {
+            "spdx": {
+              "type": "string",
+              "description": "SPDX id, or `LicenseRef-<name>` for custom terms, or `unknown`."
+            },
+            "url": { "type": ["string", "null"], "format": "uri" },
+            "verdict": {
+              "enum": ["ok", "ok-with-conditions", "blocked", "unclear"],
+              "description": "ok: redistributable in an open-source app as is. ok-with-conditions: redistributable if every condition is met. blocked: terms forbid it. unclear: needs a human decision or a permission request."
+            },
+            "conditions": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Obligations to meet (attribution text, no modification, share-alike, non-commercial, ...)."
+            },
+            "attribution": { "type": ["string", "null"], "description": "Exact credit line shown in the app and in the pack manifest." },
+            "evidence": { "type": ["string", "null"], "description": "URL where the terms were read, plus the date." }
+          }
+        },
+        "integrity": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Facts the packer checks: counts, numbering scheme, known quirks."
+        },
+        "used_in": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Pack ids that include this dataset."
+        },
+        "status": { "enum": ["selected", "candidate", "rejected"] },
+        "phase": { "type": "integer", "minimum": 0, "maximum": 7, "description": "Plan phase that first ships it." },
+        "reason": { "type": ["string", "null"], "description": "Why selected or rejected." }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$comment": "Upstream pins. build_fonts.py downloads each archive into a fresh temporary directory, refuses to continue unless every sha256 matches, and only ever reads the named members (nothing from an archive is executed or extracted by path).",
+  "fonts": {
+    "amiri-quran": {
+      "family": "Amiri Quran",
+      "version": "1.003",
+      "url": "https://github.com/aliftype/amiri/releases/download/1.003/Amiri-1.003.zip",
+      "archiveSha256": "81af0aff7d2086d8af24cea7202f7546130997982534691373485cd96744d05e",
+      "archiveBytes": 1033533,
+      "license": "OFL-1.1",
+      "reservedFontName": null,
+      "licenseMember": "Amiri-1.003/OFL.txt",
+      "licenseSha256": "72de68e5954f4fdd24702292ef5a32f003ca960ec9330dc86e5eefb5dffb9b22",
+      "members": {
+        "Amiri-1.003/AmiriQuran.ttf": "e2a47644762d16bdfb6d33e0d8db8c6ff30beae84150ef5a705316bbd829455c"
+      }
+    },
+    "ibm-plex-sans-arabic": {
+      "family": "IBM Plex Sans Arabic",
+      "version": "1.1.0 (font files report Version 1.005)",
+      "url": "https://github.com/IBM/plex/releases/download/%40ibm%2Fplex-sans-arabic%401.1.0/ibm-plex-sans-arabic.zip",
+      "archiveSha256": "f03915581aea37d82792c188b08064023a73494d679b8e19f85f5971db714013",
+      "archiveBytes": 3898251,
+      "license": "OFL-1.1",
+      "reservedFontName": "Plex",
+      "licenseMember": "ibm-plex-sans-arabic/LICENSE.txt",
+      "licenseSha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "members": {
+        "ibm-plex-sans-arabic/fonts/complete/ttf/IBMPlexSansArabic-ExtraLight.ttf": "9aa2b0e05f0a19ddf7ea6b05ca20ec040c06d94c27108ff1913b528575724e00",
+        "ibm-plex-sans-arabic/fonts/complete/ttf/IBMPlexSansArabic-Light.ttf": "33290a15a3563330dd41168b7b14ab8e45f961ccbe20a5c83d0a0c94d1cd4b6c",
+        "ibm-plex-sans-arabic/fonts/complete/ttf/IBMPlexSansArabic-Medium.ttf": "eef162792cf2a6ba5af7943af9f86843b1286ab67aaf615c18c07fd8e97a4a90"
+      }
+    }
+  }
+}

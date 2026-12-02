@@ -1,0 +1,22 @@
+name: Feature or content proposal
+description: Propose a feature, dataset, calculation method or translation
+labels: [proposal]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Problem and who it helps
+    validations: { required: true }
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: For a dataset, include the source, its license text URL and size. For a method, the official publication that defines it.
+    validations: { required: true }
+  - type: checkboxes
+    id: offline
+    attributes:
+      label: Constraints
+      options:
+        - label: It works offline once content is downloaded
+        - label: It does not need an account

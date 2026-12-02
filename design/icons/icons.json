@@ -1,0 +1,711 @@
+{
+  "$comment": "Source of truth for icon metadata. src/<name>.svg is the glyph, codepoints.json the stable codepoint. rtl: mirror = flip in right-to-left (Flutter matchTextDirection, CSS :dir(rtl)).",
+  "grid": 256,
+  "stroke": 8,
+  "upstream": {
+    "phosphor": {
+      "name": "Phosphor Icons core",
+      "version": "2.0.8",
+      "packageJsonVersion": "2.0.7",
+      "tarballSha256": "8b4dd9afb96b50c92a613f5786af6a7dcff6e416442c42c12ed831cea050a698",
+      "weight": "thin",
+      "license": "MIT",
+      "url": "https://github.com/phosphor-icons/core"
+    }
+  },
+  "roles": {
+    "tab.today": "mosque",
+    "tab.quran": "book-open",
+    "tab.hadith": "scroll",
+    "tab.qibla": "qibla",
+    "tab.more": "more",
+    "tafsir": "book-open-text",
+    "mushaf": "rehal",
+    "memorize.hide": "eye-slash",
+    "memorize.show": "eye",
+    "offline": "wifi-off",
+    "prayer.fajr": "moon-stars",
+    "prayer.sunrise": "sunrise",
+    "prayer.dhuhr": "sun",
+    "prayer.asr": "sun-horizon",
+    "prayer.maghrib": "sunset",
+    "prayer.isha": "moon",
+    "audio.next": "skip-forward",
+    "audio.prev": "skip-back",
+    "juz.marker": "rub-el-hizb"
+  },
+  "icons": {
+    "sunrise": {
+      "source": "deen",
+      "group": "time",
+      "keywords": [
+        "sunrise",
+        "shuruq",
+        "dawn"
+      ]
+    },
+    "sunset": {
+      "source": "deen",
+      "group": "time",
+      "keywords": [
+        "maghrib",
+        "dusk"
+      ]
+    },
+    "sun": {
+      "source": "phosphor",
+      "phosphor": "sun",
+      "group": "time",
+      "keywords": [
+        "dhuhr",
+        "noon",
+        "light theme"
+      ]
+    },
+    "sun-horizon": {
+      "source": "phosphor",
+      "phosphor": "sun-horizon",
+      "group": "time",
+      "keywords": [
+        "asr",
+        "afternoon"
+      ]
+    },
+    "moon": {
+      "source": "phosphor",
+      "phosphor": "moon",
+      "group": "time",
+      "keywords": [
+        "isha",
+        "night",
+        "dark theme"
+      ]
+    },
+    "moon-stars": {
+      "source": "phosphor",
+      "phosphor": "moon-stars",
+      "group": "time",
+      "keywords": [
+        "fajr",
+        "tahajjud",
+        "night prayer",
+        "qiyam"
+      ]
+    },
+    "clock": {
+      "source": "phosphor",
+      "phosphor": "clock",
+      "group": "time",
+      "keywords": [
+        "time",
+        "countdown",
+        "iqama"
+      ]
+    },
+    "calendar": {
+      "source": "phosphor",
+      "phosphor": "calendar-blank",
+      "group": "time",
+      "keywords": [
+        "date",
+        "hijri",
+        "day"
+      ]
+    },
+    "bell": {
+      "source": "phosphor",
+      "phosphor": "bell",
+      "group": "time",
+      "keywords": [
+        "adhan",
+        "reminder",
+        "notification"
+      ]
+    },
+    "bell-slash": {
+      "source": "phosphor",
+      "phosphor": "bell-slash",
+      "group": "time",
+      "keywords": [
+        "mute",
+        "silent"
+      ]
+    },
+    "qibla": {
+      "source": "deen",
+      "group": "islamic",
+      "keywords": [
+        "compass",
+        "direction",
+        "kaaba",
+        "tab"
+      ]
+    },
+    "kaaba": {
+      "source": "deen",
+      "group": "islamic",
+      "keywords": [
+        "makkah",
+        "haram",
+        "cube"
+      ]
+    },
+    "mosque": {
+      "source": "deen",
+      "group": "islamic",
+      "keywords": [
+        "masjid",
+        "minaret",
+        "dome",
+        "today tab",
+        "nearby"
+      ]
+    },
+    "rub-el-hizb": {
+      "source": "deen",
+      "group": "islamic",
+      "keywords": [
+        "hizb",
+        "eight-point star",
+        "juz",
+        "marker"
+      ]
+    },
+    "prayer-rug": {
+      "source": "deen",
+      "group": "islamic",
+      "keywords": [
+        "sajjada",
+        "salah",
+        "mat"
+      ]
+    },
+    "tasbih": {
+      "source": "deen",
+      "group": "islamic",
+      "keywords": [
+        "dhikr",
+        "beads",
+        "counter",
+        "wird"
+      ]
+    },
+    "rehal": {
+      "source": "deen",
+      "group": "islamic",
+      "keywords": [
+        "mushaf",
+        "quran stand",
+        "reader"
+      ]
+    },
+    "star-and-crescent": {
+      "source": "phosphor",
+      "phosphor": "star-and-crescent",
+      "group": "islamic",
+      "keywords": [
+        "islam",
+        "hilal",
+        "ramadan"
+      ]
+    },
+    "book-open": {
+      "source": "phosphor",
+      "phosphor": "book-open",
+      "group": "reading",
+      "keywords": [
+        "quran",
+        "read",
+        "tab"
+      ]
+    },
+    "book-open-text": {
+      "source": "phosphor",
+      "phosphor": "book-open-text",
+      "group": "reading",
+      "keywords": [
+        "tafsir",
+        "commentary"
+      ]
+    },
+    "book-bookmark": {
+      "source": "phosphor",
+      "phosphor": "book-bookmark",
+      "group": "reading",
+      "keywords": [
+        "last read",
+        "continue"
+      ]
+    },
+    "scroll": {
+      "source": "phosphor",
+      "phosphor": "scroll",
+      "group": "reading",
+      "keywords": [
+        "hadith",
+        "tab"
+      ]
+    },
+    "quotes": {
+      "source": "phosphor",
+      "phosphor": "quotes",
+      "group": "reading",
+      "keywords": [
+        "quote",
+        "citation",
+        "dua"
+      ]
+    },
+    "search": {
+      "source": "phosphor",
+      "phosphor": "magnifying-glass",
+      "group": "ui",
+      "keywords": [
+        "find"
+      ]
+    },
+    "filter": {
+      "source": "phosphor",
+      "phosphor": "funnel",
+      "group": "ui",
+      "keywords": [
+        "sort",
+        "refine"
+      ]
+    },
+    "sliders": {
+      "source": "phosphor",
+      "phosphor": "sliders-horizontal",
+      "group": "ui",
+      "keywords": [
+        "adjust",
+        "options"
+      ]
+    },
+    "settings": {
+      "source": "phosphor",
+      "phosphor": "gear-six",
+      "group": "ui",
+      "keywords": [
+        "preferences",
+        "gear"
+      ]
+    },
+    "more": {
+      "source": "phosphor",
+      "phosphor": "dots-three",
+      "group": "ui",
+      "keywords": [
+        "menu",
+        "overflow",
+        "tab"
+      ]
+    },
+    "more-vertical": {
+      "source": "phosphor",
+      "phosphor": "dots-three-vertical",
+      "group": "ui",
+      "keywords": [
+        "menu",
+        "overflow"
+      ]
+    },
+    "list": {
+      "source": "phosphor",
+      "phosphor": "list",
+      "group": "ui",
+      "keywords": [
+        "menu",
+        "index",
+        "surah list"
+      ]
+    },
+    "x": {
+      "source": "phosphor",
+      "phosphor": "x",
+      "group": "ui",
+      "keywords": [
+        "close",
+        "dismiss",
+        "cancel"
+      ]
+    },
+    "check": {
+      "source": "phosphor",
+      "phosphor": "check",
+      "group": "ui",
+      "keywords": [
+        "done",
+        "ok",
+        "selected"
+      ]
+    },
+    "check-circle": {
+      "source": "phosphor",
+      "phosphor": "check-circle",
+      "group": "ui",
+      "keywords": [
+        "success",
+        "completed",
+        "downloaded"
+      ]
+    },
+    "plus": {
+      "source": "phosphor",
+      "phosphor": "plus",
+      "group": "ui",
+      "keywords": [
+        "add",
+        "zoom in"
+      ]
+    },
+    "minus": {
+      "source": "phosphor",
+      "phosphor": "minus",
+      "group": "ui",
+      "keywords": [
+        "remove",
+        "zoom out"
+      ]
+    },
+    "info": {
+      "source": "phosphor",
+      "phosphor": "info",
+      "group": "ui",
+      "keywords": [
+        "about",
+        "help"
+      ]
+    },
+    "warning": {
+      "source": "phosphor",
+      "phosphor": "warning-circle",
+      "group": "ui",
+      "keywords": [
+        "alert",
+        "error"
+      ]
+    },
+    "trash": {
+      "source": "phosphor",
+      "phosphor": "trash",
+      "group": "ui",
+      "keywords": [
+        "delete",
+        "remove"
+      ]
+    },
+    "edit": {
+      "source": "phosphor",
+      "phosphor": "pencil-simple",
+      "group": "ui",
+      "keywords": [
+        "pencil",
+        "note",
+        "write"
+      ]
+    },
+    "copy": {
+      "source": "phosphor",
+      "phosphor": "copy",
+      "group": "ui",
+      "keywords": [
+        "duplicate",
+        "clipboard"
+      ]
+    },
+    "share": {
+      "source": "phosphor",
+      "phosphor": "export",
+      "group": "ui",
+      "keywords": [
+        "send",
+        "export"
+      ]
+    },
+    "bookmark": {
+      "source": "phosphor",
+      "phosphor": "bookmark-simple",
+      "group": "ui",
+      "keywords": [
+        "save",
+        "favorite",
+        "mark"
+      ]
+    },
+    "heart": {
+      "source": "phosphor",
+      "phosphor": "heart",
+      "group": "ui",
+      "keywords": [
+        "favorite",
+        "like",
+        "donate"
+      ]
+    },
+    "user": {
+      "source": "phosphor",
+      "phosphor": "user",
+      "group": "ui",
+      "keywords": [
+        "account",
+        "profile"
+      ]
+    },
+    "globe": {
+      "source": "phosphor",
+      "phosphor": "globe",
+      "group": "ui",
+      "keywords": [
+        "language",
+        "web",
+        "world"
+      ]
+    },
+    "translate": {
+      "source": "phosphor",
+      "phosphor": "translate",
+      "group": "ui",
+      "keywords": [
+        "translation",
+        "language"
+      ]
+    },
+    "text-size": {
+      "source": "phosphor",
+      "phosphor": "text-aa",
+      "group": "ui",
+      "keywords": [
+        "font size",
+        "typography"
+      ]
+    },
+    "contrast": {
+      "source": "phosphor",
+      "phosphor": "circle-half",
+      "group": "ui",
+      "keywords": [
+        "theme",
+        "dark mode",
+        "appearance"
+      ]
+    },
+    "sparkle": {
+      "source": "phosphor",
+      "phosphor": "sparkle",
+      "group": "ui",
+      "keywords": [
+        "ai",
+        "ask",
+        "magic"
+      ]
+    },
+    "chat": {
+      "source": "phosphor",
+      "phosphor": "chat-circle-text",
+      "group": "ui",
+      "keywords": [
+        "ask",
+        "message",
+        "discussion"
+      ]
+    },
+    "caret-left": {
+      "source": "phosphor",
+      "phosphor": "caret-left",
+      "group": "direction",
+      "rtl": "mirror",
+      "keywords": [
+        "chevron",
+        "previous",
+        "back"
+      ]
+    },
+    "caret-right": {
+      "source": "phosphor",
+      "phosphor": "caret-right",
+      "group": "direction",
+      "rtl": "mirror",
+      "keywords": [
+        "chevron",
+        "next",
+        "forward",
+        "disclosure"
+      ]
+    },
+    "caret-up": {
+      "source": "phosphor",
+      "phosphor": "caret-up",
+      "group": "direction",
+      "keywords": [
+        "chevron",
+        "collapse"
+      ]
+    },
+    "caret-down": {
+      "source": "phosphor",
+      "phosphor": "caret-down",
+      "group": "direction",
+      "keywords": [
+        "chevron",
+        "expand"
+      ]
+    },
+    "arrow-left": {
+      "source": "phosphor",
+      "phosphor": "arrow-left",
+      "group": "direction",
+      "rtl": "mirror",
+      "keywords": [
+        "back",
+        "previous"
+      ]
+    },
+    "arrow-right": {
+      "source": "phosphor",
+      "phosphor": "arrow-right",
+      "group": "direction",
+      "rtl": "mirror",
+      "keywords": [
+        "forward",
+        "next"
+      ]
+    },
+    "arrow-up-right": {
+      "source": "phosphor",
+      "phosphor": "arrow-up-right",
+      "group": "direction",
+      "rtl": "mirror",
+      "keywords": [
+        "external link",
+        "open"
+      ]
+    },
+    "play": {
+      "source": "phosphor",
+      "phosphor": "play",
+      "group": "media",
+      "rtl": "mirror",
+      "keywords": [
+        "listen",
+        "recite",
+        "audio"
+      ]
+    },
+    "pause": {
+      "source": "phosphor",
+      "phosphor": "pause",
+      "group": "media",
+      "keywords": [
+        "stop"
+      ]
+    },
+    "skip-back": {
+      "source": "phosphor",
+      "phosphor": "skip-back",
+      "group": "media",
+      "rtl": "mirror",
+      "keywords": [
+        "previous",
+        "prev ayah"
+      ]
+    },
+    "skip-forward": {
+      "source": "phosphor",
+      "phosphor": "skip-forward",
+      "group": "media",
+      "rtl": "mirror",
+      "keywords": [
+        "next",
+        "next ayah"
+      ]
+    },
+    "repeat": {
+      "source": "phosphor",
+      "phosphor": "repeat",
+      "group": "media",
+      "keywords": [
+        "loop",
+        "hifz",
+        "memorize"
+      ]
+    },
+    "speaker-high": {
+      "source": "phosphor",
+      "phosphor": "speaker-high",
+      "group": "media",
+      "keywords": [
+        "volume",
+        "sound"
+      ]
+    },
+    "headphones": {
+      "source": "phosphor",
+      "phosphor": "headphones",
+      "group": "media",
+      "keywords": [
+        "reciter",
+        "audio"
+      ]
+    },
+    "download": {
+      "source": "phosphor",
+      "phosphor": "download-simple",
+      "group": "data",
+      "keywords": [
+        "save offline",
+        "pack"
+      ]
+    },
+    "wifi-off": {
+      "source": "phosphor",
+      "phosphor": "wifi-slash",
+      "group": "data",
+      "keywords": [
+        "offline",
+        "no network"
+      ]
+    },
+    "package": {
+      "source": "phosphor",
+      "phosphor": "package",
+      "group": "data",
+      "keywords": [
+        "pack",
+        "bundle",
+        "data"
+      ]
+    },
+    "eye": {
+      "source": "phosphor",
+      "phosphor": "eye",
+      "group": "data",
+      "keywords": [
+        "show",
+        "memorize",
+        "reveal"
+      ]
+    },
+    "eye-slash": {
+      "source": "phosphor",
+      "phosphor": "eye-slash",
+      "group": "data",
+      "keywords": [
+        "hide",
+        "memorize",
+        "cover"
+      ]
+    },
+    "location": {
+      "source": "phosphor",
+      "phosphor": "map-pin",
+      "group": "data",
+      "keywords": [
+        "place",
+        "pin",
+        "city",
+        "gps"
+      ]
+    }
+  }
+}

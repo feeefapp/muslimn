@@ -1,0 +1,29 @@
+{
+  "name": "@deen/design",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deen visual foundation: hairline icon font, Quran and UI fonts, tokens, specimen.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@9.12.2",
+  "scripts": {
+    "icons": "bash scripts/build-icons.sh",
+    "icons:check": "bash scripts/build-icons.sh --check",
+    "specimen": "bash scripts/build-specimen.sh",
+    "check": "bash scripts/check.sh"
+  },
+  "devDependencies": {
+    "fantasticon": "4.1.0",
+    "ttf2woff2": "8.0.1"
+  },
+  "pnpm": {
+    "patchedDependencies": {
+      "fantasticon@4.1.0": "patches/fantasticon@4.1.0.patch"
+    },
+    "onlyBuiltDependencies": [
+      "ttf2woff2"
+    ]
+  }
+}

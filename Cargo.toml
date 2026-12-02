@@ -1,0 +1,70 @@
+# Deen Rust workspace. Every dependency version is declared once here;
+# members use `dep.workspace = true`. See docs/adr/0002-library-choices.md.
+
+[workspace]
+resolver = "3"
+members = ["core/deen-core", "core/deen-pack", "core/deen-bridge", "packer"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.99"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/feeefapp/deen"
+authors = ["The Deen contributors"]
+publish = false
+
+[workspace.dependencies]
+# Internal crates
+deen-core = { path = "core/deen-core" }
+deen-pack = { path = "core/deen-pack" }
+
+# Data and serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.43", features = ["bundled"] }
+zstd = { version = "0.13", default-features = false }
+
+# Integrity
+sha2 = "0.11"
+hex = "0.4"
+ed25519-dalek = { version = "3", default-features = false, features = ["alloc", "zeroize"] }
+getrandom = "0.3"
+
+# Packer
+clap = { version = "4", features = ["derive"] }
+roxmltree = "0.21"
+ureq = { version = "3", default-features = false, features = ["rustls"] }
+anyhow = "1"
+thiserror = "2"
+
+# Tests
+proptest = "1"
+insta = { version = "1", features = ["json"] }
+tempfile = "3"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unreachable_pub = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+print_stdout = "warn"
+print_stderr = "warn"
+indexing_slicing = "warn"
+cast_possible_truncation = "warn"
+float_cmp = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
+
+[profile.dev.package."*"]
+opt-level = 1
