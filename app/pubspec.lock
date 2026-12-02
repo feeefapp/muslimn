@@ -115,9 +115,11 @@ packages:
   feeef_ui:
     dependency: "direct main"
     description:
-      path: "../../ui/flutter"
-      relative: true
-    source: path
+      path: flutter
+      ref: "9044d03bf6b3ada7965f189a2ecf2141f941589d"
+      resolved-ref: "9044d03bf6b3ada7965f189a2ecf2141f941589d"
+      url: "https://github.com/feeefapp/ui"
+    source: git
     version: "0.16.3"
   ffi:
     dependency: "direct main"
