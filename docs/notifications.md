@@ -30,8 +30,28 @@ change of lead or prayers rebuilds the window at once.
   late.
 - **Daylight-saving changes** are handled because each reminder is computed from the place's own time zone,
   not from a fixed offset.
-- **Not verified on a device.** The coordinator and planner run against the real core and a fake platform
-  (`app/test/reminders_test.dart`); the plugin compiles for macOS. The permission prompt and the actual firing
-  have not been seen on iOS or Android, because only a macOS project exists so far.
-- **Android** will need the manifest entries for exact alarms and boot completion, and the iOS project the
-  notification entitlement, when those runners are added.
+- **Verified on Android, not yet on iOS.** The planner and coordinator are tested against the real core and a
+  fake platform (`app/test/reminders_test.dart`, `reminders_screen_test.dart`). On an Android 14 emulator the
+  permission prompt appears when reminders are turned on, the alarms register with the system
+  (`adb shell dumpsys alarm`), and Asr and Maghrib notifications fired on the minute with the app closed
+  (clock moved with `adb shell cmd alarm set-time`; screenshots `20-android-*`). iOS has not been seen: its
+  runner exists, but this machine has no iOS platform installed to build it.
+
+## Android: exact alarms
+
+Android only delivers a notification on the minute if the person has allowed **Alarms & reminders** for the
+app (`SCHEDULE_EXACT_ALARM`; Android 14 denies it by default for new installs). Without it the system may hold
+an alarm for up to an hour (`window=+1h` in `dumpsys alarm`), which is useless for a prayer reminder.
+
+So the app does not pretend: it schedules inexactly when it cannot do better, and Reminders shows a notice,
+**Exact timing is off**, with a button to the system page. It never opens that page by itself. When the person
+comes back the screen re-checks, the coordinator re-plans on resume, and the alarms switch to exact
+(`exactAllowReason=permission`, `window=0`) with the notice gone. `ReminderScheduler.canScheduleExactly()` and
+`openExactAlarmSettings()` are the two calls; the fake in the tests answers both.
+
+The manifest declares the notification, boot-completed and exact-alarm entries and the plugin's receivers
+(`app/android/app/src/main/AndroidManifest.xml`). The status-bar glyph is `ic_stat_deen`, drawn by
+`design/app-icon/make_app_icon.py`; `res/raw/keep.xml` stops release builds from shrinking it away.
+
+iOS needs no entitlement for local notifications; `AppDelegate.swift` sets the notification-center
+  delegate so reminders also show while the app is open.

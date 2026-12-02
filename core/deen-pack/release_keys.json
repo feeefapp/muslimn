@@ -1,0 +1,10 @@
+{
+  "note": "Public keys the release app trusts for content packs. Add a key here and in the next app release; retire the old one in a later release (docs/releasing.md). The secret halves are never in this repository.",
+  "keys": [
+    {
+      "id": "release-2026",
+      "public": "e92e8d276e731e7c722086d49eafdb6c7a94e97b06a0115f2db863bdaea718df",
+      "created": "2026-12-03"
+    }
+  ]
+}

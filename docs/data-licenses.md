@@ -32,6 +32,7 @@ Facts checked against each source's own terms on **2026-12-02**. Full record, ev
 | Prayer method | Algerian Ministry (**selected**) | ok-with-conditions | Numeric parameters only; angles (Fajr 18, Isha 17) corroborated only by AlAdhan, adjustments not yet sourced |
 | Prayer method | AlAdhan method list | unclear | No terms: cross-check only, never shipped |
 | Places (city picker) | GeoNames `cities15000`, `alternateNamesV2`, `countryInfo` (**selected**) | ok-with-conditions | CC BY 4.0: credit GeoNames in About; rebuilt by `data/scripts/build_places.py` into `app/assets/places.json` |
+| Places (Arabic names) | Wikidata labels, matched by GeoNames id (**selected**) | ok | CC0: no condition. Fetched by `data/scripts/fetch_wikidata_ar.py`, used only where GeoNames has no Arabic name; credited in About as a courtesy |
 
 Nothing in the **selected** set covers: audio, graded hadith, French hadith, an Arabic Sa'di, Warsh text.
 
@@ -57,11 +58,22 @@ Show these in the About / Data licences screen and in each pack manifest (exact 
 - **Quranpedia tafsir.** "الموسوعة القرآنية quranpedia.net (https://quranpedia.net), dump version <date>". Keep current via `/api/v1/changes`.
 - **Open-Hadith-Data.** "Hadith Arabic text: Open-Hadith-Data project (mhashim6), from Islam Ware via hadith-islamware. Open Database License 1.0, Database Contents License 1.0." (Our wording.) Pack offered under ODbL.
 - **OpenStreetMap (mosques and basemap).** "© OpenStreetMap contributors (ODbL 1.0), https://www.openstreetmap.org/copyright"; the map shows "© OpenStreetMap" in its corner.
-- **GeoNames (places).** "City names and coordinates: GeoNames (https://www.geonames.org), Creative Commons Attribution 4.0." Shown in About; the file records its own source line.
+- **GeoNames (places).** "City names and coordinates: GeoNames (https://www.geonames.org), Creative Commons Attribution 4.0; some Arabic names from Wikidata (CC0)." Shown in About; the file records its own source line.
 - **WMM.** "World Magnetic Model WMM2025, NOAA NCEI and British Geological Survey (produced by NGA and DGC); US Government work, public domain." (Our wording, not required.)
 - **Ministry method.** "Prayer-time parameters follow the Algerian Ministry of Religious Affairs and Wakfs (marw.gov.dz)." (Our wording; times are computed, not the published tables.)
 - **Quran Foundation.** Only if QF fonts or Mushaf images are used later: their credit. No QF content is used today.
 - **Font.** Amiri is OFL 1.1: keep its licence file. It is the rendering fallback; the KFGQPC font is not cleared.
+- **Background photos (Today).** Five photographs from unsplash.com, bundled in `app/assets/backgrounds/` as cropped WebP files (nothing is fetched at run time). The [Unsplash License](https://unsplash.com/license) allows free use, with or without credit, but not selling the photos as they are or building a competing photo library. Credit is given anyway, in About and in the table below. Only `images.unsplash.com` free photos are used, never Unsplash+.
+
+| File (phase of the day) | Photo id | Photographer | Subject |
+|---|---|---|---|
+| `dawn.webp` | `photo-1761939997620-57aefb9dd808` | Alim (@apyfz) | Mosque minaret lit against a twilight sky |
+| `day.webp` | `photo-1591390118055-2e85b079877f` | Elina Sitnikova (@elpan_19) | White and green building under clouds |
+| `golden.webp` | `photo-1620583946569-9a40b459ab2c` | Asfand Yar (@asfand_0) | Tower in silhouette at sunset |
+| `dusk.webp` | `photo-1618671308741-24dedf9253a4` | Esmonde Yong (@esmonde) | White dome by the water at sunset |
+| `night.webp` | `photo-1531804308561-b6438d25a810` | Nouman Younas (@noumanyounas) | Badshahi Mosque minaret, Lahore |
+
+  Each file is the original cropped and resized to 1080 x 1400 and saved as WebP.
 
 ## Packer notes
 

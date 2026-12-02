@@ -6,7 +6,7 @@ Deen is built in phases, each ending in something that works and is tested. Phas
 |---|---|---|---|
 | 0 | Sources and licenses | every dataset registered with a verdict and evidence; packer enforces the gate | done (open permission requests in [data-licenses.md](data-licenses.md)) |
 | 1 | `deen-core` (prayer, qibla), pack format and packer, Quran base pack, conformance vectors | prayer times match the reference to the second on 280 vectors, qibla on 68; the real Quran pack builds and verifies; tests green | done |
-| 2 | App v1: Flutter shell, FFI bridge, Quran text and audio, prayer times with adhan notifications, qibla, ar/fr/en, optional Feeef sign-in | works in airplane mode; cold start under 1 s on a mid-range Android phone | in progress: onboarding, Quran reader, search, prayer times with [reminders](notifications.md), the Hijri date, qibla with a [live compass](compass.md), settings and About are built and tested; macOS builds. Audio, the Feeef browser redirect and iOS/Android wiring are open |
+| 2 | App v1: Flutter shell, FFI bridge, Quran text and audio, prayer times with adhan notifications, qibla, ar/fr/en, optional Feeef sign-in | works in airplane mode; cold start under 1 s on a mid-range Android phone | in progress: onboarding, Quran reader, search, prayer times with [reminders](notifications.md), the Hijri date, qibla with a [live compass](compass.md), settings and About are built and tested; macOS builds. An Android runner builds and runs on an emulator (reminders fire, the pack verifies, the first-launch splash, the app icon); the iOS runner is written but unbuilt on this machine. Audio and the Feeef browser redirect are open. macOS also has a [menu bar item](menu-bar.md) with a panel, and can open at login |
 | 3 | Hadith and Tafsir packs, download manager, search, grade badges | counts verified; search under 50 ms | |
 | 4 | MCP server and public docs | works from Claude Desktop and from Feeef Cloud | |
 | 5 | AI chat grounded in the packs, with citations | zero fabricated references; refuses to issue rulings | |
@@ -15,12 +15,13 @@ Deen is built in phases, each ending in something that works and is tested. Phas
 
 ## Known gaps in what is built
 
-- **App.** Screens are verified by widget tests and rendered screenshots (`docs/screenshots`), not yet on a
-  physical phone. That includes the two things that need hardware: reminders (permission prompt, real firing:
-  [notifications.md](notifications.md)) and the compass sensor ([compass.md](compass.md)). Cold start is measured
-  only on a Mac ([performance.md](performance.md)). The Feeef sign-in needs a registered OAuth client and a
-  browser/redirect handler per platform. Arabic city names exist for about 42% of the bundled places; the rest
-  fall back to English.
+- **App.** Screens are verified by widget tests and rendered screenshots (`docs/screenshots`), plus a run on an
+  Android emulator (`20-*`). Not yet on a physical phone or in the iOS Simulator: iOS needs its platform
+  installed in Xcode before `flutter build ios` works. Reminders are seen firing on the Android emulator
+  ([notifications.md](notifications.md)); the compass sensor needs hardware ([compass.md](compass.md)). Cold start
+  is measured on a Mac and an Android emulator ([performance.md](performance.md)). The Feeef sign-in needs a registered OAuth client and a
+  browser/redirect handler per platform. Arabic city names exist for 65% of the bundled places and 93% of the Algerian ones (GeoNames plus Wikidata);
+  the rest fall back to the Latin name.
 - **The Hijri date is a rule, not an announcement** ([hijri.md](hijri.md)): it can differ by a day from a
   country's announcement, and the person can shift it by up to two days. No sighted-calendar data yet.
 

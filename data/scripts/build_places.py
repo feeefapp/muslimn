@@ -8,6 +8,9 @@ https://download.geonames.org/export/dump/ :
     alternateNamesV2.txt   names per language
     countryInfo.txt        country codes and names
 
+Optional fourth input: `wikidata-ar.tsv` from `fetch_wikidata_ar.py` (Wikidata, CC0), used for the
+Arabic name only where GeoNames has none.
+
 Selection: every city of 100,000 inhabitants or more, every capital, and every city in Algeria
 (the first users). Names come in Arabic, French and English: the preferred name of that language
 when GeoNames has one, otherwise its first, otherwise English.
@@ -15,7 +18,8 @@ when GeoNames has one, otherwise its first, otherwise English.
 Run (the inputs are third-party data, so isolated mode keeps them from shadowing imports):
 
     python3 -I data/scripts/build_places.py --cities DIR/cities15000.txt \\
-        --alt DIR/alternateNamesV2.txt --countries DIR/countryInfo.txt --out app/assets/places.json
+        --alt DIR/alternateNamesV2.txt --countries DIR/countryInfo.txt \\
+        --wikidata-ar data/raw/wikidata-ar.tsv --out app/assets/places.json
 """
 
 import argparse
@@ -65,6 +69,7 @@ def main():
     ap.add_argument("--cities", required=True)
     ap.add_argument("--alt", required=True)
     ap.add_argument("--countries", required=True)
+    ap.add_argument("--wikidata-ar", help="geonameid<TAB>Arabic label, fallback for missing names")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
@@ -94,6 +99,12 @@ def main():
             if value:
                 countries[code][lang] = value
 
+    wikidata_ar = {}
+    if args.wikidata_ar:
+        for row in read_tsv(args.wikidata_ar):
+            wikidata_ar[row[0]] = row[1]
+
+    from_wikidata = 0
     places = []
     for geoname_id, en_default, lat, lon, cc, tz, population in sorted(
         cities, key=lambda c: -c[6]
@@ -102,13 +113,17 @@ def main():
         en = pick(per.get("en", [])) or en_default
         fr = pick(per.get("fr", [])) or en
         ar = pick(per.get("ar", [])) or ""
+        if not ar and geoname_id in wikidata_ar:
+            ar = wikidata_ar[geoname_id]
+            from_wikidata += 1
         places.append(
             [int(geoname_id), en, fr, ar, round(lat, 4), round(lon, 4), cc, tz, population]
         )
 
     used = {p[6] for p in places}
     data = {
-        "source": "GeoNames, CC BY 4.0, https://www.geonames.org",
+        "source": "GeoNames, CC BY 4.0, https://www.geonames.org"
+        + ("; Arabic names also from Wikidata, CC0" if from_wikidata else ""),
         "fields": ["id", "en", "fr", "ar", "lat", "lon", "country", "tz", "population"],
         "countries": {code: v for code, v in sorted(countries.items()) if code in used},
         "places": places,
@@ -116,7 +131,11 @@ def main():
     Path(args.out).write_text(
         json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"
     )
-    print(f"{len(places)} places in {len(data['countries'])} countries")
+    with_ar = sum(1 for p in places if p[3])
+    print(
+        f"{len(places)} places in {len(data['countries'])} countries; Arabic names for {with_ar} "
+        f"({from_wikidata} from Wikidata)"
+    )
 
 
 if __name__ == "__main__":

@@ -1,11 +1,12 @@
-# Deen
+# مسلمٌ (Deen)
+
+The app is called **مسلمٌ** ("a Muslim", written with tanwin; its mark is the letter مٌ). The repository, packages and crates keep the working name `deen`.
 
 An open-source, **offline-first** Quran, Hadith and Tafsir app with prayer times, qibla and the nearest
 mosque. It follows the Qur'an and the Sunnah of the Prophet ﷺ as understood by the Salaf, and it works with
 no network at all once its content is on the device.
 
-> **Status: foundation (phases 0 and 1).** The Rust core, the content-pack format and the Quran base pack
-> build and are tested. There is no app to install yet. See [Roadmap](#roadmap).
+> **Status: phase 2, the app is built and under test.** The Rust core, the content-pack format and the Quran base pack are done; the Flutter app (Quran reader and search, prayer times with reminders, Hijri date, qibla with a live compass, settings, ar/fr/en, light and dark) builds on macOS and Android. iOS, audio and a public release are still open. See [Roadmap](#roadmap) and [screenshots](docs/screenshots/README.md).
 
 ## Principles
 

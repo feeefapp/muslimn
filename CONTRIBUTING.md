@@ -47,7 +47,7 @@ prayer calculation or rulings.
 ## Development setup
 
 ```bash
-git clone https://github.com/feeefapp/deen && cd deen
+git clone https://github.com/feeefapp/muslimn && cd muslimn
 rustup show                      # installs the toolchain pinned in rust-toolchain.toml
 cargo test --workspace
 ```

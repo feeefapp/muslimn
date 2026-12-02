@@ -9,7 +9,7 @@ members = ["core/deen-core", "core/deen-pack", "core/deen-bridge", "packer"]
 edition = "2024"
 rust-version = "1.99"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/feeefapp/deen"
+repository = "https://github.com/feeefapp/muslimn"
 authors = ["The Deen contributors"]
 publish = false
 

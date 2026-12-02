@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Report privately through GitHub: **Security → Report a vulnerability** on the repository
-(<https://github.com/feeefapp/deen/security/advisories/new>). Do not open a public issue or pull request.
+(<https://github.com/feeefapp/muslimn/security/advisories/new>). Do not open a public issue or pull request.
 Include what you found, how to reproduce it, and the impact you expect.
 
 You will get an acknowledgement within 3 working days and a status update within 14 days. We credit

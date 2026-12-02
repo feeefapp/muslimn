@@ -21,16 +21,19 @@ cd app && DEEN_BRIDGE_LIB=$PWD/../target/release/libdeen_bridge.dylib flutter te
 The test also runs in the normal suite with the debug bridge and a loose bound (2 s), so a gross regression
 fails CI; the numbers above are what it prints with the optimized bridge.
 
-## What is not measured
+## What is measured on Android, and what is not
 
-The roadmap's target is a cold start under 1 s on a mid-range Android phone. This is **not** measured: there
-is no Android project yet, and a desktop number says nothing about a phone. Expect the first launch to be
-several times slower on a phone; it happens once. Two things follow:
+The roadmap's target is a cold start under 1 s on a mid-range Android phone. That is **not** measured. The one
+Android number so far is from an emulator (API 34, arm64, a debug build, so Dart runs in the JIT):
+`adb shell am start -W` reports 1.6 s from launch to the first frame (three cold starts: 1.75, 1.58, 1.56 s)
+and 1.7 s on a first launch after clearing the data. A debug build on an emulator says little about a release
+build on a phone, and Choreographer logs skipped frames on it that a release build would not.
 
-- The first launch runs `Bootstrap.run` before `runApp`, so a slow phone shows a blank frame for that time. A
-  native launch screen (or a first frame drawn before the pack install) is the fix once the runners exist.
-- Measure on a real device in profile mode with `flutter run --profile --trace-startup` and record the numbers
-  here.
+The first launch used to show a blank frame while `Bootstrap.run` opened the core and installed the Quran
+pack. `DeenBoot` (`app/lib/src/app/boot.dart`) now draws a splash first, and the work starts after it.
+
+Still to do: measure a release build on a real mid-range phone with `flutter run --profile --trace-startup`
+and record the numbers here.
 
 ## Other budgets in the repo
 

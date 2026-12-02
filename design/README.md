@@ -177,3 +177,7 @@ verified against the sha256 pins whenever it is rebuilt.
 Phosphor glyphs: MIT. Amiri Quran: OFL 1.1. Deen Sans (from IBM Plex Sans Arabic): OFL 1.1, renamed because of the
 Reserved Font Name. Deen's own glyphs, scripts and tokens follow the repository license. Details, versions and
 hashes: [`THIRD_PARTY.md`](THIRD_PARTY.md), [`fonts/SOURCES.md`](fonts/SOURCES.md).
+
+## App icon
+
+`app-icon/make_app_icon.py` draws the app icon and the Android status-bar glyph: the letter مٌ (Deen Sans) on a blue gradient. Run it, then `dart run flutter_launcher_icons` in `app/`.
