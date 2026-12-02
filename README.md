@@ -92,9 +92,10 @@ Run the app (Flutter 3.50):
 cd app && flutter pub get && flutter run -d macos
 ```
 
-The UI kit [`feeef_ui`](https://github.com/feeefapp/ui) is a private repository for now
-([ADR 0007](docs/adr/0007-feeef-ui-kit.md)), so building the **Flutter app** needs read access to it. The Rust
-core, the packer and the conformance tests build for everyone. `make help` lists the short targets.
+The UI kit [`feeef_ui`](https://github.com/feeefapp/ui) is a git dependency pinned in `app/pubspec.lock`
+([ADR 0007](docs/adr/0007-feeef-ui-kit.md)); `flutter pub get` fetches it. The app also needs the content pack,
+and the Tanzil text has to be placed by hand, so a fresh clone builds the Rust core, the packer and the
+conformance tests first. `make help` lists the short targets.
 
 Debug builds trust a **public** development key, so a pack made with `--dev-key` runs only there. Release
 builds trust the keys in [`core/deen-pack/release_keys.json`](core/deen-pack/release_keys.json) and nothing

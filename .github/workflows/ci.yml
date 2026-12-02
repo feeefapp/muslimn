@@ -81,34 +81,18 @@ jobs:
   app:
     name: Flutter app (analyze, tests that need no pack)
     runs-on: ubuntu-latest
-    # Needs the FEEEF_UI_TOKEN secret, which forks do not get (ADR 0007).
-    if: ${{ github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository }}
-    env:
-      FEEEF_UI_TOKEN: ${{ secrets.FEEEF_UI_TOKEN }}
     steps:
-      # feeef_ui is a private git dependency (ADR 0007): a read-only token for github.com/feeefapp
-      # lets git resolve it. Without the secret this job says so and stops, instead of failing.
-      - name: Check access to the Feeef UI kit
-        run: |
-          if [ -z "$FEEEF_UI_TOKEN" ]; then echo "::notice::FEEEF_UI_TOKEN not set; skipping the Flutter app job (the kit is private)"; echo SKIP=1 >> "$GITHUB_ENV"; fi
-      - if: env.SKIP != '1'
-        uses: actions/checkout@v4
-      - if: env.SKIP != '1'
-        run: rustup show
-      - if: env.SKIP != '1'
-        uses: Swatinem/rust-cache@v2
-      - if: env.SKIP != '1'
-        uses: subosito/flutter-action@v2
+      - uses: actions/checkout@v4
+      - run: rustup show
+      - uses: Swatinem/rust-cache@v2
+      - uses: subosito/flutter-action@v2
         with:
           flutter-version: "3.50.0"
           channel: stable
           cache: true
-      - if: env.SKIP != '1'
-        run: cargo build -p deen-bridge --features dev-key --locked
-      - if: env.SKIP != '1'
-        run: git config --global url."https://x-access-token:${FEEEF_UI_TOKEN}@github.com/feeefapp/".insteadOf "https://github.com/feeefapp/"
-      - if: env.SKIP != '1'
-        working-directory: app
+      - run: cargo build -p deen-bridge --features dev-key --locked
+      # feeef_ui is a git dependency on the public github.com/feeefapp/ui, pinned in pubspec.lock.
+      - working-directory: app
         run: |
           flutter pub get
           flutter analyze
@@ -117,29 +101,16 @@ jobs:
   macos:
     name: macOS app builds (debug, with the menu bar panel)
     runs-on: macos-15
-    if: ${{ github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository }}
-    env:
-      FEEEF_UI_TOKEN: ${{ secrets.FEEEF_UI_TOKEN }}
     steps:
-      - name: Check access to the Feeef UI kit
-        run: |
-          if [ -z "$FEEEF_UI_TOKEN" ]; then echo "::notice::FEEEF_UI_TOKEN not set; skipping the macOS build (the kit is private)"; echo SKIP=1 >> "$GITHUB_ENV"; fi
-      - if: env.SKIP != '1'
-        uses: actions/checkout@v4
-      - if: env.SKIP != '1'
-        run: rustup show
-      - if: env.SKIP != '1'
-        uses: Swatinem/rust-cache@v2
-      - if: env.SKIP != '1'
-        uses: subosito/flutter-action@v2
+      - uses: actions/checkout@v4
+      - run: rustup show
+      - uses: Swatinem/rust-cache@v2
+      - uses: subosito/flutter-action@v2
         with:
           flutter-version: "3.50.0"
           channel: stable
           cache: true
-      - if: env.SKIP != '1'
-        run: git config --global url."https://x-access-token:${FEEEF_UI_TOKEN}@github.com/feeefapp/".insteadOf "https://github.com/feeefapp/"
-      - if: env.SKIP != '1'
-        working-directory: app
+      - working-directory: app
         run: |
           flutter pub get
           flutter build macos --debug
@@ -176,10 +147,6 @@ jobs:
           flutter-version: "3.50.0"
           channel: stable
           cache: true
-      - if: env.SKIP != '1'
-        env:
-          FEEEF_UI_TOKEN: ${{ secrets.FEEEF_UI_TOKEN }}
-        run: git config --global url."https://x-access-token:${FEEEF_UI_TOKEN}@github.com/feeefapp/".insteadOf "https://github.com/feeefapp/"
       - if: env.SKIP != '1'
         run: |
           cp out/base/base.db.zst out/base/manifest.json out/base/manifest.sig app/assets/packs/

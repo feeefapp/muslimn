@@ -67,7 +67,7 @@ key as a first key and rotate it as described in the ceremony.
 4. Tag `vX.Y.Z`, create the release and upload `out/release/*` (the pack assets belong to the `packs-` release).
 
 `.github/workflows/release-macos.yml` does steps 2 to 4 on a tag. It needs the secrets listed at its top
-(`FEEEF_UI_TOKEN` for the private kit, the Developer ID certificate, optionally the notarization credentials).
+(the Developer ID certificate and, optionally, the notarization credentials).
 It never signs a pack: the signing key stays out of CI.
 
 ## What a release must show to users

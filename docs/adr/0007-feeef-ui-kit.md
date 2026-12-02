@@ -40,10 +40,10 @@ the web kit).
 
 ## Consequences
 
-- **The repository does not build for the public until the kit is.** `feeef_ui` is private and has no license.
-  Before Deen is announced, the owner must either open-source the kit under a compatible license (then the git
-  dependency just works) or we vendor a licensed copy. Until then CI authenticates with a read-only token
-  (`FEEEF_UI_TOKEN`, scoped to `feeefapp/ui`) and runs the app job only where that secret exists.
+- **The kit is public now, but has no license file.** `feeef_ui` (github.com/feeefapp/ui) became public on
+  2026-12-03, so the git dependency resolves for anyone and CI needs no token. Without a `LICENSE` in that
+  repository the code is still all rights reserved: before Deen is announced, the owner must add a license
+  compatible with Deen's (MIT OR Apache-2.0), or we vendor a licensed copy.
 - The kit's glass refraction needs Impeller; without it the kit falls back to flat glass. Tests render the
   fallback; the real macOS window shows the bend.
 - Widget tests cannot `pumpAndSettle`: the kit paints an ambient pixel field forever. The test harness pumps a

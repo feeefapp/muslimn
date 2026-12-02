@@ -5,7 +5,6 @@ name: Release macOS
 # first as a release named `packs-<pack version>`, whose assets this workflow downloads.
 #
 # Secrets (Settings, Secrets and variables, Actions):
-#   FEEEF_UI_TOKEN        read-only token for the private github.com/feeefapp/ui (required; without it the run is skipped)
 #   MACOS_CERT_P12_B64    Developer ID Application certificate with its private key, base64 of the .p12
 #   MACOS_CERT_PASSWORD   the .p12 password
 #   APPLE_ID, APPLE_TEAM_ID, APPLE_APP_PASSWORD   notarization (optional; without them the DMG is signed only)
@@ -29,33 +28,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  check:
-    name: Check the secrets
-    runs-on: ubuntu-latest
-    outputs:
-      ready: ${{ steps.kit.outputs.ready }}
-    steps:
-      # Without the kit token nothing can build: say so quietly, so a tag pushed with a hand-built
-      # release attached does not show a red run.
-      - id: kit
-        env:
-          FEEEF_UI_TOKEN: ${{ secrets.FEEEF_UI_TOKEN }}
-        run: |
-          if [ -z "$FEEEF_UI_TOKEN" ]; then
-            echo "::notice::FEEEF_UI_TOKEN is not set; the private feeef_ui kit cannot be fetched, so nothing was built here"
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          fi
-
   build:
     name: Build, sign and upload
-    needs: check
-    if: needs.check.outputs.ready == 'true'
     runs-on: macos-15
     env:
       TAG: ${{ github.event.inputs.tag || github.ref_name }}
-      FEEEF_UI_TOKEN: ${{ secrets.FEEEF_UI_TOKEN }}
       CERT_B64: ${{ secrets.MACOS_CERT_P12_B64 }}
       CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
       APPLE_ID: ${{ secrets.APPLE_ID }}
@@ -74,7 +51,6 @@ jobs:
           flutter-version: "3.50.0"
           channel: stable
           cache: true
-      - run: git config --global url."https://x-access-token:${FEEEF_UI_TOKEN}@github.com/feeefapp/".insteadOf "https://github.com/feeefapp/"
 
       - name: Download the signed content pack
         run: |
