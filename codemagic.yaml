@@ -1,0 +1,127 @@
+# Codemagic builds for the mobile apps (docs/releasing.md).
+#
+# Both workflows bundle the signed release pack (the `packs-<version>` GitHub release) and trust only the
+# keys in core/muslimn-pack/release_keys.json. The pack signing key never comes near CI.
+#
+# Environment groups (Codemagic app > Environment variables), all secret:
+#   app_store_credentials  APP_STORE_CONNECT_ISSUER_ID, APP_STORE_CONNECT_KEY_IDENTIFIER,
+#                          APP_STORE_CONNECT_PRIVATE_KEY (the .p8 text), CERTIFICATE_PRIVATE_KEY
+#                          (an RSA private key, `ssh-keygen -t rsa -b 2048 -m PEM -f key -q -N ""`)
+#   android_signing        CM_KEYSTORE (base64 of the upload .jks), CM_KEYSTORE_PASSWORD,
+#                          CM_KEY_ALIAS, CM_KEY_PASSWORD
+
+definitions:
+  pack_version: &pack_version "2026.12.0"
+  rust: &rust
+    name: Rust toolchain
+    script: |
+      curl -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain none
+      . "$HOME/.cargo/env"
+      cd "$CM_BUILD_DIR"
+      rustup show active-toolchain || rustup toolchain install
+      echo "PATH=$HOME/.cargo/bin:$PATH" >> "$CM_ENV"
+  pack: &pack
+    name: Release pack
+    script: |
+      base="https://github.com/feeefapp/muslimn/releases/download/packs-$PACK_VERSION"
+      for f in base.db.zst manifest.json manifest.sig; do
+        curl -sSfL "$base/$f" -o "app/assets/packs/$f"
+      done
+  keys: &keys
+    name: Release keys
+    script: |
+      keys=$(python3 -c "import json;print(','.join(k['public'] for k in json.load(open('core/muslimn-pack/release_keys.json'))['keys']))")
+      echo "PACK_KEYS=$keys" >> "$CM_ENV"
+
+workflows:
+  ios-testflight:
+    name: iOS → TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      groups:
+        - app_store_credentials
+      vars:
+        PACK_VERSION: *pack_version
+        BUNDLE_ID: org.feeef.muslimn
+        LANG: en_US.UTF-8
+    scripts:
+      - *rust
+      - *pack
+      - *keys
+      - name: Rust iOS targets
+        script: rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+      - name: Signing files
+        script: |
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE --create \
+            --issuer-id "$APP_STORE_CONNECT_ISSUER_ID" \
+            --key-id "$APP_STORE_CONNECT_KEY_IDENTIFIER" \
+            --private-key "$APP_STORE_CONNECT_PRIVATE_KEY" \
+            --certificate-key "$CERTIFICATE_PRIVATE_KEY"
+          keychain add-certificates
+          xcode-project use-profiles
+      - name: Packages
+        working_directory: app
+        script: flutter pub get && cd ios && pod install
+      - name: Build IPA
+        working_directory: app
+        script: |
+          version=$(sed -n 's/^version: *\([0-9.]*\)+\([0-9]*\)$/\1/p' pubspec.yaml)
+          flutter build ipa --release --build-name "$version" --build-number "$((2 + PROJECT_BUILD_NUMBER - 1))" \
+            --export-options-plist=/Users/builder/export_options.plist \
+            --dart-define=MUSLIMN_PACK_KEYS="$PACK_KEYS"
+    artifacts:
+      - app/build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
+        key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
+        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+        submit_to_testflight: false
+
+  android-play:
+    name: Android → AAB and APK
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      java: 17
+      groups:
+        - android_signing
+      vars:
+        PACK_VERSION: *pack_version
+    scripts:
+      - *rust
+      - *pack
+      - *keys
+      - name: Rust Android targets
+        script: rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+      - name: Upload key
+        script: |
+          echo "$CM_KEYSTORE" | base64 --decode > "$CM_BUILD_DIR/upload.jks"
+          cat > "$CM_BUILD_DIR/android-keys.properties" <<EOF
+          storeFile=$CM_BUILD_DIR/upload.jks
+          storePassword=$CM_KEYSTORE_PASSWORD
+          keyAlias=$CM_KEY_ALIAS
+          keyPassword=$CM_KEY_PASSWORD
+          EOF
+          echo "MUSLIMN_ANDROID_KEYS=$CM_BUILD_DIR/android-keys.properties" >> "$CM_ENV"
+      - name: Build
+        working_directory: app
+        script: |
+          version=$(sed -n 's/^version: *\([0-9.]*\)+\([0-9]*\)$/\1/p' pubspec.yaml)
+          build=$(sed -n 's/^version: *\([0-9.]*\)+\([0-9]*\)$/\2/p' pubspec.yaml)
+          flutter pub get
+          for kind in apk appbundle; do
+            flutter build "$kind" --release --build-name "$version" --build-number "$build" \
+              --dart-define=MUSLIMN_PACK_KEYS="$PACK_KEYS"
+          done
+    artifacts:
+      - app/build/app/outputs/flutter-apk/app-release.apk
+      - app/build/app/outputs/bundle/release/app-release.aab
