@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn stroke-drawn custom icons into filled glyph outlines.
 
-Custom Deen icons are *drawn* with strokes in ``icons/draw/<name>.svg`` using the
+Custom Muslimn icons are *drawn* with strokes in ``icons/draw/<name>.svg`` using the
 exact Phosphor "thin" recipe (256 grid, 8 unit round stroke). An icon font needs
 filled shapes, so this script strokes every shape with Skia (skia-pathops), unions
 the result and writes ``icons/src/<name>.svg`` in the same shape Phosphor ships

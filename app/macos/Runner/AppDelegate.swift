@@ -16,8 +16,8 @@ class AppDelegate: FlutterAppDelegate {
       for window in NSApp.windows where window is MainFlutterWindow { window.orderOut(nil) }
     }
     #if DEBUG
-      // `DEEN_MENUBAR_OPEN=1` opens the popover a moment after launch, to capture it.
-      if ProcessInfo.processInfo.environment["DEEN_MENUBAR_OPEN"] == "1" {
+      // `MUSLIMN_MENUBAR_OPEN=1` opens the popover a moment after launch, to capture it.
+      if ProcessInfo.processInfo.environment["MUSLIMN_MENUBAR_OPEN"] == "1" {
         DispatchQueue.main.asyncAfter(deadline: .now() + 6) { [weak self] in
           self?.menuBar?.show()
         }

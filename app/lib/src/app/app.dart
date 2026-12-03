@@ -10,11 +10,11 @@ import '../ui/theme.dart';
 import 'services.dart';
 
 /// The app root: localization, theme, and the choice between onboarding and the main shell.
-class DeenApp extends StatelessWidget {
+class MuslimnApp extends StatelessWidget {
   /// The widest the app's content gets, in logical pixels.
   static const double maxContentWidth = 560;
 
-  const DeenApp({
+  const MuslimnApp({
     required this.services,
     this.home,
     this.transparent = false,
@@ -40,9 +40,9 @@ class DeenApp extends StatelessWidget {
         builder: (context, _) {
           final seed = settings.language;
           return WidgetsApp(
-            title: 'Deen',
+            title: 'Muslimn',
             debugShowCheckedModeBanner: false,
-            color: DeenKit.config.primary!,
+            color: MuslimnKit.config.primary!,
             locale: seed == null ? null : Locale(seed),
             supportedLocales: L10n.supportedLocales,
             localizationsDelegates: const [
@@ -65,9 +65,9 @@ class DeenApp extends StatelessWidget {
               };
               // On a desktop window or a tablet the app keeps phone proportions, centred,
               // instead of stretching rows across the screen.
-              return DeenKit(
+              return MuslimnKit(
                 brightness: brightness,
-                language: DeenLang.of(Localizations.localeOf(context)),
+                language: MuslimnLang.of(Localizations.localeOf(context)),
                 arabicIndicDigits: settings.arabicIndicDigits,
                 child: Builder(
                   builder: (context) {
@@ -107,7 +107,7 @@ class _Root extends StatelessWidget {
     return ListenableBuilder(
       listenable: settings,
       builder: (context, _) =>
-          settings.onboarded ? const DeenShell() : const OnboardingFlow(),
+          settings.onboarded ? const MuslimnShell() : const OnboardingFlow(),
     );
   }
 }

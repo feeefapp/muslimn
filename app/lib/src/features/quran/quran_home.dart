@@ -1,4 +1,4 @@
-import 'package:deen_design/deen_design.dart';
+import 'package:muslimn_design/muslimn_design.dart';
 import 'package:feeef_ui/feeef_ui.dart' as ui;
 import 'package:flutter/widgets.dart';
 
@@ -47,7 +47,7 @@ class _QuranHomeState extends State<QuranHome> {
       listenable: settings,
       builder: (context, _) {
         final last = settings.lastRead;
-        return DeenPage(
+        return MuslimnPage(
           title: l10n.quranTitle,
           trailing: ui.ToolbarGroup(
             label: l10n.quranTitle,
@@ -107,7 +107,7 @@ class _QuranHomeState extends State<QuranHome> {
     return ui.Dock(
       label: l10n.continueReading,
       content: Text(
-        '${context.surahName(surah)} ${context.deen.number(number)}',
+        '${context.surahName(surah)} ${context.muslimn.number(number)}',
       ),
       children: [
         ui.Button(
@@ -143,8 +143,8 @@ class _SurahRow extends StatelessWidget {
       subtitleWrap: true,
       subtitle: Text(
         arabic
-            ? context.deen.digits(meta)
-            : '${surah.nameMeaning} · ${context.deen.digits(meta)}',
+            ? context.muslimn.digits(meta)
+            : '${surah.nameMeaning} · ${context.muslimn.digits(meta)}',
       ),
       trailing: arabic
           ? Text(surah.nameTranslit, textDirection: TextDirection.ltr)
@@ -178,9 +178,9 @@ class _JuzRow extends StatelessWidget {
     final snippet = start.text.split(' ').take(5).join(' ');
     return ui.ListRow(
       leading: StarNumber(juz, size: 32),
-      title: Text(context.deen.digits(context.l10n.juzTitle(juz))),
+      title: Text(context.muslimn.digits(context.l10n.juzTitle(juz))),
       subtitle: Text(
-        '${context.surahName(surah)} ${context.deen.number(start.number)}',
+        '${context.surahName(surah)} ${context.muslimn.number(start.number)}',
       ),
       trailing: Text(
         snippet,

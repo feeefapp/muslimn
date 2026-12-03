@@ -4,7 +4,7 @@ Rendered by the app's own widget tests from the real code, the real Rust bridge 
 (`app/test/screenshots/level*_test.dart`). They are **not** captured from a device, except `16` (macOS) and `20` (Android). The clock is pinned to
 15:20 in Algiers on 2 December 2026, so prayer times are the same on every run.
 
-The app is named **مسلمٌ** (the repository and package id stay `deen`). Levels `01`–`19` were first rendered with the
+The app is named **مسلمٌ** (the repository and package id stay `muslimn`). Levels `01`–`19` were first rendered with the
 earlier green look and are re-rendered with the blue one; `20` (Android captures): Today and the launcher icon are re-captured with the new look; the exact-alarm notice and the fired notification still show the old icon and name.
 
 Regenerate: `make app-test` (or `cd app && flutter test`), then `python3 docs/screenshots/tools/make_sheets.py` for the contact sheets.

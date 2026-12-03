@@ -6,9 +6,9 @@
 
 ## Context
 
-Phase 4 puts Deen's Quran text, search, prayer times, qibla and Hijri date in reach of AI assistants through the
+Phase 4 puts Muslimn's Quran text, search, prayer times, qibla and Hijri date in reach of AI assistants through the
 Model Context Protocol. The content is religious, so what an assistant quotes must be exact and verifiable, and
-the server must not widen the project's trust or attack surface: Deen has no server, no accounts and no network
+the server must not widen the project's trust or attack surface: Muslimn has no server, no accounts and no network
 dependency in its core, and the dependency policy (`deny.toml`) keeps the tree small.
 
 ## Decision
@@ -20,10 +20,10 @@ dependency in its core, and the dependency policy (`deny.toml`) keeps the tree s
   and an SDK would bring a runtime and a large dependency tree for them. The protocol versions 2025-06-18,
   2025-03-26 and 2024-11-05 are echoed; batches are not supported (removed from the spec in 2025-06-18).
 - **No network at all.** The crate has no HTTP or socket dependency and reads only the pack directory it is given.
-- **Reuse, not reimplementation.** Tools call `deen-core` and `deen-pack` exactly as the app does through the
+- **Reuse, not reimplementation.** Tools call `muslimn-core` and `muslimn-pack` exactly as the app does through the
   bridge. The pack must verify (manifest signature plus hashes) against the release keys embedded from
-  `core/deen-pack/release_keys.json` before any Quran tool answers; `--dev-key` exists only in builds with the
-  `dev-key` feature, as in `deen-bridge`.
+  `core/muslimn-pack/release_keys.json` before any Quran tool answers; `--dev-key` exists only in builds with the
+  `dev-key` feature, as in `muslimn-bridge`.
 - **Content rules.** Quran text only verbatim from the pack and always with a citation; no rulings, no
   translation, no paraphrase; results carry a fixed "Not a fatwa" notice.
 - **Failures are data.** A bad argument, a missing pack or a polar-night error comes back as an `isError`
@@ -41,8 +41,8 @@ dependency in its core, and the dependency policy (`deny.toml`) keeps the tree s
 
 - Works offline wherever the binary and a pack are installed; the client controls the process.
 - A hosted variant (the "works from Feeef Cloud" half of the phase 4 exit criterion) is still to do. It should
-  reuse `deen_mcp::Server` behind an HTTP transport, in its own decision.
+  reuse `muslimn_mcp::Server` behind an HTTP transport, in its own decision.
 - Protocol behaviour is covered by unit tests and an integration test that spawns the binary against a
   dev-signed pack. When the MCP spec changes, re-check `initialize` and the tool result shape.
-- Timezones are a plain UTC offset, because `deen-core` never reads time zones; IANA names are refused with a
+- Timezones are a plain UTC offset, because `muslimn-core` never reads time zones; IANA names are refused with a
   clear message rather than guessed.

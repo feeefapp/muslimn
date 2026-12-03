@@ -7,7 +7,7 @@ import '../data/settings.dart';
 /// Tells the macOS menu bar engine to read the settings again after this window saves a change.
 class MenuBarSync {
   MenuBarSync(this._settings, {MethodChannel? channel})
-    : _channel = channel ?? const MethodChannel('deen/mac');
+    : _channel = channel ?? const MethodChannel('muslimn/mac');
 
   final Settings _settings;
   final MethodChannel _channel;

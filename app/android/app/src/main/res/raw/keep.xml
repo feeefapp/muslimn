@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Resources the notification plugin looks up by name; release builds must not shrink them away. -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@drawable/ic_stat_deen" />
+    tools:keep="@drawable/ic_stat_muslimn" />

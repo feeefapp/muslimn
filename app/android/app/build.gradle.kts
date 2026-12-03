@@ -1,3 +1,4 @@
+import java.util.Properties
 import javax.inject.Inject
 import org.gradle.process.ExecOperations
 
@@ -8,7 +9,7 @@ plugins {
 }
 
 android {
-    namespace = "org.feeef.deen"
+    namespace = "org.feeef.muslimn"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -20,8 +21,7 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "org.feeef.deen"
+        applicationId = "org.feeef.muslimn"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -34,20 +34,35 @@ android {
         versionName = flutter.versionName
     }
 
+    // Release signing: a properties file (storeFile, storePassword, keyAlias, keyPassword) named by
+    // MUSLIMN_ANDROID_KEYS. Without it the release build is signed with the debug key, which is fine
+    // for `flutter run --release` and never for distribution.
+    val keysFile = System.getenv("MUSLIMN_ANDROID_KEYS")?.let { file(it) }
+    val keys = Properties()
+    if (keysFile != null && keysFile.exists()) keysFile.inputStream().use { keys.load(it) }
+    signingConfigs {
+        if (keys.isNotEmpty()) {
+            create("release") {
+                storeFile = file(keys.getProperty("storeFile"))
+                storePassword = keys.getProperty("storePassword")
+                keyAlias = keys.getProperty("keyAlias")
+                keyPassword = keys.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
 }
 
-// The Rust core (deen-bridge) as libdeen_bridge.so for each ABI, built by cargo with the NDK's clang
+// The Rust core (muslimn-bridge) as libmuslimn_bridge.so for each ABI, built by cargo with the NDK's clang
 // as linker and packed under lib/<abi>/. Debug builds trust the public development key (`dev-key`)
 // so they accept the dev-signed pack that `make app-pack` bundles; every other build type is a
 // release build without it and verifies against the release key only.
-abstract class BuildDeenBridge @Inject constructor(private val exec: ExecOperations) : DefaultTask() {
+abstract class BuildMuslimnBridge @Inject constructor(private val exec: ExecOperations) : DefaultTask() {
     @get:Input abstract val release: Property<Boolean>
     @get:Input abstract val api: Property<Int>
     @get:Internal abstract val workspace: DirectoryProperty
@@ -80,7 +95,7 @@ abstract class BuildDeenBridge @Inject constructor(private val exec: ExecOperati
             val underscored = triple.replace('-', '_')
             val args = mutableListOf(
                 "cargo", "build", "--manifest-path", workspace.get().file("Cargo.toml").asFile.absolutePath,
-                "-p", "deen-bridge", "--locked", "--target", triple,
+                "-p", "muslimn-bridge", "--locked", "--target", triple,
             )
             if (release.get()) args.add("--release") else args.addAll(listOf("--features", "dev-key"))
             exec.exec {
@@ -90,23 +105,23 @@ abstract class BuildDeenBridge @Inject constructor(private val exec: ExecOperati
                 environment("CC_$underscored", linker)
                 environment("AR_$underscored", File(bin, "llvm-ar").absolutePath)
             }
-            val built = workspace.get().file("target/$triple/${if (release.get()) "release" else "debug"}/libdeen_bridge.so").asFile
+            val built = workspace.get().file("target/$triple/${if (release.get()) "release" else "debug"}/libmuslimn_bridge.so").asFile
             val dest = outputDir.get().dir(abi).asFile
             dest.mkdirs()
-            built.copyTo(File(dest, "libdeen_bridge.so"), overwrite = true)
+            built.copyTo(File(dest, "libmuslimn_bridge.so"), overwrite = true)
         }
     }
 }
 
 androidComponents {
     onVariants { variant ->
-        val task = tasks.register<BuildDeenBridge>("buildDeenBridge${variant.name.replaceFirstChar { it.uppercase() }}") {
+        val task = tasks.register<BuildMuslimnBridge>("buildMuslimnBridge${variant.name.replaceFirstChar { it.uppercase() }}") {
             release.set(variant.buildType != "debug")
             api.set(variant.minSdk.apiLevel)
             workspace.set(layout.projectDirectory.dir("../../.."))
             ndk.set(androidComponents.sdkComponents.ndkDirectory)
         }
-        variant.sources.jniLibs?.addGeneratedSourceDirectory(task, BuildDeenBridge::outputDir)
+        variant.sources.jniLibs?.addGeneratedSourceDirectory(task, BuildMuslimnBridge::outputDir)
     }
 }
 

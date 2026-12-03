@@ -1,14 +1,14 @@
-// What Deen adds to launch before the first screen: opening the core, installing or opening the
+// What Muslimn adds to launch before the first screen: opening the core, installing or opening the
 // base pack, loading the city list and the settings. Against the real bridge and the real pack.
 //
 // The bound is loose on purpose (it must hold on a slow CI runner with the unoptimized bridge): it
 // catches a gross regression, it is not the measurement. For numbers, build the bridge with
-// `cargo build -p deen-bridge --release --features dev-key`, point `DEEN_BRIDGE_LIB` at it and run
+// `cargo build -p muslimn-bridge --release --features dev-key`, point `MUSLIMN_BRIDGE_LIB` at it and run
 // this file; it prints the timings. Phone numbers still need a phone (docs/performance.md).
 import 'dart:io';
 
-import 'package:deen/src/app/bootstrap.dart';
-import 'package:deen/src/engine/engine.dart';
+import 'package:muslimn/src/app/bootstrap.dart';
+import 'package:muslimn/src/engine/engine.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -33,7 +33,7 @@ void main() {
 
   test('first launch installs the pack, later launches only open it', () async {
     SharedPreferences.setMockInitialValues({'onboarded': true});
-    final dir = await Directory.systemTemp.createTemp('deen_startup_');
+    final dir = await Directory.systemTemp.createTemp('muslimn_startup_');
     addTearDown(() => dir.delete(recursive: true));
 
     final first = await _bootstrap(dir);

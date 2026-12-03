@@ -12,7 +12,7 @@ use crate::sources::{SourcesFile, Status};
 /// Largest raw file we accept. Hadith and tafsir corpora are tens of MB; anything near this is wrong.
 const MAX_BYTES: u64 = 512 * 1024 * 1024;
 
-const USER_AGENT: &str = "deen-packer (+https://github.com/feeefapp/muslimn)";
+const USER_AGENT: &str = "muslimn-packer (+https://github.com/feeefapp/muslimn)";
 
 pub(crate) fn run(sources_path: &Path, raw_root: &Path, ids: &[String], pin: bool) -> Result<()> {
     let mut sources = SourcesFile::load(sources_path)?;
@@ -145,6 +145,6 @@ fn check_manual(
 }
 
 pub(crate) fn sha256_of_file(path: &Path) -> Result<String> {
-    let (hash, _) = deen_pack::verify::sha256_file(path).map_err(|e| anyhow::anyhow!("{e}"))?;
+    let (hash, _) = muslimn_pack::verify::sha256_file(path).map_err(|e| anyhow::anyhow!("{e}"))?;
     Ok(hash)
 }

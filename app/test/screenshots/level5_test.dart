@@ -1,7 +1,7 @@
 // Level 5: settings and About, with the real pack's attributions.
 // Run: flutter test test/screenshots/level5_test.dart
-import 'package:deen/src/features/settings/about_screen.dart';
-import 'package:deen/src/features/shell/shell.dart';
+import 'package:muslimn/src/features/settings/about_screen.dart';
+import 'package:muslimn/src/features/shell/shell.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -51,7 +51,7 @@ void main() {
       tester,
       name: '12-settings-ar-light',
       language: 'ar',
-      home: const DeenShell(initialTab: 3),
+      home: const MuslimnShell(initialTab: 3),
     );
   });
   testWidgets('settings, english, dark, signed in', (tester) async {
@@ -61,7 +61,7 @@ void main() {
       language: 'en',
       dark: true,
       signedIn: true,
-      home: const DeenShell(initialTab: 3),
+      home: const MuslimnShell(initialTab: 3),
     );
   });
   testWidgets('settings, french, light, whole page', (tester) async {
@@ -70,7 +70,7 @@ void main() {
       name: '12-settings-fr-light-full',
       language: 'fr',
       height: 1500,
-      home: const DeenShell(initialTab: 3),
+      home: const MuslimnShell(initialTab: 3),
     );
   });
   testWidgets('language sheet, arabic, light', (tester) async {
@@ -78,7 +78,7 @@ void main() {
       tester,
       name: '13-language-sheet-ar-light',
       language: 'ar',
-      home: const DeenShell(initialTab: 3),
+      home: const MuslimnShell(initialTab: 3),
       act: () async {
         await tester.tap(find.text('اللغة'));
         await settle(tester);

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Deen's two font families from their upstream releases.
+"""Build Muslimn's two font families from their upstream releases.
 
     build_fonts.py                              download the pinned archives and build fonts/dist
     build_fonts.py --archive ID=PATH ...        use archives you already have (still sha256 checked)
@@ -64,7 +64,7 @@ def load_archive(font_id: str, spec: dict, local: dict[str, Path]) -> zipfile.Zi
         data = local[font_id].read_bytes()
         origin = str(local[font_id])
     else:
-        req = urllib.request.Request(spec["url"], headers={"User-Agent": "deen-build-fonts"})
+        req = urllib.request.Request(spec["url"], headers={"User-Agent": "muslimn-build-fonts"})
         with urllib.request.urlopen(req, timeout=120) as response:  # noqa: S310 (pinned https URL)
             data = response.read()
         origin = spec["url"]
@@ -99,11 +99,11 @@ def rename_ui(font: TTFont, style: str, weight: int, upstream_version: str) -> N
     texts = {
         1: full,
         2: "Regular",
-        3: f"{upstream_version};DEEN;{ps}",
+        3: f"{upstream_version};MUSLIMN;{ps}",
         4: full,
         5: f"Version {upstream_version}; subset",
         6: ps,
-        10: "Deen UI face: an Arabic and Latin subset of an SIL OFL 1.1 typeface, renamed as the license requires. See OFL.txt.",
+        10: "Muslimn UI face: an Arabic and Latin subset of an SIL OFL 1.1 typeface, renamed as the license requires. See OFL.txt.",
         16: UI_FAMILY,
         17: style,
     }
@@ -153,7 +153,7 @@ def build(font_id: str, local: dict[str, Path]) -> list[tuple[str, int, int]]:
     license_file.write_bytes(license_bytes)
 
     rows = []
-    with tempfile.TemporaryDirectory(prefix=f"deen-font-{font_id}-") as tmp_name:
+    with tempfile.TemporaryDirectory(prefix=f"muslimn-font-{font_id}-") as tmp_name:
         tmp = Path(tmp_name)
         for member, digest in spec["members"].items():
             src = tmp / Path(member).name

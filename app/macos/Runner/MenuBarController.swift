@@ -18,7 +18,7 @@ private final class PanelWindow: NSPanel {
 /// what the item says: it sends `apply` once a minute and whenever the settings change, and keeps
 /// running when the main window is closed, so the countdown never stops.
 ///
-/// Channel `deen/menubar` (Dart <-> here):
+/// Channel `muslimn/menubar` (Dart <-> here):
 ///   Dart -> native  apply {visible, title, tooltip, hideDock, appearance}, openApp, quit
 ///   native -> Dart  opened {anchorX}, closed, reload
 final class MenuBarController: NSObject {
@@ -56,10 +56,10 @@ final class MenuBarController: NSObject {
   var isShown: Bool { window.isVisible }
 
   override init() {
-    engine = FlutterEngine(name: "deen.menubar", project: nil, allowHeadlessExecution: true)
+    engine = FlutterEngine(name: "muslimn.menubar", project: nil, allowHeadlessExecution: true)
     viewController = FlutterViewController(engine: engine, nibName: nil, bundle: nil)
     channel = FlutterMethodChannel(
-      name: "deen/menubar", binaryMessenger: engine.binaryMessenger)
+      name: "muslimn/menubar", binaryMessenger: engine.binaryMessenger)
     window = PanelWindow(
       contentRect: NSRect(
         x: 0, y: 0, width: Self.panelWidth, height: Self.panelHeight + Self.anchorHeight),
@@ -77,7 +77,7 @@ final class MenuBarController: NSObject {
       self?.handle(call, result)
     }
 
-    // Transparent all the way down: window, Flutter view and the app's own root (DeenApp's
+    // Transparent all the way down: window, Flutter view and the app's own root (MuslimnApp's
     // `transparent`), so the corners and the strip round the arrow show what is behind.
     viewController.backgroundColor = .clear
     window.isOpaque = false
@@ -118,7 +118,7 @@ final class MenuBarController: NSObject {
   }
 
   /// Opens the panel under the menu bar item. Debug builds also do this, without a click, when
-  /// `DEEN_MENUBAR_OPEN` is set, so the panel can be captured.
+  /// `MUSLIMN_MENUBAR_OPEN` is set, so the panel can be captured.
   func show() {
     guard let button = statusItem?.button, let buttonWindow = button.window, !isShown else {
       return

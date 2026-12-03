@@ -1,4 +1,4 @@
-import 'package:deen_design/deen_design.dart';
+import 'package:muslimn_design/muslimn_design.dart';
 import 'package:feeef_ui/feeef_ui.dart' as ui;
 import 'package:flutter/widgets.dart';
 
@@ -9,7 +9,7 @@ import '../../ui/format.dart';
 import '../../ui/theme.dart';
 import '../../ui/kit.dart';
 
-/// What Deen is, what it keeps private, and every source it owes credit to.
+/// What Muslimn is, what it keeps private, and every source it owes credit to.
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
 
@@ -19,11 +19,11 @@ class AboutScreen extends StatelessWidget {
     final l10n = context.l10n;
     final c = context.colors;
     final type = context.type;
-    final deen = context.deen;
+    final muslimn = context.muslimn;
     final pack = services.quran.info();
     final licenseNotice = pack.licenseNotice?.trim() ?? '';
 
-    return DeenPage(
+    return MuslimnPage(
       title: l10n.aboutTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -32,10 +32,10 @@ class AboutScreen extends StatelessWidget {
           Column(
             spacing: 4,
             children: [
-              const DeenEmblem(size: 112),
+              const MuslimnEmblem(size: 112),
               const SizedBox(height: 10),
               Text(l10n.appName, style: type.headline),
-              Text(deen.digits(l10n.version(appVersion)), style: type.caption),
+              Text(muslimn.digits(l10n.version(appVersion)), style: type.caption),
               const SizedBox(height: 6),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -72,7 +72,7 @@ class AboutScreen extends StatelessWidget {
             children: [
               ui.ListRow(
                 leading: Icon(DeenIcons.checkCircle, color: c.focus),
-                title: Text(deen.digits(l10n.packLabel(pack.id, pack.version))),
+                title: Text(muslimn.digits(l10n.packLabel(pack.id, pack.version))),
                 subtitle: Text(l10n.verifiedPack),
                 subtitleWrap: true,
               ),

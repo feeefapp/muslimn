@@ -1,7 +1,7 @@
 // The Reminders screen's notice about exact alarms (Android may hold reminders for an hour
 // without them).
-import 'package:deen/src/features/settings/reminders_screen.dart';
-import 'package:deen/src/ui/kit.dart';
+import 'package:muslimn/src/features/settings/reminders_screen.dart';
+import 'package:muslimn/src/ui/kit.dart';
 import 'package:feeef_ui/feeef_ui.dart' as ui;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -35,7 +35,7 @@ void main() {
     await pumpApp(
       tester,
       services,
-      home: const DeenStack(label: 'Reminders', root: RemindersScreen()),
+      home: const MuslimnStack(label: 'Reminders', root: RemindersScreen()),
     );
     return scheduler;
   }

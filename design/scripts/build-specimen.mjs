@@ -41,7 +41,7 @@ for (const [key, title] of GROUPS) {
     icons.push(
       '<figure class="cell">',
       `  <div class="row"><i class="di di-16 di-${n}"></i><i class="di di-24 di-${n}"></i><i class="di di-32 di-${n}"></i></div>`,
-      `  <figcaption><b>${esc(n)}</b><small>U+${cp}${e.source === 'deen' ? ' · custom' : ''}</small>${e.rtl === 'mirror' ? '<em>mirrors</em>' : ''}</figcaption>`,
+      `  <figcaption><b>${esc(n)}</b><small>U+${cp}${e.source === 'muslimn' ? ' · custom' : ''}</small>${e.rtl === 'mirror' ? '<em>mirrors</em>' : ''}</figcaption>`,
       '</figure>',
     );
   }

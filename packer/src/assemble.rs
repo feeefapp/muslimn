@@ -1,7 +1,7 @@
 //! Turns the two Tanzil files into the rows of the base pack.
 
 use anyhow::{Result, bail, ensure};
-use deen_pack::{Ayah, Place, Surah};
+use muslimn_pack::{Ayah, Place, Surah};
 
 use crate::tanzil::{Pos, TanzilMeta, TanzilText, split_basmala};
 

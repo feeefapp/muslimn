@@ -1,7 +1,7 @@
 // Level 11: Today's sky across a day in Algiers (UTC+1), and the new backdrops.
 // Run: flutter test test/screenshots/level11_test.dart
-import 'package:deen/src/features/prayer/sky.dart';
-import 'package:deen/src/features/shell/shell.dart';
+import 'package:muslimn/src/features/prayer/sky.dart';
+import 'package:muslimn/src/features/shell/shell.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -35,7 +35,7 @@ void main() {
         'place': _algiers,
       },
     );
-    await pumpApp(tester, services, home: DeenShell(initialTab: tab));
+    await pumpApp(tester, services, home: MuslimnShell(initialTab: tab));
     await shot(tester, name);
     await tester.pumpWidget(const SizedBox());
   }

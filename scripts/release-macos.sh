@@ -8,9 +8,9 @@
 # `--dev-key`: the release app refuses those). See docs/releasing.md. Output goes to out/release/.
 #
 # Environment:
-#   DEEN_SIGN_IDENTITY   codesign identity (default: the first "Developer ID Application" in the keychain;
+#   MUSLIMN_SIGN_IDENTITY   codesign identity (default: the first "Developer ID Application" in the keychain;
 #                        "-" signs ad hoc, which macOS refuses to open once downloaded: for checking builds)
-#   DEEN_NOTARY_PROFILE  a `xcrun notarytool store-credentials` profile; when set the DMG is notarized
+#   MUSLIMN_NOTARY_PROFILE  a `xcrun notarytool store-credentials` profile; when set the DMG is notarized
 #                        and stapled, otherwise it is signed only (Gatekeeper asks on first open)
 set -eu
 
@@ -24,11 +24,11 @@ for f in base.db.zst manifest.json manifest.sig; do
   [ -f "$pack/$f" ] || { echo "missing $pack/$f" >&2; exit 1; }
 done
 
-keys=$(python3 -c "import json;print(','.join(k['public'] for k in json.load(open('$root/core/deen-pack/release_keys.json'))['keys']))")
+keys=$(python3 -c "import json;print(','.join(k['public'] for k in json.load(open('$root/core/muslimn-pack/release_keys.json'))['keys']))")
 version=$(sed -n 's/^version: *\([0-9.]*\)+\([0-9]*\)$/\1/p' "$app_dir/pubspec.yaml")
 build=$(sed -n 's/^version: *\([0-9.]*\)+\([0-9]*\)$/\2/p' "$app_dir/pubspec.yaml")
-identity=${DEEN_SIGN_IDENTITY:-$(security find-identity -v -p codesigning | sed -n 's/.*"\(Developer ID Application[^"]*\)".*/\1/p' | head -1)}
-[ -n "$identity" ] || { echo "no Developer ID Application identity; set DEEN_SIGN_IDENTITY" >&2; exit 1; }
+identity=${MUSLIMN_SIGN_IDENTITY:-$(security find-identity -v -p codesigning | sed -n 's/.*"\(Developer ID Application[^"]*\)".*/\1/p' | head -1)}
+[ -n "$identity" ] || { echo "no Developer ID Application identity; set MUSLIMN_SIGN_IDENTITY" >&2; exit 1; }
 echo "version $version ($build), signing as: $identity"
 if [ "$identity" = "-" ]; then
   sign_flags="--timestamp=none"
@@ -45,9 +45,9 @@ cp "$pack"/base.db.zst "$pack"/manifest.json "$pack"/manifest.sig "$packs"/
 
 cd "$app_dir"
 flutter build macos --release --build-name "$version" --build-number "$build" \
-  --dart-define=DEEN_PACK_KEYS="$keys"
+  --dart-define=MUSLIMN_PACK_KEYS="$keys"
 
-built="$app_dir/build/macos/Build/Products/Release/deen.app"
+built="$app_dir/build/macos/Build/Products/Release/Muslimn.app"
 rm -rf "$out" && mkdir -p "$out/stage"
 app="$out/stage/Muslimn.app"
 ditto "$built" "$app"
@@ -69,11 +69,11 @@ hdiutil create -volname "Muslimn" -srcfolder "$out/stage" -ov -format UDZO "$out
 # shellcheck disable=SC2086
 codesign --force $sign_flags --sign "$identity" "$out/$name.dmg"
 
-if [ -n "${DEEN_NOTARY_PROFILE:-}" ]; then
-  xcrun notarytool submit "$out/$name.dmg" --keychain-profile "$DEEN_NOTARY_PROFILE" --wait
+if [ -n "${MUSLIMN_NOTARY_PROFILE:-}" ]; then
+  xcrun notarytool submit "$out/$name.dmg" --keychain-profile "$MUSLIMN_NOTARY_PROFILE" --wait
   xcrun stapler staple "$out/$name.dmg"
 else
-  echo "not notarized (set DEEN_NOTARY_PROFILE to notarize)"
+  echo "not notarized (set MUSLIMN_NOTARY_PROFILE to notarize)"
 fi
 
 rm "$out/stage/Applications"

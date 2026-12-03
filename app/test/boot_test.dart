@@ -1,9 +1,9 @@
 // The splash shown while the services start, and what replaces it.
 import 'dart:async';
 
-import 'package:deen/src/app/boot.dart';
-import 'package:deen/src/app/services.dart';
-import 'package:deen/src/features/shell/shell.dart';
+import 'package:muslimn/src/app/boot.dart';
+import 'package:muslimn/src/app/services.dart';
+import 'package:muslimn/src/features/shell/shell.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -21,9 +21,9 @@ void main() {
       usePhone(tester);
       await loadFonts(tester);
       final ready = Completer<Services>();
-      await pumpRoot(tester, DeenBoot(start: () => ready.future));
+      await pumpRoot(tester, MuslimnBoot(start: () => ready.future));
       expect(find.text('مسلمٌ'), findsOneWidget);
-      expect(find.byType(DeenShell), findsNothing);
+      expect(find.byType(MuslimnShell), findsNothing);
       await shot(tester, '19-splash-en-light');
 
       final services = await testServices(
@@ -32,7 +32,7 @@ void main() {
       );
       ready.complete(services);
       await settle(tester);
-      expect(find.byType(DeenShell), findsOneWidget);
+      expect(find.byType(MuslimnShell), findsOneWidget);
       expect(find.text('مسلمٌ'), findsNothing);
       await tester.pumpWidget(const SizedBox());
     },
@@ -43,7 +43,7 @@ void main() {
     await loadFonts(tester);
     await pumpRoot(
       tester,
-      DeenBoot(
+      MuslimnBoot(
         start: () => Future.error(StateError('the pack would not open')),
       ),
     );
@@ -58,7 +58,7 @@ void main() {
     tester.platformDispatcher.localeTestValue = const Locale('ar', 'DZ');
     addTearDown(tester.platformDispatcher.clearLocaleTestValue);
     final never = Completer<Services>();
-    await pumpRoot(tester, DeenBoot(start: () => never.future));
+    await pumpRoot(tester, MuslimnBoot(start: () => never.future));
     expect(find.text('مسلمٌ'), findsOneWidget);
     await shot(tester, '19-splash-ar-light');
     await tester.pumpWidget(const SizedBox());

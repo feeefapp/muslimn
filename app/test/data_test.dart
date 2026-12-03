@@ -1,9 +1,9 @@
 // The data layer against the real bridge and the real bundled city list: no mocks.
-import 'package:deen/src/data/models.dart';
-import 'package:deen/src/data/places.dart';
-import 'package:deen/src/data/prayer_service.dart';
-import 'package:deen/src/data/settings.dart';
-import 'package:deen/src/engine/engine.dart';
+import 'package:muslimn/src/data/models.dart';
+import 'package:muslimn/src/data/places.dart';
+import 'package:muslimn/src/data/prayer_service.dart';
+import 'package:muslimn/src/data/settings.dart';
+import 'package:muslimn/src/engine/engine.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

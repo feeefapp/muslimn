@@ -1,5 +1,5 @@
 {
-  "name": "deen-conformance-tools",
+  "name": "muslimn-conformance-tools",
   "private": true,
   "type": "module",
   "description": "Generators for the cross-language test vectors in ../. Not shipped.",

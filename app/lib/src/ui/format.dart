@@ -27,7 +27,7 @@ String durationOf(L10n l10n, Duration d) {
 }
 
 /// Text that depends on the language: numerals, clock, durations and prayer names.
-extension DeenFormat on BuildContext {
+extension MuslimnFormat on BuildContext {
   L10n get l10n => L10n.of(this);
 
   /// The language code the app is showing (`ar`, `fr` or `en`).
@@ -37,7 +37,7 @@ extension DeenFormat on BuildContext {
 
   /// `HH:mm`, or `h:mm AM` when [use24h] is false.
   String clock(DateTime t, {required bool use24h}) {
-    final theme = deen;
+    final theme = muslimn;
     final mm = t.minute.toString().padLeft(2, '0');
     if (use24h) return theme.digits('${t.hour.toString().padLeft(2, '0')}:$mm');
     final h12 = t.hour % 12 == 0 ? 12 : t.hour % 12;
@@ -46,7 +46,7 @@ extension DeenFormat on BuildContext {
   }
 
   /// "2 h 30 min" or "45 min", rounded up to the next minute so a countdown never reads 0 early.
-  String duration(Duration d) => deen.digits(durationOf(l10n, d));
+  String duration(Duration d) => muslimn.digits(durationOf(l10n, d));
 
   String methodName(String id) => switch (id) {
     'algeria' => l10n.methodAlgeria,
@@ -103,21 +103,21 @@ extension DeenFormat on BuildContext {
     final sign = signed
         ? (value < 0 ? '\u2212' : '+')
         : (value < 0 ? '\u2212' : '');
-    return '\u2066${deen.digits('$sign$text')}\u00B0\u2069';
+    return '\u2066${muslimn.digits('$sign$text')}\u00B0\u2069';
   }
 
   /// `21 Jumada al-thani 1448 AH` in the app language and the user's digits.
   String hijriDate(HijriDate d) {
     final months = _hijriMonths[languageCode] ?? _hijriMonths['en']!;
-    final year = deen.digits(d.year.toString());
-    return '${deen.number(d.day)} ${months[d.month - 1]} $year ${l10n.hijriYearSuffix}';
+    final year = muslimn.digits(d.year.toString());
+    return '${muslimn.number(d.day)} ${months[d.month - 1]} $year ${l10n.hijriYearSuffix}';
   }
 
   /// Weekday, day and month: `Wed 2 Dec`.
   String shortDate(tz.TZDateTime d) {
     final names = _weekdaysShort[languageCode] ?? _weekdaysShort['en']!;
     final months = _monthsShort[languageCode] ?? _monthsShort['en']!;
-    return '${names[d.weekday % 7]} ${deen.number(d.day)} ${months[d.month - 1]}';
+    return '${names[d.weekday % 7]} ${muslimn.number(d.day)} ${months[d.month - 1]}';
   }
 
   String longDate(tz.TZDateTime d) {
@@ -125,10 +125,10 @@ extension DeenFormat on BuildContext {
     final months = _months[languageCode] ?? _months['en']!;
     final weekday = names[d.weekday % 7];
     final month = months[d.month - 1];
-    final day = deen.number(d.day);
+    final day = muslimn.number(d.day);
     return switch (languageCode) {
       'en' => '$weekday $day $month',
-      _ => '$weekday $day $month ${deen.digits(d.year.toString())}',
+      _ => '$weekday $day $month ${muslimn.digits(d.year.toString())}',
     };
   }
 }

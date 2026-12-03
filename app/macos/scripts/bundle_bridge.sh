@@ -1,5 +1,5 @@
 #!/bin/sh
-# Xcode build phase: builds libdeen_bridge (the Rust core) and places it, signed, in the app's
+# Xcode build phase: builds libmuslimn_bridge (the Rust core) and places it, signed, in the app's
 # Contents/Frameworks, where `FfiEngine` looks first. The sandboxed app cannot load a library from
 # anywhere else.
 #
@@ -22,14 +22,14 @@ if [ "$CONFIGURATION" = "Release" ]; then
   done
   libs=""
   for triple in $triples; do
-    cargo build --manifest-path "$root/Cargo.toml" -p deen-bridge --release --locked --target "$triple"
-    libs="$libs $root/target/$triple/release/libdeen_bridge.dylib"
+    cargo build --manifest-path "$root/Cargo.toml" -p muslimn-bridge --release --locked --target "$triple"
+    libs="$libs $root/target/$triple/release/libmuslimn_bridge.dylib"
   done
   # shellcheck disable=SC2086
-  lipo -create $libs -output "$dest/libdeen_bridge.dylib"
+  lipo -create $libs -output "$dest/libmuslimn_bridge.dylib"
 else
-  cargo build --manifest-path "$root/Cargo.toml" -p deen-bridge --features dev-key --locked
-  cp "$root/target/debug/libdeen_bridge.dylib" "$dest/libdeen_bridge.dylib"
+  cargo build --manifest-path "$root/Cargo.toml" -p muslimn-bridge --features dev-key --locked
+  cp "$root/target/debug/libmuslimn_bridge.dylib" "$dest/libmuslimn_bridge.dylib"
 fi
 
-codesign --force --sign "${EXPANDED_CODE_SIGN_IDENTITY:--}" --timestamp=none "$dest/libdeen_bridge.dylib"
+codesign --force --sign "${EXPANDED_CODE_SIGN_IDENTITY:--}" --timestamp=none "$dest/libmuslimn_bridge.dylib"

@@ -1,8 +1,8 @@
 {
-  "name": "@deen/design",
+  "name": "@muslimn/design",
   "version": "0.1.0",
   "private": true,
-  "description": "Deen visual foundation: hairline icon font, Quran and UI fonts, tokens, specimen.",
+  "description": "Muslimn visual foundation: hairline icon font, Quran and UI fonts, tokens, specimen.",
   "type": "module",
   "engines": {
     "node": ">=22"

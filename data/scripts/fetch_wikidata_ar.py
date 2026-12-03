@@ -18,7 +18,7 @@ import urllib.request
 from pathlib import Path
 
 ENDPOINT = "https://query.wikidata.org/sparql"
-USER_AGENT = "DeenPlacesBuilder/0.1 (open-source offline prayer app; data build script)"
+USER_AGENT = "MuslimnPlacesBuilder/0.1 (open-source offline prayer app; data build script)"
 BATCH = 250
 ARABIC = re.compile(r"[؀-ۿ]")
 

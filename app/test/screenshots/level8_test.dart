@@ -1,8 +1,8 @@
 // Level 8: the Hijri date on Today, and its shift in the prayer settings.
 // Run: flutter test test/screenshots/level8_test.dart
-import 'package:deen/src/features/settings/prayer_settings_screen.dart';
-import 'package:deen/src/features/shell/shell.dart';
-import 'package:deen/src/ui/kit.dart';
+import 'package:muslimn/src/features/settings/prayer_settings_screen.dart';
+import 'package:muslimn/src/features/shell/shell.dart';
+import 'package:muslimn/src/ui/kit.dart';
 import 'package:feeef_ui/feeef_ui.dart' as ui;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -49,7 +49,7 @@ void main() {
       tester,
       name: '18-today-hijri-ar-light',
       language: 'ar',
-      home: const DeenShell(),
+      home: const MuslimnShell(),
     );
   });
 
@@ -59,7 +59,7 @@ void main() {
       name: '18-today-hijri-fr-dark',
       language: 'fr',
       dark: true,
-      home: const DeenShell(),
+      home: const MuslimnShell(),
     );
   });
 
@@ -71,7 +71,7 @@ void main() {
       name: '18-hijri-shift-en-light',
       language: 'en',
       extra: {'hijriAdjust': 1},
-      home: const DeenStack(label: 'Prayer', root: PrayerSettingsScreen()),
+      home: const MuslimnStack(label: 'Prayer', root: PrayerSettingsScreen()),
       act: () async {
         await tester.ensureVisible(find.byType(ui.SegmentedControl<int>));
         await settle(tester);

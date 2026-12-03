@@ -1,5 +1,5 @@
 PODS:
-  - DeenBridge (0.1.0)
+  - MuslimnBridge (0.1.0)
   - Flutter (1.0.0)
   - flutter_local_notifications (0.0.1):
     - Flutter
@@ -12,7 +12,7 @@ PODS:
     - FlutterMacOS
 
 DEPENDENCIES:
-  - DeenBridge (from `deen_bridge`)
+  - MuslimnBridge (from `muslimn_bridge`)
   - Flutter (from `Flutter`)
   - flutter_local_notifications (from `.symlinks/plugins/flutter_local_notifications/ios`)
   - flutter_rotation_sensor (from `.symlinks/plugins/flutter_rotation_sensor/ios`)
@@ -20,8 +20,8 @@ DEPENDENCIES:
   - shared_preferences_foundation (from `.symlinks/plugins/shared_preferences_foundation/darwin`)
 
 EXTERNAL SOURCES:
-  DeenBridge:
-    :path: deen_bridge
+  MuslimnBridge:
+    :path: muslimn_bridge
   Flutter:
     :path: Flutter
   flutter_local_notifications:
@@ -34,7 +34,7 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/shared_preferences_foundation/darwin"
 
 SPEC CHECKSUMS:
-  DeenBridge: b33f56335cc2c50c8ca6b40bf4e624f07ac8c579
+  MuslimnBridge: b33f56335cc2c50c8ca6b40bf4e624f07ac8c579
   Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
   flutter_local_notifications: a5a732f069baa862e728d839dd2ebb904737effb
   flutter_rotation_sensor: 730fdea4b26a5b812ae12232c780564a377e4195

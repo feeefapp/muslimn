@@ -24,15 +24,15 @@ class TrustConfig {
   const TrustConfig({this.keys = const [], this.developmentKey = false});
 
   /// Release builds: the project's public keys (64 hex characters each), passed with
-  /// `--dart-define=DEEN_PACK_KEYS=key1,key2`.
+  /// `--dart-define=MUSLIMN_PACK_KEYS=key1,key2`.
   factory TrustConfig.fromEnvironment() => TrustConfig(
-    keys: const String.fromEnvironment('DEEN_PACK_KEYS')
+    keys: const String.fromEnvironment('MUSLIMN_PACK_KEYS')
         .split(',')
         .map((k) => k.trim())
         .where((k) => k.isNotEmpty)
         .toList(),
     developmentKey: const bool.fromEnvironment(
-      'DEEN_DEV_KEY',
+      'MUSLIMN_DEV_KEY',
       defaultValue: kDebugMode,
     ),
   );

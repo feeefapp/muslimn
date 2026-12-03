@@ -1,4 +1,4 @@
-import 'package:deen/src/engine/engine.dart';
+import 'package:muslimn/src/engine/engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

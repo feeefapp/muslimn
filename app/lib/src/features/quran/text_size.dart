@@ -1,4 +1,4 @@
-import 'package:deen_design/deen_design.dart';
+import 'package:muslimn_design/muslimn_design.dart';
 import 'package:feeef_ui/feeef_ui.dart' as ui;
 import 'package:flutter/widgets.dart';
 
@@ -53,7 +53,7 @@ class TextSizePanel extends StatelessWidget {
                       for (var i = 0; i < 4; i++)
                         ui.SegmentOption<int>(
                           value: i,
-                          label: context.deen.number(const [24, 28, 34, 40][i]),
+                          label: context.muslimn.number(const [24, 28, 34, 40][i]),
                         ),
                     ],
                   ),

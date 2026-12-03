@@ -19,12 +19,12 @@ important security process: everything the app trusts hangs off it. See
 On an offline machine:
 
 ```bash
-cargo run -p deen-packer -- keygen --out release-2026.key    # writes the secret (hex, mode 0600), prints the public key
+cargo run -p muslimn-packer -- keygen --out release-2026.key    # writes the secret (hex, mode 0600), prints the public key
 ```
 
 - Store at least two encrypted copies in separate places (maintainers' hardware tokens or an encrypted
   offline drive). Record who holds each copy in a private maintainers' note, not in the repo.
-- Add the **public** key and key id to `core/deen-pack/release_keys.json` and ship it in the app. The app
+- Add the **public** key and key id to `core/muslimn-pack/release_keys.json` and ship it in the app. The app
   trusts a set of keys, so a new key is added in one app release and the old one retired in a later one.
 - Rotation: generate a new key, ship an app version trusting both, sign new packs with the new key, retire
   the old key after the supported app versions have moved on. A suspected leak means: stop signing, ship an
@@ -33,26 +33,26 @@ cargo run -p deen-packer -- keygen --out release-2026.key    # writes the secret
 ## Building a release pack
 
 1. Check out the release commit; confirm `cargo deny check` and the full test suite pass.
-2. Fetch and verify the raw data (`deen-packer fetch`), review any changed pin, check Tanzil's
+2. Fetch and verify the raw data (`muslimn-packer fetch`), review any changed pin, check Tanzil's
    <https://tanzil.net/updates/> and each source's terms for changes (conditions are in `data/sources.json`).
 3. Build on two machines and compare:
 
    ```bash
-   cargo run -p deen-packer --locked -- build-base --key-file /secure/release.key --out out/base
+   cargo run -p muslimn-packer --locked -- build-base --key-file /secure/release.key --out out/base
    sha256sum out/base/*
    ```
 
    (For the unsigned comparison use `--dev-key` on both, then sign once on the offline machine.)
-4. `cargo run -p deen-packer -- verify out/base --pubkey <release public key hex>`.
+4. `cargo run -p muslimn-packer -- verify out/base --pubkey <release public key hex>`.
 5. Publish `base.db.zst`, `manifest.json` and `manifest.sig` to the content host; tag the commit.
 6. Bump the pack `version` in `data/packs.json` (`YYYY.MM.N`) *before* building; the installer refuses to
    install an older version over a newer one.
 
 ## Releasing the macOS app
 
-The app trusts only the public keys in `core/deen-pack/release_keys.json`, passed to the build as
-`--dart-define=DEEN_PACK_KEYS` by the script. Release 0.1.0 trusts `release-2026`, a first key made on the
-maintainer's own Mac (its secret is in `~/.deen/`, outside the repository). Moving it to an offline machine
+The app trusts only the public keys in `core/muslimn-pack/release_keys.json`, passed to the build as
+`--dart-define=MUSLIMN_PACK_KEYS` by the script. Releases trust `release-2026`, a first key made on the
+maintainer's own Mac (its secret is in `~/.muslimn/`, outside the repository). Moving it to an offline machine
 or a hardware token, and the two-maintainer reproducible build above, are still to do; until then treat the
 key as a first key and rotate it as described in the ceremony.
 
@@ -64,11 +64,20 @@ key as a first key and rotate it as described in the ceremony.
    dev-signed pack that local runs bundle back afterwards.
 3. Notarize: store credentials once (`xcrun notarytool store-credentials <profile>`, with an App Store Connect
    API key: `--key AuthKey_X.p8 --key-id X --issuer <issuer id>`) and run the script with
-   `DEEN_NOTARY_PROFILE=<profile>`. The DMG is submitted and stapled. Without it the DMG is signed only and
-   macOS asks on the first open. Release 0.1.0 is notarized (profile `muslimn-notary`, on the maintainer's Mac).
+   `MUSLIMN_NOTARY_PROFILE=<profile>`. The DMG is submitted and stapled. Without it the DMG is signed only and
+   macOS asks on the first open. The macOS releases are notarized (profile `muslimn-notary`, on the maintainer's Mac).
 4. Tag `vX.Y.Z`, create the release and upload `out/release/*` (the pack assets belong to the `packs-` release).
 
-`.github/workflows/release-macos.yml` does steps 2 to 4 on a tag. It needs the secrets listed at its top
+### Android
+
+`scripts/release-android.sh <pack dir>` builds the APK (GitHub) and the AAB (Google Play), bundling the same
+release pack and trusting only the release keys. Signing uses the upload key from the file named by
+`MUSLIMN_ANDROID_KEYS` (`~/.muslimn/android-keys.properties`, key in `~/.muslimn/muslimn-upload.jks`, both outside
+the repository, made once with `keytool`). **Back that key up**: for Google Play use Play App Signing and enrol this as
+the upload key, and a lost upload key needs a reset through Play support. Without the variable the build is
+debug-signed and must not be shipped.
+
+`.github/workflows/release-macos.yml` does the macOS steps 2 to 4 on a tag. It needs the secrets listed at its top
 (the Developer ID certificate and, optionally, the notarization credentials).
 It never signs a pack: the signing key stays out of CI.
 
@@ -81,6 +90,6 @@ version. These come from the manifest; the app renders them.
 
 - Choose and document where release packs are hosted (a plain object store plus a CDN is enough; no server
   logic is needed).
-- The offline signing helper (today `deen-packer build-base --key-file` does it on whichever machine holds the key).
+- The offline signing helper (today `muslimn-packer build-base --key-file` does it on whichever machine holds the key).
 - Make CI notarize (it needs the Developer ID certificate and the API key as secrets; today releases are
   built and notarized on the maintainer's Mac).

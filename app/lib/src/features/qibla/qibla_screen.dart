@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:deen_design/deen_design.dart';
+import 'package:muslimn_design/muslimn_design.dart';
 import 'package:feeef_ui/feeef_ui.dart' as ui;
 import 'package:flutter/widgets.dart';
 
@@ -28,7 +28,7 @@ class QiblaScreen extends StatelessWidget {
       listenable: services.settings,
       builder: (context, _) {
         final place = services.settings.place;
-        return DeenPage(
+        return MuslimnPage(
           title: l10n.qiblaTitle,
           trailing: place == null
               ? null
@@ -105,12 +105,12 @@ class _QiblaContent extends StatelessWidget {
     final l10n = context.l10n;
     final c = context.colors;
     final type = context.type;
-    final deen = context.deen;
+    final muslimn = context.muslimn;
     final live = heading != null;
     final offBy = live ? _signedDelta(qibla.magneticBearing, heading!) : null;
     final aligned = offBy != null && offBy.abs() <= tolerance;
     final bearingText = context.degrees(qibla.bearing.round());
-    final km = deen.digits(_grouped(qibla.distanceKm.round()));
+    final km = muslimn.digits(_grouped(qibla.distanceKm.round()));
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

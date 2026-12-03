@@ -1,6 +1,6 @@
 // A wide window (desktop, tablet): the app keeps phone proportions, centred.
 // Run: flutter test test/screenshots/level6_test.dart
-import 'package:deen/src/features/shell/shell.dart';
+import 'package:muslimn/src/features/shell/shell.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -24,7 +24,7 @@ void main() {
         'place': _algiers,
       },
     );
-    await pumpApp(tester, services, home: const DeenShell());
+    await pumpApp(tester, services, home: const MuslimnShell());
     await shot(tester, '15-wide-today-en-light');
     await tester.pumpWidget(const SizedBox());
   });

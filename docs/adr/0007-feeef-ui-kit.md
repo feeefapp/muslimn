@@ -14,13 +14,13 @@ the web kit).
 
 ## Decision
 
-- **Deen's chrome and controls are `feeef_ui` widgets**: `ThemeProvider` and `I18nProvider` at the root
-  (`app/lib/src/ui/kit.dart`, `DeenKit`), `TabView` for the four destinations, a `NavigationStack` per tab
+- **Muslimn's chrome and controls are `feeef_ui` widgets**: `ThemeProvider` and `I18nProvider` at the root
+  (`app/lib/src/ui/kit.dart`, `MuslimnKit`), `TabView` for the four destinations, a `NavigationStack` per tab
   with `NavigationPage` for every screen, `ListSection` and `ListRow` for lists and settings, `Button`,
   `IconButton`, `SegmentedControl`, `SlideSwitch`, `Sheet` through `showSheet`, glass through the kit's own
-  containers. The app's palette is the kit's `lab` palette with Feeef green as the primary, so Deen and the
+  containers. The app's palette is the kit's `lab` palette with Feeef green as the primary, so Muslimn and the
   other Feeef apps cannot disagree on colour.
-- **What stays Deen's**: the type (Deen Sans in weights 200, 300 and 500, Amiri Quran with its line-height
+- **What stays Muslimn's**: the type (Deen Sans in weights 200, 300 and 500, Amiri Quran with its line-height
   floor), the thin icon font (`Icon(DeenIcons.x)` goes into kit widgets as their icon), numerals and bidi
   helpers, the Quran reader, the qibla dial and the other drawings. Kit text falls back to the kit's face
   only for glyphs Deen Sans lacks.
@@ -29,7 +29,7 @@ the web kit).
   `app/pubspec_overrides.yaml` pointing at `../../ui/flutter` to work on both at once. Bump the pinned commit
   after pushing kit changes the app needs.
 - **No second widget set.** The old `app/lib/src/ui/widgets.dart` and `chrome.dart` are deleted; there is no
-  shim layer between Deen and the kit.
+  shim layer between Muslimn and the kit.
 
 ## Alternatives considered
 
@@ -42,10 +42,10 @@ the web kit).
 
 - **The kit is public now, but has no license file.** `feeef_ui` (github.com/feeefapp/ui) became public on
   2026-12-03, so the git dependency resolves for anyone and CI needs no token. Without a `LICENSE` in that
-  repository the code is still all rights reserved: before Deen is announced, the owner must add a license
-  compatible with Deen's (MIT OR Apache-2.0), or we vendor a licensed copy.
+  repository the code is still all rights reserved: before Muslimn is announced, the owner must add a license
+  compatible with Muslimn's (MIT OR Apache-2.0), or we vendor a licensed copy.
 - The kit's glass refraction needs Impeller; without it the kit falls back to flat glass. Tests render the
   fallback; the real macOS window shows the bend.
 - Widget tests cannot `pumpAndSettle`: the kit paints an ambient pixel field forever. The test harness pumps a
   fixed second instead (`settle`).
-- Every screen is a `NavigationPage`. Pushing a screen is `context.push(page)` on the nearest `DeenStack`.
+- Every screen is a `NavigationPage`. Pushing a screen is `context.push(page)` on the nearest `MuslimnStack`.

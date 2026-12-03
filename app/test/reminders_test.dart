@@ -1,12 +1,12 @@
 // Prayer reminders against the real bridge: the plan, and the coordinator that keeps the
 // platform's pending notifications in step with the settings. Only the platform is faked.
-import 'package:deen/src/data/models.dart';
-import 'package:deen/src/data/prayer_service.dart';
-import 'package:deen/src/data/settings.dart';
-import 'package:deen/src/engine/engine.dart';
-import 'package:deen/src/notify/coordinator.dart';
-import 'package:deen/src/notify/reminder.dart';
-import 'package:deen/src/notify/scheduler.dart';
+import 'package:muslimn/src/data/models.dart';
+import 'package:muslimn/src/data/prayer_service.dart';
+import 'package:muslimn/src/data/settings.dart';
+import 'package:muslimn/src/engine/engine.dart';
+import 'package:muslimn/src/notify/coordinator.dart';
+import 'package:muslimn/src/notify/reminder.dart';
+import 'package:muslimn/src/notify/scheduler.dart';
 import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

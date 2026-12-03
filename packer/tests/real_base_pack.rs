@@ -2,7 +2,7 @@
 //! ask it real questions.
 //!
 //! The raw Tanzil text cannot be fetched by a script (its download page asks a person to accept the
-//! terms), so when `data/raw` is empty this test says so and passes. Run `deen-packer fetch` and put
+//! terms), so when `data/raw` is empty this test says so and passes. Run `muslimn-packer fetch` and put
 //! the text in `data/raw/tanzil-uthmani/` to enable it; see CONTRIBUTING.md.
 
 #![allow(
@@ -17,8 +17,8 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::Instant;
 
-use deen_pack::build::dev_signing_key;
-use deen_pack::{Pack, SearchOptions, Verifier};
+use muslimn_pack::build::dev_signing_key;
+use muslimn_pack::{Pack, SearchOptions, Verifier};
 
 fn repo_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -42,7 +42,7 @@ fn real_base_pack_answers_real_questions() {
     }
 
     let out = tempfile::tempdir().unwrap();
-    let status = Command::new(env!("CARGO_BIN_EXE_deen-packer"))
+    let status = Command::new(env!("CARGO_BIN_EXE_muslimn-packer"))
         .current_dir(&root)
         .args(["build-base", "--dev-key", "--out"])
         .arg(out.path())
@@ -59,7 +59,8 @@ fn real_base_pack_answers_real_questions() {
     assert_eq!((kursi.juz, kursi.page), (3, 42));
     // Compared on letters only: the exact marks are pinned by the digest in sources.json.
     assert!(
-        deen_core::text::normalize_arabic(&kursi.text).starts_with("الله لا اله الا هو الحي القيوم")
+        muslimn_core::text::normalize_arabic(&kursi.text)
+            .starts_with("الله لا اله الا هو الحي القيوم")
     );
     assert_eq!(pack.ayah(1, 1).unwrap().ordinal, 1);
     assert_eq!(pack.ayah(114, 6).unwrap().ordinal, 6236);
@@ -120,11 +121,11 @@ fn real_base_pack_answers_real_questions() {
     // The Quran sample in design/specimen.html is typeset text, not a source of text: its letters must
     // still be exactly the pack's (marks and tatweel aside), so a wrong letter cannot hide in a demo.
     let specimen = std::fs::read_to_string(root.join("design/specimen.html")).unwrap();
-    let specimen = deen_core::text::normalize_arabic(&specimen);
+    let specimen = muslimn_core::text::normalize_arabic(&specimen);
     let sample = (1..=7).map(|n| (1, n)).chain((1..=5).map(|n| (2, n)));
     for (surah, number) in sample {
         let ayah = pack.ayah(surah, number).unwrap();
-        let letters = deen_core::text::normalize_arabic(&ayah.text);
+        let letters = muslimn_core::text::normalize_arabic(&ayah.text);
         assert!(
             specimen.contains(&letters),
             "specimen.html does not contain {surah}:{number} ({letters}) as the pack has it"

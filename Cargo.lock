@@ -279,76 +279,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "deen-bridge"
-version = "0.1.0"
-dependencies = [
- "deen-bridge",
- "deen-core",
- "deen-pack",
- "serde",
- "serde_json",
- "tempfile",
- "thiserror",
-]
-
-[[package]]
-name = "deen-core"
-version = "0.1.0"
-dependencies = [
- "proptest",
- "serde",
- "serde_json",
- "thiserror",
-]
-
-[[package]]
-name = "deen-mcp"
-version = "0.1.0"
-dependencies = [
- "deen-core",
- "deen-mcp",
- "deen-pack",
- "serde",
- "serde_json",
- "tempfile",
-]
-
-[[package]]
-name = "deen-pack"
-version = "0.1.0"
-dependencies = [
- "deen-core",
- "deen-pack",
- "ed25519-dalek",
- "getrandom 0.3.4",
- "hex",
- "rusqlite",
- "serde",
- "serde_json",
- "sha2",
- "tempfile",
- "thiserror",
- "zstd",
-]
-
-[[package]]
-name = "deen-packer"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "clap",
- "deen-core",
- "deen-pack",
- "hex",
- "roxmltree",
- "serde",
- "serde_json",
- "sha2",
- "tempfile",
- "ureq",
-]
-
-[[package]]
 name = "der"
 version = "0.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -608,6 +538,76 @@ name = "memchr"
 version = "2.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
+
+[[package]]
+name = "muslimn-bridge"
+version = "0.1.0"
+dependencies = [
+ "muslimn-bridge",
+ "muslimn-core",
+ "muslimn-pack",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror",
+]
+
+[[package]]
+name = "muslimn-core"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "serde",
+ "serde_json",
+ "thiserror",
+]
+
+[[package]]
+name = "muslimn-mcp"
+version = "0.1.1"
+dependencies = [
+ "muslimn-core",
+ "muslimn-mcp",
+ "muslimn-pack",
+ "serde",
+ "serde_json",
+ "tempfile",
+]
+
+[[package]]
+name = "muslimn-pack"
+version = "0.1.0"
+dependencies = [
+ "ed25519-dalek",
+ "getrandom 0.3.4",
+ "hex",
+ "muslimn-core",
+ "muslimn-pack",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "thiserror",
+ "zstd",
+]
+
+[[package]]
+name = "muslimn-packer"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "clap",
+ "hex",
+ "muslimn-core",
+ "muslimn-pack",
+ "roxmltree",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "ureq",
+]
 
 [[package]]
 name = "num-traits"

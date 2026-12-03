@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/feeefapp/muslimn/data/sources.schema.json",
-  "title": "Deen data sources",
-  "description": "Provenance and license record for every dataset that can enter a Deen pack. The packer refuses to build a pack from a dataset whose verdict is not `ok` or `ok-with-conditions`.",
+  "title": "Muslimn data sources",
+  "description": "Provenance and license record for every dataset that can enter a Muslimn pack. The packer refuses to build a pack from a dataset whose verdict is not `ok` or `ok-with-conditions`.",
   "type": "object",
   "required": ["version", "retrieved", "datasets"],
   "additionalProperties": false,

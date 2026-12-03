@@ -1,6 +1,6 @@
 # The bridge
 
-`deen-bridge` is the C ABI the Flutter shell uses to reach `deen-core` and `deen-pack`. It is the only crate
+`muslimn-bridge` is the C ABI the Flutter shell uses to reach `muslimn-core` and `muslimn-pack`. It is the only crate
 in the workspace allowed `unsafe`, and only for pointer handling in `ffi.rs`; everything else in it is safe
 Rust behind one function, `call`.
 
@@ -10,8 +10,8 @@ Two exported functions:
 
 | Symbol | Meaning |
 |---|---|
-| `deen_call(request: *const c_char) -> *mut c_char` | Takes a UTF-8 JSON request, returns a UTF-8 JSON answer. |
-| `deen_free(answer: *mut c_char)` | Frees an answer returned by `deen_call`. Call it exactly once per answer. |
+| `muslimn_call(request: *const c_char) -> *mut c_char` | Takes a UTF-8 JSON request, returns a UTF-8 JSON answer. |
+| `muslimn_free(answer: *mut c_char)` | Frees an answer returned by `muslimn_call`. Call it exactly once per answer. |
 
 ```text
 request   {"method": "qibla.compute", "params": {"latitude": 36.75, "longitude": 3.06, "date": "2026-12-02"}}
@@ -48,14 +48,14 @@ code generator to keep in sync. The Dart side is [`app/lib/src/engine/engine.dar
 | `qibla.compute` | `latitude`, `longitude`, `date` | bearing, distance, magnetic declination and magnetic bearing |
 | `text.normalize` | `text` | Arabic text with marks, tatweel and letter variants folded, as search does |
 
-The exact parameter and answer shapes live in `core/deen-bridge/src/api.rs`.
+The exact parameter and answer shapes live in `core/muslimn-bridge/src/api.rs`.
 
 ## Where the library goes
 
 | Place | How it is found |
 |---|---|
-| macOS app | `Contents/Frameworks/libdeen_bridge.dylib`, copied and signed by the Xcode phase *Bundle Deen bridge* ([`bundle_bridge.sh`](../app/macos/scripts/bundle_bridge.sh)). The sandbox forbids loading it from anywhere else. |
-| Tests and `flutter run` on a dev machine | `DEEN_BRIDGE_LIB`, else `target/{debug,release}` found by walking up from the working directory. Build it with `cargo build -p deen-bridge --features dev-key`. |
+| macOS app | `Contents/Frameworks/libmuslimn_bridge.dylib`, copied and signed by the Xcode phase *Bundle Muslimn bridge* ([`bundle_bridge.sh`](../app/macos/scripts/bundle_bridge.sh)). The sandbox forbids loading it from anywhere else. |
+| Tests and `flutter run` on a dev machine | `MUSLIMN_BRIDGE_LIB`, else `target/{debug,release}` found by walking up from the working directory. Build it with `cargo build -p muslimn-bridge --features dev-key`. |
 
 Debug builds trust the public development key so they accept the dev-signed pack that `make app-pack` bundles.
 Release builds are compiled without it and verify against the release key only.

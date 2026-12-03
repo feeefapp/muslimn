@@ -1,6 +1,6 @@
 # Governance
 
-Deen is a small project with a simple structure. It will grow if the community does.
+Muslimn is a small project with a simple structure. It will grow if the community does.
 
 ## Roles
 

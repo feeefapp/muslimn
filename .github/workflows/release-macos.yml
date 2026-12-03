@@ -63,7 +63,7 @@ jobs:
         run: |
           if [ -z "$CERT_B64" ]; then
             echo "::warning::MACOS_CERT_P12_B64 not set; signing ad hoc"
-            echo "DEEN_SIGN_IDENTITY=-" >> "$GITHUB_ENV"
+            echo "MUSLIMN_SIGN_IDENTITY=-" >> "$GITHUB_ENV"
             exit 0
           fi
           kc="$RUNNER_TEMP/build.keychain-db"
@@ -78,7 +78,7 @@ jobs:
           rm "$RUNNER_TEMP/cert.p12"
           if [ -n "$APPLE_ID" ] && [ -n "$APPLE_APP_PASSWORD" ]; then
             xcrun notarytool store-credentials ci --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" --keychain "$kc"
-            echo "DEEN_NOTARY_PROFILE=ci" >> "$GITHUB_ENV"
+            echo "MUSLIMN_NOTARY_PROFILE=ci" >> "$GITHUB_ENV"
           else
             echo "::warning::Apple notarization secrets not set; the DMG is signed but not notarized"
           fi

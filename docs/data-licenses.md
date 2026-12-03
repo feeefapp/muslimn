@@ -1,6 +1,6 @@
 # Data licenses (Phase 0)
 
-Facts checked against each source's own terms on **2026-12-02**. Full record, evidence URLs and conditions: `data/sources.json` (48 datasets, validated against `data/sources.schema.json` and by `deen-packer check-sources`). The packer refuses any dataset that is not `ok` or `ok-with-conditions`.
+Facts checked against each source's own terms on **2026-12-02**. Full record, evidence URLs and conditions: `data/sources.json` (48 datasets, validated against `data/sources.schema.json` and by `muslimn-packer check-sources`). The packer refuses any dataset that is not `ok` or `ok-with-conditions`.
 
 ## Verdicts
 
@@ -38,12 +38,12 @@ Nothing in the **selected** set covers: audio, graded hadith, French hadith, an 
 
 ## Needs a human decision
 
-1. **Sunnah.com (Hadith Foundation).** May Deen ship an offline pack of the Arabic text, English text and grades of Bukhari and Muslim (and Riyad as-Salihin, Nawawi 40) under an open licence, with attribution? Section 8 of their About page forbids mass reproduction; their Developers page says an offline dump "is not available yet".
+1. **Sunnah.com (Hadith Foundation).** May Muslimn ship an offline pack of the Arabic text, English text and grades of Bukhari and Muslim (and Riyad as-Salihin, Nawawi 40) under an open licence, with attribution? Section 8 of their About page forbids mass reproduction; their Developers page says an offline dump "is not available yet".
 2. **EveryAyah owner (contact page at https://quran.zendesk.com/hc/en-us) and the reciters.** May we host or pack your ayah-level audio, and under what credit? Alternative that needs no permission: the app downloads from upstream straight to the user's device and we only link.
 3. **King Fahd Complex (KFGQPC, info@qurancomplex.gov.sa).** (a) May the Uthmani Hafs Unicode text and its fonts be bundled in a free open-source app? (b) What are the terms for the recordings formerly listed at `/sounds/`? Meanwhile the app renders Tanzil text with an OFL font (below).
 4. **Tanzil Project.** (a) Is a SQLite pack of the text, with the notice in a meta table and the full text unchanged, a "verbatim" copy? (b) Which CC BY version covers `quran-data.xml`? (c) Do you hold permission from Ramdane At Mansour (Amazigh), Saheeh International, and the Pickthall and Yusuf Ali editions that covers a free app?
 5. **Quranpedia (quranpedia.net).** (a) Which authors do book ids 4, 2, 136 and 272 map to? (b) Are the Hafs, Warsh and Qalun mushaf files KFGQPC text, and if so did you get the Complex's permission? (c) Do you have an Arabic Sa'di? (d) Which rights caused the 34 books removed on 2026-11-30, and can we be told of future removals?
-6. **QuranEnc / IslamHouse.** (a) Does a downloadable Deen pack on our own CDN count as "re-publish" under your seven terms, and how often should the app check for updates? (b) Is the hadeethenc.com API under the same terms? (c) Is there an Arabic Sa'di edition we may use?
+6. **QuranEnc / IslamHouse.** (a) Does a downloadable Muslimn pack on our own CDN count as "re-publish" under your seven terms, and how often should the app check for updates? (b) Is the hadeethenc.com API under the same terms? (c) Is there an Arabic Sa'di edition we may use?
 7. **fawazahmed0 (hadith-api).** Where do the Arabic and French texts and the grades come from, and under what licence were they given to you?
 8. **Algerian Ministry of Religious Affairs and Wakfs (marw.gov.dz).** What are the official angles and fixed minute adjustments, per city or national? (The 1448 AH PDFs for Alger, Djelfa and Adrar were not read in Phase 0.)
 9. **Owner (decision, not a permission).** Accept that Phase 3 ships Arabic hadith as "ungraded" from Open-Hadith-Data, or wait for a graded source. Accept ODbL for the hadith and mosque packs.

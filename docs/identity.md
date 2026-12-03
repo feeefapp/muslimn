@@ -1,6 +1,6 @@
 # Identity and the optional Feeef account
 
-**Rule: Deen works fully with no account and no network.** Signing in is a convenience for people who already
+**Rule: Muslimn works fully with no account and no network.** Signing in is a convenience for people who already
 have a Feeef account, and the basis for opt-in sync later. See [ADR 0003](adr/0003-optional-feeef-sign-in.md).
 
 ## First launch
@@ -13,7 +13,7 @@ Settings at any time. Skipping asks nothing again.
 1. The app opens the system browser (not an embedded web view) at the Feeef authorize endpoint with
    `response_type=code`, the app's `client_id`, a redirect URI the app owns, a random `state`, and a PKCE
    `code_challenge` (S256).
-2. The user signs in and consents on Feeef's own page. Deen never sees the password.
+2. The user signs in and consents on Feeef's own page. Muslimn never sees the password.
 3. Feeef redirects back with a `code`; the app exchanges it at the token endpoint with the PKCE
    `code_verifier`. There is **no client secret** in the app (public client).
 4. The app stores the refresh token in the platform's secure storage (Keychain, Keystore), fetches the
@@ -45,7 +45,7 @@ Done once, by a maintainer, in the Feeef developer console (not by the build or 
 
 | Field | Value |
 |---|---|
-| Name | Deen |
+| Name | Muslimn |
 | Token endpoint auth method | `none` (public, PKCE required) |
 | Redirect URIs | the app's custom-scheme and universal-link callbacks, exact match |
 | Scopes | `auth` |

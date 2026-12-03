@@ -1,4 +1,4 @@
-import 'package:deen_design/deen_design.dart';
+import 'package:muslimn_design/muslimn_design.dart';
 import 'package:feeef_ui/feeef_ui.dart' as ui;
 import 'package:flutter/services.dart' show TextInputAction;
 import 'package:flutter/widgets.dart';
@@ -40,7 +40,7 @@ class _SearchScreenState extends State<SearchScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
 
-    return DeenPage(
+    return MuslimnPage(
       title: l10n.searchTitle,
       child: ListenableBuilder(
         listenable: _controller,
@@ -150,7 +150,7 @@ class _Results extends StatelessWidget {
     final l10n = context.l10n;
     return ui.ListSection(
       header: Text(
-        context.deen.digits(
+        context.muslimn.digits(
           more
               ? l10n.searchCountMore(hits.length)
               : l10n.searchCount(hits.length),
@@ -181,7 +181,7 @@ class _ResultRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            context.deen.digits(context.l10n.ayahPosition(ayah.juz, ayah.page)),
+            context.muslimn.digits(context.l10n.ayahPosition(ayah.juz, ayah.page)),
           ),
           // Room under the last line for the marks below the baseline.
           Padding(

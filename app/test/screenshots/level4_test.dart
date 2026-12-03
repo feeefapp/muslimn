@@ -1,8 +1,8 @@
 // Level 4: prayer times and qibla for Algiers at 15:20, pinned by the harness.
 // Run: flutter test test/screenshots/level4_test.dart
-import 'package:deen/src/features/qibla/qibla_screen.dart';
-import 'package:deen/src/features/settings/prayer_settings_screen.dart';
-import 'package:deen/src/features/shell/shell.dart';
+import 'package:muslimn/src/features/qibla/qibla_screen.dart';
+import 'package:muslimn/src/features/settings/prayer_settings_screen.dart';
+import 'package:muslimn/src/features/shell/shell.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -49,7 +49,7 @@ void main() {
       tester,
       name: '09-today-ar-light',
       language: 'ar',
-      home: (_) => const DeenShell(),
+      home: (_) => const MuslimnShell(),
     );
   });
   testWidgets('today, french, dark', (tester) async {
@@ -58,7 +58,7 @@ void main() {
       name: '09-today-fr-dark',
       language: 'fr',
       dark: true,
-      home: (_) => const DeenShell(),
+      home: (_) => const MuslimnShell(),
     );
   });
   testWidgets('today, english, light, 24-hour', (tester) async {
@@ -67,7 +67,7 @@ void main() {
       name: '09-today-en-light',
       language: 'en',
       extra: {'use24h': false},
-      home: (_) => const DeenShell(),
+      home: (_) => const MuslimnShell(),
     );
   });
   testWidgets('qibla, no sensor, arabic, light', (tester) async {
@@ -75,7 +75,7 @@ void main() {
       tester,
       name: '10-qibla-ar-light',
       language: 'ar',
-      home: (_) => const DeenShell(initialTab: 2),
+      home: (_) => const MuslimnShell(initialTab: 2),
     );
   });
   testWidgets('qibla, turning, english, dark', (tester) async {

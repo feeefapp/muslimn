@@ -1,4 +1,4 @@
-import 'package:deen_design/deen_design.dart';
+import 'package:muslimn_design/muslimn_design.dart';
 import 'package:feeef_ui/feeef_ui.dart' as ui;
 import 'package:flutter/widgets.dart';
 
@@ -51,12 +51,12 @@ class MenuBarPanel extends StatelessWidget {
         if (place == null) {
           return _Frame(
             anchorX: anchorX,
-            background: const DeenGlow(height: 320),
+            background: const MuslimnGlow(height: 320),
             onOpenApp: onOpenApp,
             onQuit: onQuit,
             children: [
               const SizedBox(height: 56),
-              const Center(child: DeenEmblem(size: 120)),
+              const Center(child: MuslimnEmblem(size: 120)),
               const SizedBox(height: 8),
               _Message(context.l10n.menuBarNoPlace),
             ],
@@ -109,7 +109,7 @@ class _Body extends StatelessWidget {
     if (schedule == null) {
       return _Frame(
         anchorX: anchorX,
-        background: const DeenGlow(height: 320),
+        background: const MuslimnGlow(height: 320),
         onOpenApp: onOpenApp,
         onQuit: onQuit,
         children: [
@@ -255,7 +255,7 @@ class _CompactRow extends StatelessWidget {
   final bool isCurrent;
   final bool passed;
   final bool last;
-  final DeenType type;
+  final MuslimnType type;
 
   @override
   Widget build(BuildContext context) {

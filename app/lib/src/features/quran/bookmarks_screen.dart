@@ -1,4 +1,4 @@
-import 'package:deen_design/deen_design.dart';
+import 'package:muslimn_design/muslimn_design.dart';
 import 'package:feeef_ui/feeef_ui.dart' as ui;
 import 'package:flutter/widgets.dart';
 
@@ -28,7 +28,7 @@ class BookmarksScreen extends StatelessWidget {
               int.parse(key.split(':')[1]),
             ),
         ]..sort((a, b) => a.ordinal.compareTo(b.ordinal));
-        return DeenPage(
+        return MuslimnPage(
           title: context.l10n.bookmarks,
           child: ayat.isEmpty
               ? const _Empty()

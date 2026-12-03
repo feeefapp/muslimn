@@ -3,11 +3,11 @@ import 'package:flutter/widgets.dart';
 
 import 'theme.dart';
 
-/// A page on the kit's [ui.NavigationPage] with Deen's backdrop: a soft wash of the primary
+/// A page on the kit's [ui.NavigationPage] with Muslimn's backdrop: a soft wash of the primary
 /// colour at the top that fades into the page, so no screen is a flat sheet. A page with a picture
 /// of its own (Today) passes [background] and the wash steps aside.
-class DeenPage extends StatelessWidget {
-  const DeenPage({
+class MuslimnPage extends StatelessWidget {
+  const MuslimnPage({
     required this.title,
     this.titleDisplay,
     this.subtitle,
@@ -52,7 +52,7 @@ class DeenPage extends StatelessWidget {
       zoomSource: zoomSource,
       contentPadding: contentPadding,
       contentLabel: contentLabel,
-      background: background ?? const DeenGlow(),
+      background: background ?? const MuslimnGlow(),
       child: child,
     );
   }
@@ -60,8 +60,8 @@ class DeenPage extends StatelessWidget {
 
 /// The wash behind a page: the primary colour strongest at the top edge and in the upper
 /// trailing corner, gone before the page's middle.
-class DeenGlow extends StatelessWidget {
-  const DeenGlow({this.height = 440, super.key});
+class MuslimnGlow extends StatelessWidget {
+  const MuslimnGlow({this.height = 440, super.key});
 
   final double height;
 

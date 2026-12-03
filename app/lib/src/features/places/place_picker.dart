@@ -1,4 +1,4 @@
-import 'package:deen_design/deen_design.dart';
+import 'package:muslimn_design/muslimn_design.dart';
 import 'package:feeef_ui/feeef_ui.dart' as ui;
 import 'package:flutter/services.dart' show TextInputAction;
 import 'package:flutter/widgets.dart';
@@ -98,7 +98,7 @@ class PlacePickerScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settings = context.services.settings;
-    return DeenPage(
+    return MuslimnPage(
       title: context.l10n.placeTitle,
       child: PlaceSearch(
         selected: settings.place,

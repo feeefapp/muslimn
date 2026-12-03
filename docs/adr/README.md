@@ -10,11 +10,11 @@ edited except for typos; to change a decision, write a new ADR that supersedes i
 
 | ADR | Decision | Status |
 |---|---|---|
-| [0001](0001-crate-split.md) | Pure `deen-core`, separate `deen-pack` and `deen-packer`, bridge in its own crate | Accepted |
+| [0001](0001-crate-split.md) | Pure `muslimn-core`, separate `muslimn-pack` and `muslimn-packer`, bridge in its own crate | Accepted |
 | [0002](0002-pack-format-and-signing.md) | SQLite packs, ed25519-signed manifest, atomic install | Accepted |
 | [0003](0003-optional-feeef-sign-in.md) | Optional Sign in with Feeef; the app never needs an account | Accepted |
 | [0004](0004-quran-text-handling.md) | Verbatim Tanzil text, basmala split, explicit exceptions only | Accepted |
 | [0005](0005-licensing.md) | Code `MIT OR Apache-2.0`; content and fonts keep their own licenses | Accepted, pending owner confirmation |
 | [0006](0006-app-stack.md) | JSON bridge, `ChangeNotifier` state, gen-l10n (own-widgets part superseded by 0007) | Accepted, partly superseded |
-| [0007](0007-feeef-ui-kit.md) | The app is built on the Feeef UI kit (`feeef_ui`), Deen keeps its type, icons and drawings | Accepted |
+| [0007](0007-feeef-ui-kit.md) | The app is built on the Feeef UI kit (`feeef_ui`), Muslimn keeps its type, icons and drawings | Accepted |
 | [0008](0008-mcp-server.md) | MCP server: stdio first, hand-written protocol, no network, hosted variant deferred | Accepted |

@@ -1,4 +1,4 @@
-// Builds the Deen icon font from icons/src/*.svg.
+// Builds the Muslimn icon font from icons/src/*.svg.
 //
 //   node scripts/build-icons.mjs            write icons/codepoints.json (append only) and icons/dist/*
 //   node scripts/build-icons.mjs --check    write nothing; exit 1 if anything is out of date (CI)
@@ -155,8 +155,8 @@ try {
       ttf: {
         ts: 0,
         version: '1.0',
-        copyright: 'Deen icons. Phosphor Icons thin (MIT, Copyright (c) 2023 Phosphor Icons) plus original Deen glyphs.',
-        description: 'Deen hairline icon font',
+        copyright: 'Muslimn icons. Phosphor Icons thin (MIT, Copyright (c) 2023 Phosphor Icons) plus original Muslimn glyphs.',
+        description: 'Muslimn hairline icon font',
         url: 'https://github.com/phosphor-icons/core',
       },
     },
@@ -216,9 +216,9 @@ const dartLines = [
   '',
   "import 'package:flutter/widgets.dart' show IconData;",
   '',
-  "/// Deen's hairline icon set: Phosphor thin geometry on one 256-unit grid with an 8-unit stroke.",
+  "/// Muslimn's hairline icon set: Phosphor thin geometry on one 256-unit grid with an 8-unit stroke.",
   '///',
-  '/// Depend on `deen_design` (path: ../design); the package registers the font itself, so the app',
+  '/// Depend on `muslimn_design` (path: ../design); the package registers the font itself, so the app',
   '/// declares nothing. Every icon names the package, so `Icon(DeenIcons.qibla)` just works.',
   '///',
   '/// Icons marked "Mirrors" use `matchTextDirection`, so they flip by themselves in',
@@ -234,7 +234,7 @@ for (const [n, h] of byCodepoint) {
     `  static const IconData ${camel(n)} = IconData(`,
     `    0x${h},`,
     `    fontFamily: '${FONT}',`,
-    "    fontPackage: 'deen_design',",
+    "    fontPackage: 'muslimn_design',",
     `    matchTextDirection: ${rtl},`,
     '  );',
     '',

@@ -1,12 +1,12 @@
 // The macOS menu bar: the title it writes, the host that talks to the native item, the panel, and
 // the Mac section of Settings.
-import 'package:deen/src/features/settings/settings_screen.dart';
-import 'package:deen/src/menubar/anchor.dart';
-import 'package:deen/src/menubar/host.dart';
-import 'package:deen/src/menubar/login_item.dart';
-import 'package:deen/src/menubar/panel.dart';
-import 'package:deen/src/menubar/title.dart';
-import 'package:deen/src/ui/kit.dart';
+import 'package:muslimn/src/features/settings/settings_screen.dart';
+import 'package:muslimn/src/menubar/anchor.dart';
+import 'package:muslimn/src/menubar/host.dart';
+import 'package:muslimn/src/menubar/login_item.dart';
+import 'package:muslimn/src/menubar/panel.dart';
+import 'package:muslimn/src/menubar/title.dart';
+import 'package:muslimn/src/ui/kit.dart';
 import 'package:feeef_ui/feeef_ui.dart' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -286,7 +286,7 @@ void main() {
   });
 
   group('login item', () {
-    const channel = MethodChannel('deen/mac');
+    const channel = MethodChannel('muslimn/mac');
     late List<MethodCall> sent;
     late Object? Function(MethodCall call) answer;
 
@@ -381,7 +381,7 @@ void main() {
       await pumpApp(
         tester,
         s,
-        home: const DeenStack(label: 'Settings', root: SettingsScreen()),
+        home: const MuslimnStack(label: 'Settings', root: SettingsScreen()),
       );
       expect(find.text('Show in the menu bar'), findsNothing);
       await tester.pumpWidget(const SizedBox());
@@ -391,7 +391,7 @@ void main() {
       await pumpApp(
         tester,
         s,
-        home: const DeenStack(label: 'Settings', root: SettingsScreen()),
+        home: const MuslimnStack(label: 'Settings', root: SettingsScreen()),
       );
       expect(find.text('Show in the menu bar'), findsOneWidget);
       expect(find.text('Next prayer beside the icon'), findsOneWidget);
@@ -400,7 +400,7 @@ void main() {
     });
 
     group('open at login', () {
-      const channel = MethodChannel('deen/mac');
+      const channel = MethodChannel('muslimn/mac');
       late List<MethodCall> sent;
       late String state;
 
@@ -434,7 +434,7 @@ void main() {
         await pumpApp(
           tester,
           s,
-          home: const DeenStack(label: 'Settings', root: SettingsScreen()),
+          home: const MuslimnStack(label: 'Settings', root: SettingsScreen()),
         );
       }
 

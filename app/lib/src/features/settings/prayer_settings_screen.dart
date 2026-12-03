@@ -1,4 +1,4 @@
-import 'package:deen_design/deen_design.dart';
+import 'package:muslimn_design/muslimn_design.dart';
 import 'package:feeef_ui/feeef_ui.dart' as ui;
 import 'package:flutter/widgets.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -20,12 +20,12 @@ class PrayerSettingsScreen extends StatelessWidget {
     final settings = services.settings;
     final l10n = context.l10n;
     final c = context.colors;
-    final deen = context.deen;
+    final muslimn = context.muslimn;
 
     String angles(MethodInfo m) {
       final isha = m.ishaAngle != null
           ? context.degrees(m.ishaAngle!)
-          : deen.digits(l10n.ishaAfterMaghrib(m.ishaMinutesAfterMaghrib ?? 0));
+          : muslimn.digits(l10n.ishaAfterMaghrib(m.ishaMinutesAfterMaghrib ?? 0));
       return l10n.methodAngles(context.degrees(m.fajrAngle), isha);
     }
 
@@ -33,7 +33,7 @@ class PrayerSettingsScreen extends StatelessWidget {
       listenable: settings,
       builder: (context, _) {
         final place = settings.place;
-        return DeenPage(
+        return MuslimnPage(
           title: l10n.prayerSettingsTitle,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -134,7 +134,7 @@ class PrayerSettingsScreen extends StatelessWidget {
                         for (var d = -2; d <= 2; d++)
                           ui.SegmentOption<int>(
                             value: d,
-                            label: deen.digits(
+                            label: muslimn.digits(
                               d == 0
                                   ? '0'
                                   : '${d < 0 ? '\u2212' : '+'}${d.abs()}',

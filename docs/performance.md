@@ -2,7 +2,7 @@
 
 ## Startup
 
-What Deen adds before the first screen is `Bootstrap.run`: open the Rust core, install or open the base pack,
+What Muslimn adds before the first screen is `Bootstrap.run`: open the Rust core, install or open the base pack,
 load the city list and the settings. Measured by `app/test/startup_test.dart` against the real bridge and the
 real 114-surah pack, with the bridge built `--release`:
 
@@ -14,8 +14,8 @@ real 114-surah pack, with the bridge built `--release`:
 Reproduce:
 
 ```bash
-cargo build -p deen-bridge --release --features dev-key
-cd app && DEEN_BRIDGE_LIB=$PWD/../target/release/libdeen_bridge.dylib flutter test test/startup_test.dart
+cargo build -p muslimn-bridge --release --features dev-key
+cd app && MUSLIMN_BRIDGE_LIB=$PWD/../target/release/libmuslimn_bridge.dylib flutter test test/startup_test.dart
 ```
 
 The test also runs in the normal suite with the debug bridge and a loose bound (2 s), so a gross regression
@@ -30,7 +30,7 @@ and 1.7 s on a first launch after clearing the data. A debug build on an emulato
 build on a phone, and Choreographer logs skipped frames on it that a release build would not.
 
 The first launch used to show a blank frame while `Bootstrap.run` opened the core and installed the Quran
-pack. `DeenBoot` (`app/lib/src/app/boot.dart`) now draws a splash first, and the work starts after it.
+pack. `MuslimnBoot` (`app/lib/src/app/boot.dart`) now draws a splash first, and the work starts after it.
 
 Still to do: measure a release build on a real mid-range phone with `flutter run --profile --trace-startup`
 and record the numbers here.

@@ -1,6 +1,6 @@
 # Architecture
 
-Deen is a Rust core with thin UI shells. The core never touches the network, the clock, the disk or the
+Muslimn is a Rust core with thin UI shells. The core never touches the network, the clock, the disk or the
 operating system; shells and the pack crate do that and hand the core plain values.
 
 ```
@@ -9,7 +9,7 @@ operating system; shells and the pack crate do that and hand the core plain valu
               └───────────────┬─────────────────────────┬──────────────────────┬────────────┘
                               │                         │                      │
                     ┌─────────▼──────────┐    ┌─────────▼──────────┐           │
-                    │     deen-core      │    │     deen-pack      │◄──────────┘
+                    │     muslimn-core      │    │     muslimn-pack      │◄──────────┘
                     │ pure computation   │    │ SQLite + manifest  │   reads packs, search
                     │ prayer · qibla     │    │ ed25519 verify     │
                     │ calendar · WMM     │    │ atomic install     │
@@ -17,7 +17,7 @@ operating system; shells and the pack crate do that and hand the core plain valu
                     └────────────────────┘    └─────────▲──────────┘
                                                         │ build feature
                                               ┌─────────┴──────────┐      data/sources.json
-                                              │    deen-packer     │◄──── (license gate, hash pins)
+                                              │    muslimn-packer     │◄──── (license gate, hash pins)
                                               │ fetch · assemble · │      data/packs.json (recipe)
                                               │ check · sign       │
                                               └────────────────────┘
@@ -27,34 +27,34 @@ operating system; shells and the pack crate do that and hand the core plain valu
 
 | Crate | Responsibility | I/O | Notes |
 |---|---|---|---|
-| `deen-core` | Prayer times, qibla, calendar, magnetic declination, Arabic normalization | none | Compiles for wasm and mobile; `unsafe` is forbidden; deterministic. |
-| `deen-pack` | Pack format: schema, manifest, signature, reader, search, install; optional `build` feature to write packs | files, SQLite | Bundled SQLite with FTS5; the `build` feature is not compiled into apps. |
-| `deen-packer` | CLI that turns pinned raw datasets into signed packs | files, network (downloads only) | Enforces the license gate and the integrity checks. Never shipped in an app. |
-| `deen-bridge` | The C ABI for UI shells: one JSON request in, one JSON answer out | holds open packs and trusted keys | The only crate allowed `unsafe` (pointer handling in `ffi.rs`), so the rest stays `forbid(unsafe_code)`. Protocol in [bridge.md](bridge.md). |
+| `muslimn-core` | Prayer times, qibla, calendar, magnetic declination, Arabic normalization | none | Compiles for wasm and mobile; `unsafe` is forbidden; deterministic. |
+| `muslimn-pack` | Pack format: schema, manifest, signature, reader, search, install; optional `build` feature to write packs | files, SQLite | Bundled SQLite with FTS5; the `build` feature is not compiled into apps. |
+| `muslimn-packer` | CLI that turns pinned raw datasets into signed packs | files, network (downloads only) | Enforces the license gate and the integrity checks. Never shipped in an app. |
+| `muslimn-bridge` | The C ABI for UI shells: one JSON request in, one JSON answer out | holds open packs and trusted keys | The only crate allowed `unsafe` (pointer handling in `ffi.rs`), so the rest stays `forbid(unsafe_code)`. Protocol in [bridge.md](bridge.md). |
 
-Planned, not built: `deen-wasm`. (The reminder planner turned out to live in the app, which owns the platform's notification API: [notifications.md](notifications.md).) The split and its reasons
+Planned, not built: `muslimn-wasm`. (The reminder planner turned out to live in the app, which owns the platform's notification API: [notifications.md](notifications.md).) The split and its reasons
 are in [ADR 0001](adr/0001-crate-split.md).
 
 ## The app
 
 `app/` is a Flutter shell with no Material or Cupertino: `WidgetsApp` plus the Feeef UI kit (`feeef_ui`: glass
-containers, tab view, navigation stack, lists, sheets), with Deen's own type, thin icons and drawings on top
+containers, tab view, navigation stack, lists, sheets), with Muslimn's own type, thin icons and drawings on top
 (decisions in [ADR 0006](adr/0006-app-stack.md) and [ADR 0007](adr/0007-feeef-ui-kit.md)). Layers, top to bottom:
 
 | Layer | Where | Rule |
 |---|---|---|
 | Features | `lib/src/features/` | One folder per screen group (onboarding, quran, search, prayer, qibla, settings, places). Screens read `Services` and settings; they never touch the bridge. |
-| UI | `lib/src/ui/` | `DeenKit` (kit theme and strings, Deen type and numerals), `DeenStack` navigation, formatting, the emblem and marker drawings. Light and dark, ar/fr/en, RTL. |
+| UI | `lib/src/ui/` | `MuslimnKit` (kit theme and strings, Muslimn type and numerals), `MuslimnStack` navigation, formatting, the emblem and marker drawings. Light and dark, ar/fr/en, RTL. |
 | Data | `lib/src/data/` | Repositories over the bridge, places, settings. Plain Dart models. |
 | Engine | `lib/src/engine/` | The FFI call and its exception type. Nothing else imports `dart:ffi`. |
-| App | `lib/src/app/` | `Bootstrap` (trust keys, install or open the bundled pack, load settings), `Services`, `DeenApp`. |
+| App | `lib/src/app/` | `Bootstrap` (trust keys, install or open the bundled pack, load settings), `Services`, `MuslimnApp`. |
 
 First launch installs the base pack bundled in `assets/packs/` (verified like any download); later launches
 open the installed copy, and a newer bundled version replaces it. Everything works offline from then on.
 
 ## Determinism
 
-`deen-core` functions are pure: same inputs, same output, on every platform. Instants are `i64` Unix
+`muslimn-core` functions are pure: same inputs, same output, on every platform. Instants are `i64` Unix
 seconds in UTC. Floating-point results are produced by the same formulas as the reference implementation and
 compared to it to within one second (see `conformance/`). Rounding is a caller option, applied last.
 
@@ -86,9 +86,9 @@ Properties:
 
 `meta(key, value)`, `surah(id, name_ar, name_translit, name_meaning, place, revelation_order, ayah_count)`,
 `ayah(surah, number, ordinal, juz, hizb_quarter, page, sajdah, text, text_norm)` and the FTS5 table
-`ayah_fts` (`unicode61 remove_diacritics 2`). `application_id` is `0x4445454E` ("DEEN"), `user_version` is the
+`ayah_fts` (`unicode61 remove_diacritics 2`). `application_id` is `0x4445454E` ("MUSLIMN"), `user_version` is the
 schema version; the reader refuses versions it does not know. The definition is
-`core/deen-pack/src/schema.rs`.
+`core/muslimn-pack/src/schema.rs`.
 
 ### Search
 

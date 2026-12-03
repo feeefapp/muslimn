@@ -1,4 +1,4 @@
-# مسلمٌ app (Deen)
+# مسلمٌ app (Muslimn)
 
 The Flutter shell: Quran reader, search, prayer times, qibla, settings, ar/fr/en, light and dark, all offline.
 The logic lives in Rust (`../core`); the app reaches it through the JSON bridge ([docs/bridge.md](../docs/bridge.md)).
@@ -17,8 +17,8 @@ dependency_overrides:
 
 ```bash
 make -C .. app-pack          # builds the dev-signed Quran pack and copies it to assets/packs/ (needs data/raw)
-cd .. && cargo build -p deen-bridge --features dev-key && cd app
-flutter run -d macos         # the Xcode phase "Bundle Deen bridge" builds and embeds the Rust library
+cd .. && cargo build -p muslimn-bridge --features dev-key && cd app
+flutter run -d macos         # the Xcode phase "Bundle Muslimn bridge" builds and embeds the Rust library
 ```
 
 On Android and iOS the runner builds the Rust bridge itself, so there is no manual step (Rust toolchain with
@@ -27,8 +27,8 @@ the mobile targets, and on Android an NDK, are required):
 ```bash
 rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android   # Android
 rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios             # iOS
-flutter run -d <android-device>   # Gradle task BuildDeenBridge -> jniLibs/<abi>/libdeen_bridge.so
-flutter run -d <ios-device>       # CocoaPod DeenBridge (ios/deen_bridge) -> DeenBridge.framework
+flutter run -d <android-device>   # Gradle task BuildMuslimnBridge -> jniLibs/<abi>/libmuslimn_bridge.so
+flutter run -d <ios-device>       # CocoaPod MuslimnBridge (ios/muslimn_bridge) -> MuslimnBridge.framework
 ```
 
 Android needs JDK 17 or newer (Flutter finds Android Studio's). The CocoaPods step needs
@@ -36,30 +36,30 @@ Android needs JDK 17 or newer (Flutter finds Android Studio's). The CocoaPods st
 on this machine yet (no iOS platform installed).
 
 Debug builds trust the public development key, so they accept the dev-signed pack. Release builds do not:
-they need `--dart-define=DEEN_PACK_KEYS=<release public key>` and a pack signed with the matching key
+they need `--dart-define=MUSLIMN_PACK_KEYS=<release public key>` and a pack signed with the matching key
 ([releasing.md](../docs/releasing.md)).
 
 ## Test
 
 ```bash
 make -C .. app-test          # analyze + the whole suite
-cd .. && cargo build -p deen-bridge --features dev-key && cd app && flutter test test/data_test.dart   # one file
+cd .. && cargo build -p muslimn-bridge --features dev-key && cd app && flutter test test/data_test.dart   # one file
 ```
 
 The suite uses the real bridge, the real pack and the real city list. Only the clock and the Feeef account are
-faked. `test/screenshots/` renders every screen to `../docs/screenshots` (set `DEEN_SHOT_DIR` to write
+faked. `test/screenshots/` renders every screen to `../docs/screenshots` (set `MUSLIMN_SHOT_DIR` to write
 elsewhere), so the pictures in the docs always come from the code. They are rendered by the test harness,
 not captured from a device.
 
 ## Layout
 
 ```
-lib/main.dart            start: show the splash (DeenBoot), open the support directory, bootstrap, run the app
-lib/src/app/             Bootstrap (trust keys, pack install, settings), Services, DeenApp
+lib/main.dart            start: show the splash (MuslimnBoot), open the support directory, bootstrap, run the app
+lib/src/app/             Bootstrap (trust keys, pack install, settings), Services, MuslimnApp
 lib/src/engine/          the FFI call; the only place that imports dart:ffi
 lib/src/data/            repositories over the bridge, places, settings, models
 lib/src/menubar/         macOS menu bar: title, host (second engine), panel, sync
-lib/src/ui/              DeenKit (kit theme, blue primary + Deen type), DeenStack navigation, DeenPage/DeenGlow backdrop, the مٌ emblem, formatting, drawings
+lib/src/ui/              MuslimnKit (kit theme, blue primary + Muslimn type), MuslimnStack navigation, MuslimnPage/MuslimnGlow backdrop, the مٌ emblem, formatting, drawings
 lib/src/features/        onboarding, quran, search, prayer, qibla, settings, places
 lib/l10n/                ar, fr, en strings (gen-l10n)
 assets/places.json       GeoNames-derived city list (CC BY 4.0; credited in About)
@@ -72,7 +72,7 @@ test/                    unit and widget tests, plus test/screenshots
 
 - Every user-visible string goes in all three `.arb` files. Never type Quran or hadith text in code or tests:
   it comes from the pack.
-- Numbers, dates, angles and times go through `DeenFormat` (`context.degrees`, `context.clock`, `deen.digits`)
+- Numbers, dates, angles and times go through `MuslimnFormat` (`context.degrees`, `context.clock`, `muslimn.digits`)
   so numerals and bidi stay correct.
 - Look at the screenshot before you open a pull request: light and dark, Arabic and Latin.
 
@@ -85,8 +85,8 @@ gradient and writes the Android notification glyph; `dart run flutter_launcher_i
 ## Look
 
 The name is **مسلمٌ**; its mark is the letter **مٌ**, used for the app icon, the welcome emblem and the splash.
-Blue is the primary colour (`DeenKit.config`, `0xFF2F6BEA`): the kit tints every neutral toward it, in light and dark.
-Every page is a `DeenPage` (a kit `NavigationPage` with a soft blue wash behind the content, from `DeenGlow`).
+Blue is the primary colour (`MuslimnKit.config`, `0xFF2F6BEA`): the kit tints every neutral toward it, in light and dark.
+Every page is a `MuslimnPage` (a kit `NavigationPage` with a soft blue wash behind the content, from `MuslimnGlow`).
 Today starts with a bundled photograph that follows the prayer phase (`SkyBackdrop`, `SkyPhase.at`) and fades into
 the page from top to bottom; the date and place sit on it in white. The photos are credited in About and in
 [../docs/data-licenses.md](../docs/data-licenses.md).

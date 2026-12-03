@@ -11,7 +11,7 @@ body:
   - type: textarea
     id: wrong
     attributes:
-      label: What Deen shows
+      label: What Muslimn shows
     validations: { required: true }
   - type: textarea
     id: right

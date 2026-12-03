@@ -1,6 +1,6 @@
 // Level 1: first launch. Real app code, real bridge and base pack; renders PNGs into
 // docs/screenshots. Run: flutter test test/screenshots/level1_test.dart
-import 'package:deen/src/features/onboarding/onboarding.dart';
+import 'package:muslimn/src/features/onboarding/onboarding.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

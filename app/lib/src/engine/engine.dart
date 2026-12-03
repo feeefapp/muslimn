@@ -26,12 +26,12 @@ typedef _CallDart = Pointer<Utf8> Function(Pointer<Utf8>);
 typedef _FreeC = Void Function(Pointer<Utf8>);
 typedef _FreeDart = void Function(Pointer<Utf8>);
 
-/// Talks to `libdeen_bridge` through `dart:ffi`. Every call takes well under a millisecond, so
+/// Talks to `libmuslimn_bridge` through `dart:ffi`. Every call takes well under a millisecond, so
 /// they run synchronously on the calling isolate.
 class FfiEngine implements Engine {
   FfiEngine._(this._call, this._free);
 
-  /// Opens the bridge library. [path] overrides the search; otherwise the `DEEN_BRIDGE_LIB`
+  /// Opens the bridge library. [path] overrides the search; otherwise the `MUSLIMN_BRIDGE_LIB`
   /// environment variable, the app bundle, and finally a `target/` directory above the working
   /// directory (development and tests) are tried in that order.
   factory FfiEngine.open({String? path}) {
@@ -39,8 +39,8 @@ class FfiEngine implements Engine {
         ? DynamicLibrary.open(path ?? _locate())
         : _openMobile();
     return FfiEngine._(
-      library.lookupFunction<_CallC, _CallDart>('deen_call'),
-      library.lookupFunction<_FreeC, _FreeDart>('deen_free'),
+      library.lookupFunction<_CallC, _CallDart>('muslimn_call'),
+      library.lookupFunction<_FreeC, _FreeDart>('muslimn_free'),
     );
   }
 
@@ -49,19 +49,19 @@ class FfiEngine implements Engine {
 
   static bool get _isMobile => Platform.isIOS || Platform.isAndroid;
 
-  /// iOS: the `DeenBridge` framework the app embeds. Android: the `.so` Gradle packs per ABI.
+  /// iOS: the `MuslimnBridge` framework the app embeds. Android: the `.so` Gradle packs per ABI.
   static DynamicLibrary _openMobile() => DynamicLibrary.open(
-    Platform.isIOS ? 'DeenBridge.framework/DeenBridge' : 'libdeen_bridge.so',
+    Platform.isIOS ? 'MuslimnBridge.framework/MuslimnBridge' : 'libmuslimn_bridge.so',
   );
 
   static String get _fileName => Platform.isMacOS
-      ? 'libdeen_bridge.dylib'
+      ? 'libmuslimn_bridge.dylib'
       : Platform.isWindows
-      ? 'deen_bridge.dll'
-      : 'libdeen_bridge.so';
+      ? 'muslimn_bridge.dll'
+      : 'libmuslimn_bridge.so';
 
   static String _locate() {
-    final fromEnv = Platform.environment['DEEN_BRIDGE_LIB'];
+    final fromEnv = Platform.environment['MUSLIMN_BRIDGE_LIB'];
     if (fromEnv != null && fromEnv.isNotEmpty) return fromEnv;
 
     final candidates = <String>[];
@@ -84,7 +84,7 @@ class FfiEngine implements Engine {
     }
     throw StateError(
       'Cannot find $_fileName. Build it with '
-      '`cargo build -p deen-bridge --features dev-key` or set DEEN_BRIDGE_LIB.\n'
+      '`cargo build -p muslimn-bridge --features dev-key` or set MUSLIMN_BRIDGE_LIB.\n'
       'Looked in:\n  ${candidates.join('\n  ')}',
     );
   }

@@ -5,7 +5,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
-import 'package:deen/src/auth/feeef_auth.dart';
+import 'package:muslimn/src/auth/feeef_auth.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _FakeFeeef {
@@ -72,7 +72,7 @@ class _FakeFeeef {
         expect(url.queryParameters['code_challenge_method'], 'S256');
         expect(url.queryParameters['response_type'], 'code');
         issuedCode = 'code-${url.queryParameters['state']}';
-        final callback = Uri.parse('deen://auth').replace(
+        final callback = Uri.parse('muslimn://auth').replace(
           queryParameters: {
             if (error != null) 'error': error else 'code': issuedCode!,
             'state': stateOverride ?? url.queryParameters['state']!,
@@ -83,8 +83,8 @@ class _FakeFeeef {
 }
 
 PkceFeeefAuth _auth(_FakeFeeef fake, AuthBrowser browser) => PkceFeeefAuth(
-  clientId: 'deen',
-  redirectUri: Uri.parse('deen://auth'),
+  clientId: 'muslimn',
+  redirectUri: Uri.parse('muslimn://auth'),
   browser: browser,
   accountsUrl: fake.base.replaceFirst('/v1', ''),
   apiUrl: fake.base,
@@ -155,7 +155,7 @@ void main() {
   test('no client id means unavailable, so the button stays hidden', () {
     final auth = PkceFeeefAuth(
       clientId: '',
-      redirectUri: Uri.parse('deen://auth'),
+      redirectUri: Uri.parse('muslimn://auth'),
       browser: (_, _) async => null,
     );
     expect(auth.available, isFalse);

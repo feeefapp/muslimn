@@ -5,7 +5,7 @@ them off and says so. Everything is local: no server, no account, no push token.
 
 ## How it works
 
-A phone does not let an app run on a schedule, so Deen does not try. It hands the operating system a rolling
+A phone does not let an app run on a schedule, so Muslimn does not try. It hands the operating system a rolling
 window of **local notifications** and tops the window up whenever the app opens.
 
 | Piece | Where | What |
@@ -50,7 +50,7 @@ comes back the screen re-checks, the coordinator re-plans on resume, and the ala
 `openExactAlarmSettings()` are the two calls; the fake in the tests answers both.
 
 The manifest declares the notification, boot-completed and exact-alarm entries and the plugin's receivers
-(`app/android/app/src/main/AndroidManifest.xml`). The status-bar glyph is `ic_stat_deen`, drawn by
+(`app/android/app/src/main/AndroidManifest.xml`). The status-bar glyph is `ic_stat_muslimn`, drawn by
 `design/app-icon/make_app_icon.py`; `res/raw/keep.xml` stops release builds from shrinking it away.
 
 iOS needs no entitlement for local notifications; `AppDelegate.swift` sets the notification-center

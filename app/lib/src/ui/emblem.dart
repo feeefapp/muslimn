@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:deen_design/deen_design.dart';
+import 'package:muslimn_design/muslimn_design.dart';
 import 'package:flutter/widgets.dart';
 
 import 'theme.dart';
@@ -9,8 +9,8 @@ import 'theme.dart';
 /// compass rings the app grew from: two hairline circles, a ring of ticks and a soft glow of the
 /// primary colour. The letter is text in Deen Sans, the rings are drawn, so both follow the palette
 /// and stay sharp at any size.
-class DeenEmblem extends StatelessWidget {
-  const DeenEmblem({this.size = 220, super.key});
+class MuslimnEmblem extends StatelessWidget {
+  const MuslimnEmblem({this.size = 220, super.key});
 
   final double size;
 
@@ -37,8 +37,8 @@ class DeenEmblem extends StatelessWidget {
             mark,
             textDirection: TextDirection.rtl,
             style: TextStyle(
-              fontFamily: DeenFonts.ui,
-              package: DeenFonts.package,
+              fontFamily: MuslimnFonts.ui,
+              package: MuslimnFonts.package,
               fontWeight: FontWeight.w500,
               fontSize: size * 0.5,
               height: 1,

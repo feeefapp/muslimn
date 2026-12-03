@@ -1,15 +1,15 @@
-import 'package:deen_design/deen_design.dart';
+import 'package:muslimn_design/muslimn_design.dart';
 import 'package:feeef_ui/feeef_ui.dart' as ui;
 import 'package:flutter/widgets.dart';
 
 /// The two scripts' type rules differ (see `design/tokens.json`), so the theme keys them by
 /// language instead of inheriting Latin values for Arabic.
-enum DeenLang {
+enum MuslimnLang {
   ar,
   fr,
   en;
 
-  static DeenLang of(Locale locale) => switch (locale.languageCode) {
+  static MuslimnLang of(Locale locale) => switch (locale.languageCode) {
     'ar' => ar,
     'fr' => fr,
     _ => en,
@@ -18,12 +18,12 @@ enum DeenLang {
   bool get isArabic => this == ar;
 }
 
-/// Colour roles Deen's screens read, taken from the feeef_ui kit's tokens so the app and the kit
+/// Colour roles Muslimn's screens read, taken from the feeef_ui kit's tokens so the app and the kit
 /// can never disagree. The kit tints its neutrals toward the primary, so green runs through light
 /// and dark.
 @immutable
-class DeenColors {
-  const DeenColors(this._tokens, this.brightness);
+class MuslimnColors {
+  const MuslimnColors(this._tokens, this.brightness);
 
   final ui.ColorTokens _tokens;
   final Brightness brightness;
@@ -45,7 +45,7 @@ class DeenColors {
 
   @override
   bool operator ==(Object other) =>
-      other is DeenColors &&
+      other is MuslimnColors &&
       other.brightness == brightness &&
       other._tokens.ink == _tokens.ink &&
       other._tokens.primary == _tokens.primary &&
@@ -58,8 +58,8 @@ class DeenColors {
 /// Text roles from the token scale. One weight per role: 200 for display, 300 for reading,
 /// 500 for labels. Arabic gets its own, taller sizes and line heights.
 @immutable
-class DeenType {
-  DeenType._(this.lang, Color ink, Color muted)
+class MuslimnType {
+  MuslimnType._(this.lang, Color ink, Color muted)
     : display = _style(lang, 44, 1.4, 40, 1.15, FontWeight.w200, ink),
       headline = _style(lang, 30, 1.45, 28, 1.2, FontWeight.w200, ink),
       title = _style(lang, 22, 1.5, 20, 1.3, FontWeight.w300, ink),
@@ -68,10 +68,10 @@ class DeenType {
       label = _style(lang, 14, 1.5, 13, 1.3, FontWeight.w500, ink),
       caption = _style(lang, 13, 1.6, 12, 1.4, FontWeight.w300, muted);
 
-  factory DeenType.forLang(DeenLang lang, DeenColors colors) =>
-      DeenType._(lang, colors.ink, colors.muted);
+  factory MuslimnType.forLang(MuslimnLang lang, MuslimnColors colors) =>
+      MuslimnType._(lang, colors.ink, colors.muted);
 
-  final DeenLang lang;
+  final MuslimnLang lang;
   final TextStyle display;
   final TextStyle headline;
   final TextStyle title;
@@ -81,7 +81,7 @@ class DeenType {
   final TextStyle caption;
 
   static TextStyle _style(
-    DeenLang lang,
+    MuslimnLang lang,
     double arSize,
     double arHeight,
     double latinSize,
@@ -91,8 +91,8 @@ class DeenType {
   ) {
     final arabic = lang.isArabic;
     return TextStyle(
-      fontFamily: DeenFonts.ui,
-      package: DeenFonts.package,
+      fontFamily: MuslimnFonts.ui,
+      package: MuslimnFonts.package,
       fontWeight: weight,
       fontSize: arabic ? arSize : latinSize,
       height: arabic ? arHeight : latinHeight,
@@ -109,8 +109,8 @@ class DeenType {
     const heights = [2.0, 2.1, 2.2, 2.3];
     final i = step.clamp(0, 3);
     return TextStyle(
-      fontFamily: DeenFonts.quran,
-      package: DeenFonts.package,
+      fontFamily: MuslimnFonts.quran,
+      package: MuslimnFonts.package,
       fontWeight: FontWeight.w400,
       fontSize: sizes[i],
       height: heights[i],
@@ -121,21 +121,21 @@ class DeenType {
   }
 }
 
-/// Everything a widget needs to look like Deen: palette, type, language and numerals.
+/// Everything a widget needs to look like Muslimn: palette, type, language and numerals.
 @immutable
-class DeenThemeData {
-  DeenThemeData({
+class MuslimnThemeData {
+  MuslimnThemeData({
     required this.colors,
     required this.lang,
     required this.arabicIndicDigits,
-  }) : type = DeenType.forLang(lang, colors);
+  }) : type = MuslimnType.forLang(lang, colors);
 
-  final DeenColors colors;
-  final DeenLang lang;
+  final MuslimnColors colors;
+  final MuslimnLang lang;
 
   /// Whether digits render as Arabic-Indic (٠-٩). Applies to Arabic only.
   final bool arabicIndicDigits;
-  final DeenType type;
+  final MuslimnType type;
 
   /// Localizes the digits of [text] if the numeral setting asks for it.
   String digits(String text) =>
@@ -145,7 +145,7 @@ class DeenThemeData {
 
   @override
   bool operator ==(Object other) =>
-      other is DeenThemeData &&
+      other is MuslimnThemeData &&
       other.colors == colors &&
       other.lang == lang &&
       other.arabicIndicDigits == arabicIndicDigits;
@@ -154,25 +154,25 @@ class DeenThemeData {
   int get hashCode => Object.hash(colors, lang, arabicIndicDigits);
 }
 
-class DeenTheme extends InheritedWidget {
-  const DeenTheme({required this.data, required super.child, super.key});
+class MuslimnTheme extends InheritedWidget {
+  const MuslimnTheme({required this.data, required super.child, super.key});
 
-  final DeenThemeData data;
+  final MuslimnThemeData data;
 
-  static DeenThemeData of(BuildContext context) {
-    final theme = context.dependOnInheritedWidgetOfExactType<DeenTheme>();
-    assert(theme != null, 'No DeenTheme above this context');
+  static MuslimnThemeData of(BuildContext context) {
+    final theme = context.dependOnInheritedWidgetOfExactType<MuslimnTheme>();
+    assert(theme != null, 'No MuslimnTheme above this context');
     return theme!.data;
   }
 
   @override
-  bool updateShouldNotify(DeenTheme old) => data != old.data;
+  bool updateShouldNotify(MuslimnTheme old) => data != old.data;
 }
 
-extension DeenContext on BuildContext {
-  DeenThemeData get deen => DeenTheme.of(this);
-  DeenColors get colors => DeenTheme.of(this).colors;
-  DeenType get type => DeenTheme.of(this).type;
+extension MuslimnContext on BuildContext {
+  MuslimnThemeData get muslimn => MuslimnTheme.of(this);
+  MuslimnColors get colors => MuslimnTheme.of(this).colors;
+  MuslimnType get type => MuslimnTheme.of(this).type;
 }
 
 /// The shell's one spacing unit and shared radii. Gaps between window, bar, panel and sidebar

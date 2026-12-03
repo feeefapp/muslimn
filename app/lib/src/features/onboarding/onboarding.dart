@@ -1,4 +1,4 @@
-import 'package:deen_design/deen_design.dart';
+import 'package:muslimn_design/muslimn_design.dart';
 import 'package:feeef_ui/feeef_ui.dart' as ui;
 import 'package:flutter/widgets.dart';
 
@@ -111,7 +111,7 @@ class _StepCount extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final label = context.deen.digits(context.l10n.stepOf(position, total));
+    final label = context.muslimn.digits(context.l10n.stepOf(position, total));
     return ui.ToolbarGroup(
       label: label,
       children: [
@@ -195,7 +195,7 @@ class _Welcome extends StatelessWidget {
       236.0,
     );
 
-    return DeenPage(
+    return MuslimnPage(
       title: l10n.appName,
       titleDisplay: ui.TitleDisplay.inline,
       hideBar: true,
@@ -233,7 +233,7 @@ class _Welcome extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  DeenEmblem(size: emblem),
+                  MuslimnEmblem(size: emblem),
                   const SizedBox(height: 18),
                   Text(
                     l10n.appName,
@@ -283,7 +283,7 @@ class _PlaceStep extends StatelessWidget {
     final l10n = context.l10n;
     final settings = context.services.settings;
 
-    return DeenPage(
+    return MuslimnPage(
       title: l10n.obPlaceTitle,
       titleDisplay: ui.TitleDisplay.large,
       subtitle: Text(l10n.obPlaceBody),
@@ -323,7 +323,7 @@ class _AccountStep extends StatelessWidget {
     final c = context.colors;
     final profile = context.services.settings.profile;
 
-    return DeenPage(
+    return MuslimnPage(
       title: l10n.obSignInTitle,
       titleDisplay: ui.TitleDisplay.large,
       subtitle: Text(l10n.obSignInBody),
@@ -395,7 +395,7 @@ class _Ready extends StatelessWidget {
     final type = context.type;
     final c = context.colors;
 
-    return DeenPage(
+    return MuslimnPage(
       title: l10n.obReadyTitle,
       titleDisplay: ui.TitleDisplay.large,
       subtitle: Text(l10n.obReadyBody),
@@ -407,7 +407,7 @@ class _Ready extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           spacing: 22,
           children: [
-            const DeenEmblem(size: 180),
+            const MuslimnEmblem(size: 180),
             Row(
               mainAxisSize: MainAxisSize.min,
               spacing: 8,

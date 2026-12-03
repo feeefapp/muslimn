@@ -1,6 +1,6 @@
-# Deen design foundation
+# Muslimn design foundation
 
-Fonts and icons for Deen. The layout comes from the Feeef UI kit; the two things that are Deen's own are the
+Fonts and icons for Muslimn. The layout comes from the Feeef UI kit; the two things that are Muslimn's own are the
 **hairline icon set** and the **thin type**. Arabic (right to left) is the primary script, then French and English.
 
 Open [`specimen.html`](specimen.html) (it needs no server and fetches nothing: the icon grid and tokens are embedded) to see everything rendered: all icons at
@@ -70,13 +70,13 @@ X stand), `sunrise`, `sunset` (Phosphor has only `sun-horizon`).
 <i class="di di-play di-keep"></i>       <!-- di-keep cancels the flip, di-flip forces it -->
 ```
 
-**Flutter.** Depend on the package (`deen_design: {path: ../design}`); it registers the fonts, so the
+**Flutter.** Depend on the package (`muslimn_design: {path: ../design}`); it registers the fonts, so the
 app declares nothing. Icons carry their package, text styles name it once.
 
 ```dart
-import 'package:deen_design/deen_design.dart';
+import 'package:muslimn_design/muslimn_design.dart';
 Icon(DeenIcons.qibla, size: 24);   // arrows, carets, play, skip flip in RTL (matchTextDirection)
-Text('...', style: TextStyle(fontFamily: DeenFonts.ui, package: DeenFonts.package, fontWeight: FontWeight.w300, fontSize: 17, height: 1.75));
+Text('...', style: TextStyle(fontFamily: MuslimnFonts.ui, package: MuslimnFonts.package, fontWeight: FontWeight.w300, fontSize: 17, height: 1.75));
 ```
 
 Take sizes and line heights from [`tokens.json`](tokens.json), not from memory. Quran text: `AmiriQuran` 400 only, line
@@ -114,7 +114,7 @@ to `icons/icons.json` (add `"rtl": "mirror"` if it points left or right), then r
    with transforms. Keep stroke centrelines at least 20 units apart so neighbouring strokes stay separate at
    24px; a filled dot is a circle of radius 8 with `fill="currentColor" stroke="none"`.
 2. `scripts/outline-icons.sh my-name` writes `icons/src/my-name.svg` (Skia strokes, unions, writes one filled path).
-3. Add `"my-name": { "source": "deen", "group": "ui", "keywords": [...] }` to `icons/icons.json`.
+3. Add `"my-name": { "source": "muslimn", "group": "ui", "keywords": [...] }` to `icons/icons.json`.
 4. `scripts/build-icons.sh` then `scripts/build-specimen.sh`. Open the specimen and look at it at 16, 24 and 32 and
    in RTL before committing `draw/`, `src/`, `dist/`, `codepoints.json`, `icons.json`, `specimen.html`.
 
@@ -175,7 +175,7 @@ verified against the sha256 pins whenever it is rebuilt.
 ## Licenses
 
 Phosphor glyphs: MIT. Amiri Quran: OFL 1.1. Deen Sans (from IBM Plex Sans Arabic): OFL 1.1, renamed because of the
-Reserved Font Name. Deen's own glyphs, scripts and tokens follow the repository license. Details, versions and
+Reserved Font Name. Muslimn's own glyphs, scripts and tokens follow the repository license. Details, versions and
 hashes: [`THIRD_PARTY.md`](THIRD_PARTY.md), [`fonts/SOURCES.md`](fonts/SOURCES.md).
 
 ## App icon

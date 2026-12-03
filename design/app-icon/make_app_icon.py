@@ -5,7 +5,7 @@
 
 Writes icon.png (full-bleed, for iOS and macOS), background.png, foreground.png and monochrome.png
 (Android adaptive layers; the glyph stays inside the 66 dp safe zone of the 108 dp canvas), and the
-Android notification glyph (`ic_stat_deen`, white on transparent, five densities) and the macOS
+Android notification glyph (`ic_stat_muslimn`, white on transparent, five densities) and the macOS
 menu bar glyph (`MenuBarIcon`, a black template image the system tints) straight into the app. `flutter_launcher_icons` turns the layers into every platform size
 (`cd app && dart run flutter_launcher_icons`).
 
@@ -95,7 +95,7 @@ def write_status_icons():
     for folder, px in (("mdpi", 24), ("hdpi", 36), ("xhdpi", 48), ("xxhdpi", 72), ("xxxhdpi", 96)):
         out = res / f"drawable-{folder}"
         out.mkdir(parents=True, exist_ok=True)
-        base.resize((px, px), Image.LANCZOS).save(out / "ic_stat_deen.png", optimize=True)
+        base.resize((px, px), Image.LANCZOS).save(out / "ic_stat_muslimn.png", optimize=True)
 
 
 def write_menu_bar_icon():

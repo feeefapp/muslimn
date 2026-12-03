@@ -18,7 +18,7 @@ class MenuBarHost {
   MenuBarHost({required this.services, MethodChannel? channel})
     : _channel = channel ?? const MethodChannel(channelName);
 
-  static const channelName = 'deen/menubar';
+  static const channelName = 'muslimn/menubar';
 
   final Services services;
   final MethodChannel _channel;

@@ -14,7 +14,7 @@ typedef AuthBrowser = Future<Uri?> Function(
   String callbackScheme,
 );
 
-/// "Sign in with Feeef", optional. Nothing in Deen needs it: it only greets the user by name and
+/// "Sign in with Feeef", optional. Nothing in Muslimn needs it: it only greets the user by name and
 /// is the hook for features that need an account later (sync, AI through Feeef Cloud).
 abstract interface class FeeefAuth {
   /// Whether this build knows a Feeef OAuth client. Builds without one hide the button.
@@ -125,7 +125,7 @@ class PkceFeeefAuth implements FeeefAuth {
 
     final auth = await _get('$apiUrl/users/auth', access);
     final user = auth['user'] as Map<String, dynamic>? ?? auth;
-    // Only the profile is kept. The access token is not stored: Deen needs the account to say
+    // Only the profile is kept. The access token is not stored: Muslimn needs the account to say
     // hello, not to call the API later.
     return Profile.fromJson(user);
   }

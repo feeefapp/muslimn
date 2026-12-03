@@ -10,17 +10,17 @@ import 'services.dart';
 /// The first thing on screen. Opening the core and installing the Quran pack takes a moment on the
 /// first launch, so a quiet splash is drawn at once and the app takes its place when the services
 /// are ready. A failure to start is shown, not left as a blank window.
-class DeenBoot extends StatefulWidget {
-  const DeenBoot({required this.start, super.key});
+class MuslimnBoot extends StatefulWidget {
+  const MuslimnBoot({required this.start, super.key});
 
   /// Builds the services; usually `Bootstrap.run`.
   final Future<Services> Function() start;
 
   @override
-  State<DeenBoot> createState() => _DeenBootState();
+  State<MuslimnBoot> createState() => _MuslimnBootState();
 }
 
-class _DeenBootState extends State<DeenBoot> {
+class _MuslimnBootState extends State<MuslimnBoot> {
   Services? _services;
   Object? _error;
 
@@ -40,7 +40,7 @@ class _DeenBootState extends State<DeenBoot> {
   @override
   Widget build(BuildContext context) {
     final services = _services;
-    if (services != null) return DeenApp(services: services);
+    if (services != null) return MuslimnApp(services: services);
     return _Splash(error: _error);
   }
 }
@@ -61,14 +61,14 @@ class _Splash extends StatelessWidget {
         orElse: () => const Locale('en'),
       ),
     );
-    final language = DeenLang.of(locale);
+    final language = MuslimnLang.of(locale);
     return MediaQuery.fromView(
       view: View.of(context),
       child: Directionality(
         textDirection: language.isArabic
             ? TextDirection.rtl
             : TextDirection.ltr,
-        child: DeenKit(
+        child: MuslimnKit(
           brightness: dispatcher.platformBrightness,
           language: language,
           arabicIndicDigits: false,
@@ -83,7 +83,7 @@ class _Splash extends StatelessWidget {
                   children: [
                     const Align(
                       alignment: Alignment.topCenter,
-                      child: DeenGlow(height: 560),
+                      child: MuslimnGlow(height: 560),
                     ),
                     Center(
                       child: Padding(
@@ -92,7 +92,7 @@ class _Splash extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           spacing: 12,
                           children: [
-                            const DeenEmblem(size: 168),
+                            const MuslimnEmblem(size: 168),
                             const SizedBox(height: 8),
                             Text(
                               l10n.appName,

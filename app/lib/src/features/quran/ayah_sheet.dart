@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:deen_design/deen_design.dart';
+import 'package:muslimn_design/muslimn_design.dart';
 import 'package:feeef_ui/feeef_ui.dart' as ui;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -13,8 +13,8 @@ import '../../ui/theme.dart';
 /// "Al-Baqarah 2:255": the surah's name in the app language, then surah and ayah numbers.
 String ayahReference(BuildContext context, Ayah ayah) {
   final surah = context.services.quran.surah(ayah.surah);
-  final deen = context.deen;
-  return '${context.surahName(surah)} ${deen.number(ayah.surah)}:${deen.number(ayah.number)}';
+  final muslimn = context.muslimn;
+  return '${context.surahName(surah)} ${muslimn.number(ayah.surah)}:${muslimn.number(ayah.number)}';
 }
 
 /// Shows an ayah's actions: copy, copy with reference, bookmark, and where it sits in the Quran.
@@ -59,7 +59,7 @@ class AyahSheet extends StatelessWidget {
           Padding(
             padding: inset,
             child: Text(
-              context.deen.digits(l10n.ayahPosition(ayah.juz, ayah.page)),
+              context.muslimn.digits(l10n.ayahPosition(ayah.juz, ayah.page)),
               style: type.caption,
             ),
           ),

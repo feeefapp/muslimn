@@ -17,7 +17,7 @@ class MenuBarApp extends StatelessWidget {
       // A new key each time the popover opens rebuilds the panel at the current minute.
       builder: (context, opened, _) => KeyedSubtree(
         key: ValueKey(opened),
-        child: DeenApp(
+        child: MuslimnApp(
           services: host.services,
           transparent: true,
           home: ValueListenableBuilder<double?>(

@@ -6,7 +6,7 @@
 
 ## Context
 
-Deen must work 100% offline and ask nothing of its users. The project owner also runs the Feeef platform
+Muslimn must work 100% offline and ask nothing of its users. The project owner also runs the Feeef platform
 and wants Feeef users to be able to sign in on first launch (and later sync bookmarks and progress). Content
 is downloaded, so the app is online at least sometimes.
 

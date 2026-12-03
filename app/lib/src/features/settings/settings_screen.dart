@@ -1,4 +1,4 @@
-import 'package:deen_design/deen_design.dart';
+import 'package:muslimn_design/muslimn_design.dart';
 import 'package:feeef_ui/feeef_ui.dart' as ui;
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, TargetPlatform;
@@ -109,7 +109,7 @@ class _SettingsScreenState extends State<SettingsScreen>
       builder: (context, _) {
         final profile = settings.profile;
         final language = settings.language;
-        return DeenPage(
+        return MuslimnPage(
           title: l10n.settingsTitle,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

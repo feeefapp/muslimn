@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:deen/src/app/app_info.dart';
+import 'package:muslimn/src/app/app_info.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

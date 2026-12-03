@@ -36,7 +36,7 @@
   },
   "icons": {
     "sunrise": {
-      "source": "deen",
+      "source": "muslimn",
       "group": "time",
       "keywords": [
         "sunrise",
@@ -45,7 +45,7 @@
       ]
     },
     "sunset": {
-      "source": "deen",
+      "source": "muslimn",
       "group": "time",
       "keywords": [
         "maghrib",
@@ -132,7 +132,7 @@
       ]
     },
     "qibla": {
-      "source": "deen",
+      "source": "muslimn",
       "group": "islamic",
       "keywords": [
         "compass",
@@ -142,7 +142,7 @@
       ]
     },
     "kaaba": {
-      "source": "deen",
+      "source": "muslimn",
       "group": "islamic",
       "keywords": [
         "makkah",
@@ -151,7 +151,7 @@
       ]
     },
     "mosque": {
-      "source": "deen",
+      "source": "muslimn",
       "group": "islamic",
       "keywords": [
         "masjid",
@@ -162,7 +162,7 @@
       ]
     },
     "rub-el-hizb": {
-      "source": "deen",
+      "source": "muslimn",
       "group": "islamic",
       "keywords": [
         "hizb",
@@ -172,7 +172,7 @@
       ]
     },
     "prayer-rug": {
-      "source": "deen",
+      "source": "muslimn",
       "group": "islamic",
       "keywords": [
         "sajjada",
@@ -181,7 +181,7 @@
       ]
     },
     "tasbih": {
-      "source": "deen",
+      "source": "muslimn",
       "group": "islamic",
       "keywords": [
         "dhikr",
@@ -191,7 +191,7 @@
       ]
     },
     "rehal": {
-      "source": "deen",
+      "source": "muslimn",
       "group": "islamic",
       "keywords": [
         "mushaf",

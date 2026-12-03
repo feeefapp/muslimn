@@ -1,4 +1,4 @@
-import 'package:deen_design/deen_design.dart';
+import 'package:muslimn_design/muslimn_design.dart';
 import 'package:feeef_ui/feeef_ui.dart' as ui;
 import 'package:flutter/widgets.dart';
 
@@ -64,13 +64,13 @@ class _RemindersScreenState extends State<RemindersScreen>
     final services = context.services;
     final settings = services.settings;
     final l10n = context.l10n;
-    final deen = context.deen;
+    final muslimn = context.muslimn;
 
     return ListenableBuilder(
       listenable: settings,
       builder: (context, _) {
         final on = settings.remindersOn;
-        return DeenPage(
+        return MuslimnPage(
           title: l10n.remindersTitle,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -144,7 +144,7 @@ class _RemindersScreenState extends State<RemindersScreen>
                         title: Text(
                           minutes == 0
                               ? l10n.reminderAtTime
-                              : deen.digits(
+                              : muslimn.digits(
                                   l10n.reminderMinutesBefore(minutes),
                                 ),
                         ),

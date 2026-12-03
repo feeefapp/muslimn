@@ -13,7 +13,7 @@ class MainFlutterWindow: NSWindow {
     // The window tells the menu bar item when a setting changed (`MenuBarSync` in Dart), and
     // turns "Open at login" on and off (`LoginItem` in Dart).
     let mac = FlutterMethodChannel(
-      name: "deen/mac", binaryMessenger: flutterViewController.engine.binaryMessenger)
+      name: "muslimn/mac", binaryMessenger: flutterViewController.engine.binaryMessenger)
     mac.setMethodCallHandler { call, result in
       switch call.method {
       case "settingsChanged":

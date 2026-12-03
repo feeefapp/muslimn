@@ -33,11 +33,11 @@ enum LoginItem {
 
   /// Whether the system opened the app because the person logged in (and not because they clicked
   /// it). Only valid while the launch Apple event is being handled, so ask from the launch
-  /// callbacks. Debug builds also say yes when `DEEN_LOGIN_LAUNCH=1`, to try the hidden start
+  /// callbacks. Debug builds also say yes when `MUSLIMN_LOGIN_LAUNCH=1`, to try the hidden start
   /// without logging out.
   static var launchedAtLogin: Bool {
     #if DEBUG
-      if ProcessInfo.processInfo.environment["DEEN_LOGIN_LAUNCH"] == "1" { return true }
+      if ProcessInfo.processInfo.environment["MUSLIMN_LOGIN_LAUNCH"] == "1" { return true }
     #endif
     guard let event = NSAppleEventManager.shared().currentAppleEvent,
       event.eventID == AEEventID(kAEOpenApplication),

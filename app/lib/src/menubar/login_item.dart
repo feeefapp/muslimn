@@ -25,10 +25,10 @@ enum LoginItemState {
   };
 }
 
-/// The macOS login item (`LoginItem.swift`), over the window's `deen/mac` channel. The system keeps
+/// The macOS login item (`LoginItem.swift`), over the window's `muslimn/mac` channel. The system keeps
 /// the list, so this reads it each time instead of remembering a value.
 class LoginItem {
-  const LoginItem({this.channel = const MethodChannel('deen/mac')});
+  const LoginItem({this.channel = const MethodChannel('muslimn/mac')});
 
   final MethodChannel channel;
 

@@ -50,7 +50,7 @@ icon (on), hide the Dock icon (off; only while the menu bar item is on, so there
 
 The system `NSPopover` draws its own grey arrow, which clashed with the photo, so the panel is not a popover.
 It is a borderless `NSPanel` with a clear background (`FlutterViewController.backgroundColor = .clear`,
-`DeenApp(transparent: true)`), and Flutter draws the whole shape: `lib/src/menubar/anchor.dart` clips the
+`MuslimnApp(transparent: true)`), and Flutter draws the whole shape: `lib/src/menubar/anchor.dart` clips the
 panel to a rounded rectangle with an arrow on its top edge, and strokes a hairline round it. The native side
 places the window under the icon (kept inside the screen, 8 pt from its edges) and sends the icon's x position
 with `opened {anchorX}`, so the arrow still points at the icon when the window is pushed away from the edge.
@@ -61,7 +61,7 @@ activate the app (`.nonactivatingPanel`), so the app you were using stays frontm
 
 `LoginItem.swift` wraps `SMAppService.mainApp` (macOS 13 and later; the row is hidden before that), so the app
 shows up in System Settings, General, Login Items, and turning the switch off removes the entry. The window
-channel `deen/mac` carries `loginItem` (state), `setLoginItem` and `openLoginItems`; Dart's `LoginItem`
+channel `muslimn/mac` carries `loginItem` (state), `setLoginItem` and `openLoginItems`; Dart's `LoginItem`
 (`lib/src/menubar/login_item.dart`) is the other end. States: `on`, `off`, `approval` (registered, but macOS
 waits for the person to allow it; Settings then says so and links to Login Items) and `unavailable`. The
 system owns the answer, so Settings reads it each time it opens and when the window comes back to the front.
@@ -73,14 +73,14 @@ is read natively (`flutter.menuBar` in `UserDefaults`), because the window exist
 
 ## Debugging
 
-`DEEN_MENUBAR_OPEN=1 build/macos/Build/Products/Debug/deen.app/Contents/MacOS/deen` (debug builds only) opens
+`MUSLIMN_MENUBAR_OPEN=1 build/macos/Build/Products/Debug/muslimn.app/Contents/MacOS/muslimn` (debug builds only) opens
 the panel six seconds after launch, so it can be captured by window id (`screencapture -l <id>`).
-`DEEN_LOGIN_LAUNCH=1` makes the app behave as if the system had opened it at login (hidden window).
+`MUSLIMN_LOGIN_LAUNCH=1` makes the app behave as if the system had opened it at login (hidden window).
 
 ## Not done
 
 - A real logout and login: registering, reading the state across restarts and unregistering were run against
-  the system on a Mac, and the hidden start was run with `DEEN_LOGIN_LAUNCH=1`, but whether macOS really sends
+  the system on a Mac, and the hidden start was run with `MUSLIMN_LOGIN_LAUNCH=1`, but whether macOS really sends
   `keyAELaunchedAsLogInItem` for `SMAppService` launches was not seen. If it does not, the window opens at
   login (nothing breaks). A debug build in a build folder is also not what the person gets from `/Applications`.
 - Switching the place from the panel; it is chosen in the app.

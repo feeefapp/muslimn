@@ -1,6 +1,6 @@
 // Level 3: search over the real Quran text, with highlighted matches.
 // Run: flutter test test/screenshots/level3_test.dart
-import 'package:deen/src/features/search/search_screen.dart';
+import 'package:muslimn/src/features/search/search_screen.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

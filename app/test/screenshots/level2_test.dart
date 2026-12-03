@@ -1,9 +1,9 @@
 // Level 2: the Quran, read from the real base pack through the Rust core.
 // Run: flutter test test/screenshots/level2_test.dart
-import 'package:deen/src/features/quran/ayah_sheet.dart';
-import 'package:deen/src/ui/marker.dart';
-import 'package:deen/src/features/quran/reader_screen.dart';
-import 'package:deen/src/features/shell/shell.dart';
+import 'package:muslimn/src/features/quran/ayah_sheet.dart';
+import 'package:muslimn/src/ui/marker.dart';
+import 'package:muslimn/src/features/quran/reader_screen.dart';
+import 'package:muslimn/src/features/shell/shell.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -48,7 +48,7 @@ void main() {
     await scene(
       tester,
       name: '05-quran-list-ar-light',
-      home: const DeenShell(initialTab: 1),
+      home: const MuslimnShell(initialTab: 1),
       extra: {'lastRead': '2:255'},
     );
   });
@@ -58,7 +58,7 @@ void main() {
       name: '05-quran-list-en-dark',
       language: 'en',
       dark: true,
-      home: const DeenShell(initialTab: 1),
+      home: const MuslimnShell(initialTab: 1),
       extra: {'lastRead': '18:10'},
     );
   });
@@ -67,7 +67,7 @@ void main() {
       tester,
       name: '05-quran-juz-en-light',
       language: 'en',
-      home: const DeenShell(initialTab: 1),
+      home: const MuslimnShell(initialTab: 1),
       after: () async {
         await tester.tap(find.text('Juz').first);
         await settle(tester);

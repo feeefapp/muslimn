@@ -21,7 +21,7 @@ class StarNumber extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final theme = context.deen;
+    final theme = context.muslimn;
     final text = theme.number(number);
     return SizedBox.square(
       dimension: size,
@@ -68,7 +68,7 @@ class AyahMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final theme = context.deen;
+    final theme = context.muslimn;
     final d = fontSize * 1.18;
     final text = theme.number(number);
     return Padding(

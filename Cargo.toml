@@ -1,22 +1,22 @@
-# Deen Rust workspace. Every dependency version is declared once here;
+# Muslimn Rust workspace. Every dependency version is declared once here;
 # members use `dep.workspace = true`. See docs/adr/0002-library-choices.md.
 
 [workspace]
 resolver = "3"
-members = ["core/deen-core", "core/deen-pack", "core/deen-bridge", "mcp/deen-mcp", "packer"]
+members = ["core/muslimn-core", "core/muslimn-pack", "core/muslimn-bridge", "mcp/muslimn-mcp", "packer"]
 
 [workspace.package]
 edition = "2024"
 rust-version = "1.99"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/feeefapp/muslimn"
-authors = ["The Deen contributors"]
+authors = ["The Muslimn contributors"]
 publish = false
 
 [workspace.dependencies]
 # Internal crates
-deen-core = { path = "core/deen-core" }
-deen-pack = { path = "core/deen-pack" }
+muslimn-core = { path = "core/muslimn-core" }
+muslimn-pack = { path = "core/muslimn-pack" }
 
 # Data and serialization
 serde = { version = "1", features = ["derive"] }

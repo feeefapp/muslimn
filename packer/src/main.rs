@@ -1,11 +1,11 @@
-//! `deen-packer`: builds signed Deen packs from the raw datasets listed in `data/sources.json`.
+//! `muslimn-packer`: builds signed Muslimn packs from the raw datasets listed in `data/sources.json`.
 //!
 //! ```text
-//! deen-packer check-sources            validate sources.json and print the license report
-//! deen-packer fetch [--pin] [ID...]    download raw datasets, verify pinned hashes
-//! deen-packer keygen --out FILE        create a signing key
-//! deen-packer build-base --out DIR     build, check and sign the Quran base pack
-//! deen-packer verify DIR               re-verify a pack: signature, hashes, and the Quran checks
+//! muslimn-packer check-sources            validate sources.json and print the license report
+//! muslimn-packer fetch [--pin] [ID...]    download raw datasets, verify pinned hashes
+//! muslimn-packer keygen --out FILE        create a signing key
+//! muslimn-packer build-base --out DIR     build, check and sign the Quran base pack
+//! muslimn-packer verify DIR               re-verify a pack: signature, hashes, and the Quran checks
 //! ```
 
 // A command-line tool: stdout/stderr are its user interface.
@@ -22,19 +22,19 @@ use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result, bail, ensure};
 use clap::{Args, Parser, Subcommand};
-use deen_pack::build::{
+use muslimn_pack::build::{
     PackSpec, dev_signing_key, generate_signing_key, signing_key_from_hex, write_base_pack,
 };
-use deen_pack::{Pack, SigningKey, SourceRef, Verifier};
+use muslimn_pack::{Pack, SigningKey, SourceRef, Verifier};
 use serde::Deserialize;
 
 use sources::{Dataset, SourcesFile};
 
 #[derive(Parser)]
 #[command(
-    name = "deen-packer",
+    name = "muslimn-packer",
     version,
-    about = "Builds signed Deen content packs"
+    about = "Builds signed Muslimn content packs"
 )]
 struct Cli {
     /// Provenance and license record.
@@ -93,7 +93,7 @@ enum Command {
 
 #[derive(Args)]
 struct Signing {
-    /// File with the hex-encoded signing key (see `keygen`). Or set DEEN_SIGNING_KEY.
+    /// File with the hex-encoded signing key (see `keygen`). Or set MUSLIMN_SIGNING_KEY.
     #[arg(long, conflicts_with = "dev_key")]
     key_file: Option<PathBuf>,
     /// Sign with the public development key. Packs signed this way are only trusted by debug builds.
@@ -201,13 +201,13 @@ fn load_signer(signing: &Signing) -> Result<SigningKey> {
         eprintln!("warning: signing with the public development key; this pack is not a release");
         return Ok(dev_signing_key());
     }
-    let hex_key = match (&signing.key_file, std::env::var("DEEN_SIGNING_KEY")) {
+    let hex_key = match (&signing.key_file, std::env::var("MUSLIMN_SIGNING_KEY")) {
         (Some(path), _) => {
             std::fs::read_to_string(path).with_context(|| format!("reading {}", path.display()))?
         }
         (None, Ok(value)) => value,
         (None, Err(_)) => {
-            bail!("no signing key: pass --key-file, set DEEN_SIGNING_KEY, or use --dev-key")
+            bail!("no signing key: pass --key-file, set MUSLIMN_SIGNING_KEY, or use --dev-key")
         }
     };
     signing_key_from_hex(&hex_key).map_err(|e| anyhow::anyhow!("{e}"))
@@ -218,13 +218,13 @@ fn read_raw(dataset: &Dataset, raw_root: &Path) -> Result<String> {
     let path = dataset.raw_path(raw_root)?;
     ensure!(
         path.exists(),
-        "{}: {} is missing; run `deen-packer fetch`",
+        "{}: {} is missing; run `muslimn-packer fetch`",
         dataset.id,
         path.display()
     );
     let pinned = dataset.sha256.as_deref().with_context(|| {
         format!(
-            "{}: sha256 is not pinned in sources.json; run `deen-packer fetch --pin`",
+            "{}: sha256 is not pinned in sources.json; run `muslimn-packer fetch --pin`",
             dataset.id
         )
     })?;

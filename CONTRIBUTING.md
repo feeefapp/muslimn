@@ -1,6 +1,6 @@
-# Contributing to Deen
+# Contributing to Muslimn
 
-Thank you for helping. Deen carries the words of Allah and of His Messenger ﷺ, so the rules here are stricter
+Thank you for helping. Muslimn carries the words of Allah and of His Messenger ﷺ, so the rules here are stricter
 about content than a typical project, and equally strict about code quality. Read this page once; it saves
 everyone review time.
 
@@ -66,11 +66,11 @@ make design       # verify the committed icon font and fonts rebuild identically
 The Tanzil Quran text cannot be downloaded by a script: its page asks a person to accept the Terms of Use.
 Do that yourself at <https://tanzil.net/download/>: Quran text type Uthmani, plain `sura|aya|text` output,
 no pause marks, no sajdah signs, version 1.1. Save the file as `data/raw/tanzil-uthmani/quran-uthmani.txt`.
-`deen-packer fetch` checks it against the sha256 pinned in `data/sources.json`, so you will know at once
+`muslimn-packer fetch` checks it against the sha256 pinned in `data/sources.json`, so you will know at once
 if you got different bytes. Then:
 
 ```bash
-cargo run -p deen-packer -- fetch      # downloads the rest, verifies every sha256 pin
+cargo run -p muslimn-packer -- fetch      # downloads the rest, verifies every sha256 pin
 ```
 
 A hash mismatch means the file is not the reviewed one: do not edit the pin to make it pass without a
@@ -83,7 +83,7 @@ The workspace lint table in `Cargo.toml` is the contract; CI runs it with `-D wa
 
 - **Safe Rust only** (`unsafe_code = forbid`). No `unwrap`, `expect`, `panic!`, `todo!` or `dbg!` in
   non-test code. Return an error or restructure.
-- **`deen-core` stays pure:** no I/O, no clock, no network, no global state, no randomness. Callers pass
+- **`muslimn-core` stays pure:** no I/O, no clock, no network, no global state, no randomness. Callers pass
   the date, location and parameters in. That is what makes it portable to WASM and testable to the second.
 - **Time is explicit.** Instants are `UnixSeconds` (UTC); local time and time zones are the caller's job.
 - **Public items are documented** (`missing_docs` is on) and public errors are `thiserror` enums marked
@@ -102,25 +102,25 @@ The workspace lint table in `Cargo.toml` is the contract; CI runs it with `-D wa
   existing vector, you are probably wrong; if the reference is wrong, say why in the vector file and the PR.
 - Tests that mirror a published reference use the reference's own numbers, never numbers worked out by hand
   from the code under test.
-- Pack and packer changes keep the tamper tests (`core/deen-pack/tests/roundtrip.rs`) green: wrong
+- Pack and packer changes keep the tamper tests (`core/muslimn-pack/tests/roundtrip.rs`) green: wrong
   signature, wrong hash, swapped file, oversize download, interrupted install.
 - Property tests (`proptest`) are welcome for parsers and numeric code.
 
 ## Adding or updating a dataset
 
 1. Open an issue with the source, its license text URL and what you want to ship.
-2. Add an entry to `data/sources.json` (validated by `data/sources.schema.json` and `deen-packer
+2. Add an entry to `data/sources.json` (validated by `data/sources.schema.json` and `muslimn-packer
    check-sources`): `status: "candidate"`, license `verdict`, every condition, the exact attribution line,
    evidence URL with the date you read it, `sha256: null`.
 3. A maintainer (and for non-Quran content the scholar reviewer, once named) sets `status: "selected"`.
    Verdicts of `unclear` or `blocked` cannot be selected; permission must be obtained and recorded first.
-4. `deen-packer fetch --pin` stores the hash; add the integrity facts the packer should assert (counts,
+4. `muslimn-packer fetch --pin` stores the hash; add the integrity facts the packer should assert (counts,
    numbering quirks) and the code that checks them.
 5. Mirror the conditions in the UI (About, source screens) and in `THIRD_PARTY.md`.
 
 ## Adding a calculation method
 
-Add a `Method` variant with its parameters in `core/deen-core/src/prayer/method.rs`, cite an **official
+Add a `Method` variant with its parameters in `core/muslimn-core/src/prayer/method.rs`, cite an **official
 publication** (not another app) in the doc comment, add conformance vectors from an independent
 implementation if one exists, and say plainly if the parameters are unverified. Do not add a method whose
 authority you cannot name.

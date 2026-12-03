@@ -1,7 +1,7 @@
-name: deen
-description: "Deen, an offline-first Quran, prayer times and qibla app."
+name: muslimn
+description: "Muslimn, an offline-first Quran, prayer times and qibla app."
 publish_to: none
-version: 0.1.0+1
+version: 0.1.1+2
 
 environment:
   sdk: ^3.14.0
@@ -11,7 +11,7 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  deen_design:
+  muslimn_design:
     path: ../design
   ffi: ^2.1.4
   intl: any

@@ -12,7 +12,7 @@ the device it works with no network at all.
 </p>
 
 The app is called **مسلمٌ** ("a Muslim", written with tanwin; its mark is the letter مٌ). The repository is
-`muslimn`; the packages and crates keep the working name `deen`.
+`muslimn`; the packages and crates keep the working name `muslimn`.
 
 ## Download
 
@@ -24,7 +24,7 @@ Website: <https://muslimn.apps.feeef.dev> · [Privacy policy](https://muslimn.ap
 > The app is signed with a Developer ID and **notarized by Apple**, so it opens normally. Check the download
 > against `SHA256SUMS.txt` on the release page.
 
-Android and iOS projects are in the repository; build them from source for now (see
+**Android (8 or later):** get `Muslimn-<version>-android.apk` from the same page (signed with the project's upload key, not from a store yet). iOS is in the repository; build it from source (see
 [Build from source](#build-from-source)). There is no store release yet.
 
 ## What it does
@@ -63,7 +63,7 @@ Not built yet: Hadith and Tafsir packs, translations, audio, mosque finder, an a
    See [docs/data-licenses.md](docs/data-licenses.md).
 3. **Small and fast.** The Quran base pack is 0.7 MB to download and opens in milliseconds. No server is
    needed for any of it.
-4. **One core, many shells.** All logic lives in pure Rust (`deen-core`) that compiles for mobile, desktop
+4. **One core, many shells.** All logic lives in pure Rust (`muslimn-core`) that compiles for mobile, desktop
    and WebAssembly. The Flutter app is a thin shell over it through a two-function C ABI
    ([docs/bridge.md](docs/bridge.md)).
 5. **Honest about uncertainty.** Where a ruling, a calculation or a data source is unverified we say so in
@@ -83,7 +83,7 @@ Build and verify the Quran base pack from the pinned sources (the Tanzil text mu
 terms ask you to accept them first; see [CONTRIBUTING.md](CONTRIBUTING.md)):
 
 ```bash
-cargo run -p deen-packer -- fetch                  # verify / download raw data
+cargo run -p muslimn-packer -- fetch                  # verify / download raw data
 make app-pack                                      # dev-signed pack, bundled for local runs only
 ```
 
@@ -99,7 +99,7 @@ and the Tanzil text has to be placed by hand, so a fresh clone builds the Rust c
 conformance tests first. `make help` lists the short targets.
 
 Debug builds trust a **public** development key, so a pack made with `--dev-key` runs only there. Release
-builds trust the keys in [`core/deen-pack/release_keys.json`](core/deen-pack/release_keys.json) and nothing
+builds trust the keys in [`core/muslimn-pack/release_keys.json`](core/muslimn-pack/release_keys.json) and nothing
 else; release packs are signed offline ([docs/releasing.md](docs/releasing.md)). To make the macOS release
 (universal app, Developer ID, DMG): `scripts/release-macos.sh <signed-pack-dir>`.
 
@@ -108,11 +108,11 @@ else; release packs are signed offline ([docs/releasing.md](docs/releasing.md)).
 | Path | What |
 |---|---|
 | `app` | The Flutter app: macOS (with the menu bar panel), Android, iOS. Screens, reminders, the bridge to the core. |
-| `core/deen-core` | Pure computation, no I/O: prayer times, qibla, calendar, magnetic model, Arabic text normalization. |
-| `core/deen-pack` | The pack format: SQLite schema, manifest, ed25519 signing, search, atomic install. |
-| `core/deen-bridge` | The C ABI the Flutter app calls (JSON-RPC over two functions). |
-| `mcp/deen-mcp` | The MCP server (stdio): Quran lookup and search, prayer times, qibla, Hijri date for AI assistants. |
-| `packer` | `deen-packer` CLI that builds packs from `data/sources.json`. |
+| `core/muslimn-core` | Pure computation, no I/O: prayer times, qibla, calendar, magnetic model, Arabic text normalization. |
+| `core/muslimn-pack` | The pack format: SQLite schema, manifest, ed25519 signing, search, atomic install. |
+| `core/muslimn-bridge` | The C ABI the Flutter app calls (JSON-RPC over two functions). |
+| `mcp/muslimn-mcp` | The MCP server (stdio): Quran lookup and search, prayer times, qibla, Hijri date for AI assistants. |
+| `packer` | `muslimn-packer` CLI that builds packs from `data/sources.json`. |
 | `data` | Source registry (`sources.json` + schema), pack recipes. Raw downloads go in `data/raw` (git-ignored). |
 | `conformance` | Reference vectors from independent implementations and the tools that generate them. |
 | `design` | Fonts, icon font, app icon, tokens, specimen. |
@@ -125,7 +125,7 @@ else; release packs are signed offline ([docs/releasing.md](docs/releasing.md)).
 | Phase | Scope | State |
 |---|---|---|
 | 0 | Sources and licenses | done |
-| 1 | `deen-core` (prayer, qibla), pack format and packer, Quran base pack, conformance vectors | done |
+| 1 | `muslimn-core` (prayer, qibla), pack format and packer, Quran base pack, conformance vectors | done |
 | 2 | App v1: Quran text, prayer times and reminders, qibla, ar/fr/en | built; macOS preview released, Android runs on an emulator, iOS unbuilt, audio open |
 | 3 | Hadith and Tafsir packs | |
 | 4 | MCP server | built, stdio only ([docs/mcp.md](docs/mcp.md)); no hosted variant yet |

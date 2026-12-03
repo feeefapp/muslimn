@@ -15,7 +15,7 @@ void main() {
   WidgetsFlutterBinding.ensureInitialized();
   // The splash is on screen before the first launch's work (opening the core, installing the
   // Quran pack) starts.
-  runApp(DeenBoot(start: _start));
+  runApp(MuslimnBoot(start: _start));
 }
 
 Future<Services> _start() async {

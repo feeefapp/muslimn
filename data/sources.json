@@ -736,7 +736,7 @@
         "verdict": "unclear",
         "conditions": [
           "Free to use inside apps, websites, bots and research tools; no attribution required for in-app use.",
-          "Republishing the data, in full or in part, as a downloadable database or dataset (a Deen pack counts) requires crediting Quranpedia.net with a link and stating the dump version.",
+          "Republishing the data, in full or in part, as a downloadable database or dataset (a Muslimn pack counts) requires crediting Quranpedia.net with a link and stating the dump version.",
           "The distributor must keep copies current through https://quranpedia.net/api/v1/changes?since=<version>; distributing outdated text is the distributor's responsibility.",
           "Translations and contemporary works are not covered by this licence. Word-morphology fields are GNU GPL (Quranic Arabic Corpus) and i'rab fields are MIT: strip them or comply.",
           "On 2026-11-30 Quranpedia removed 34 tafsir books for copyright reasons and told holders to delete them: rights can be withdrawn, so re-read manifest.json at every pack build.",
@@ -1827,7 +1827,7 @@
         "verdict": "ok-with-conditions",
         "conditions": [
           "Free to use inside apps, websites, bots and research tools; no attribution required for in-app use.",
-          "Republishing the data, in full or in part, as a downloadable database or dataset (a Deen pack counts) requires crediting Quranpedia.net with a link and stating the dump version.",
+          "Republishing the data, in full or in part, as a downloadable database or dataset (a Muslimn pack counts) requires crediting Quranpedia.net with a link and stating the dump version.",
           "The distributor must keep copies current through https://quranpedia.net/api/v1/changes?since=<version>; distributing outdated text is the distributor's responsibility.",
           "Translations and contemporary works are not covered by this licence. Word-morphology fields are GNU GPL (Quranic Arabic Corpus) and i'rab fields are MIT: strip them or comply.",
           "On 2026-11-30 Quranpedia removed 34 tafsir books for copyright reasons and told holders to delete them: rights can be withdrawn, so re-read manifest.json at every pack build.",

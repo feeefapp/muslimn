@@ -1,5 +1,5 @@
 # cargo-deny policy. Run: cargo deny check
-# Adapted from the Feeef Cloud Rust foundation; the same rules keep Deen small and auditable.
+# Adapted from the Feeef Cloud Rust foundation; the same rules keep Muslimn small and auditable.
 
 [graph]
 all-features = false

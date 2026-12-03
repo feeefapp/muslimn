@@ -31,16 +31,16 @@ design: ## rebuild icon font and verify it is byte-identical
 	cd design && pnpm install --frozen-lockfile && pnpm run check
 
 pack: ## build the Quran base pack with the PUBLIC dev key (testing only)
-	cargo run -q -p deen-packer -- build-base --dev-key --out out/base
+	cargo run -q -p muslimn-packer -- build-base --dev-key --out out/base
 
 verify-pack: ## verify out/base
-	cargo run -q -p deen-packer -- verify --dev-key out/base
+	cargo run -q -p muslimn-packer -- verify --dev-key out/base
 
 app-pack: pack ## put the dev-signed base pack where the Flutter app bundles it (never committed)
 	cp out/base/base.db.zst out/base/manifest.json out/base/manifest.sig app/assets/packs/
 
 app-test: app-pack ## Flutter analyze and the full app test suite (also renders docs/screenshots)
-	cargo build -p deen-bridge --features dev-key
+	cargo build -p muslimn-bridge --features dev-key
 	cd app && flutter pub get && flutter analyze && flutter test
 
 doc: ## API docs, warnings denied

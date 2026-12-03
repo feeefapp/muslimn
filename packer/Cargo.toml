@@ -1,7 +1,7 @@
 [package]
-name = "deen-packer"
+name = "muslimn-packer"
 version = "0.1.0"
-description = "Builds signed Deen packs from the raw datasets listed in data/sources.json."
+description = "Builds signed Muslimn packs from the raw datasets listed in data/sources.json."
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
@@ -10,12 +10,12 @@ authors.workspace = true
 publish.workspace = true
 
 [[bin]]
-name = "deen-packer"
+name = "muslimn-packer"
 path = "src/main.rs"
 
 [dependencies]
-deen-core.workspace = true
-deen-pack = { workspace = true, features = ["build"] }
+muslimn-core.workspace = true
+muslimn-pack = { workspace = true, features = ["build"] }
 anyhow.workspace = true
 clap.workspace = true
 hex.workspace = true

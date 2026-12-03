@@ -1,4 +1,4 @@
-import 'package:deen_design/deen_design.dart';
+import 'package:muslimn_design/muslimn_design.dart';
 import 'package:feeef_ui/feeef_ui.dart' as ui;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
@@ -150,7 +150,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
           final basmala = services.quran.info().basmala;
           final showBasmala =
               _surah.id != 1 && _surah.id != 9 && basmala != null;
-          return DeenPage(
+          return MuslimnPage(
             title: context.surahName(_surah),
             titleDisplay: ui.TitleDisplay.inline,
             contentPadding: 16,
@@ -240,7 +240,7 @@ class _SurahBanner extends StatelessWidget {
     final type = context.type;
     final l10n = context.l10n;
     final arabic = type.lang.isArabic;
-    final facts = context.deen.digits(
+    final facts = context.muslimn.digits(
       '${context.revelationName(surah.revelation)} · ${l10n.ayahCount(surah.ayahCount)}',
     );
     final sizes = ui.ThemeProvider.of(context).sizes;
@@ -431,7 +431,7 @@ class _VerseBlockState extends State<_VerseBlock> {
     final selected = widget.selected;
     return Semantics(
       button: true,
-      label: context.deen.number(widget.ayah.number),
+      label: context.muslimn.number(widget.ayah.number),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTapDown: (_) => _press(true),

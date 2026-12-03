@@ -1,5 +1,5 @@
 // Generates conformance/hijri.json from ICU's `islamic-civil` calendar (the tabular civil calendar
-// deen-core implements), through Node's built-in Intl. Run: pnpm run gen:hijri
+// muslimn-core implements), through Node's built-in Intl. Run: pnpm run gen:hijri
 // ICU's civil calendar is pure arithmetic, so regenerating is byte-identical on any Node 22+.
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

@@ -4,13 +4,13 @@ import 'package:flutter/widgets.dart';
 
 import 'theme.dart';
 
-export 'backdrop.dart' show DeenGlow, DeenPage;
+export 'backdrop.dart' show MuslimnGlow, MuslimnPage;
 
-/// The Feeef UI kit (`feeef_ui`) wired to Deen: the kit's theme and strings for the current
-/// brightness and language, Deen's own type (Deen Sans, Amiri Quran), numerals and thin icons on
+/// The Feeef UI kit (`feeef_ui`) wired to Muslimn: the kit's theme and strings for the current
+/// brightness and language, Muslimn's own type (Deen Sans, Amiri Quran), numerals and thin icons on
 /// top. Sits once above the navigator, so routes and sheets inherit it.
-class DeenKit extends StatelessWidget {
-  const DeenKit({
+class MuslimnKit extends StatelessWidget {
+  const MuslimnKit({
     required this.brightness,
     required this.language,
     required this.arabicIndicDigits,
@@ -19,11 +19,11 @@ class DeenKit extends StatelessWidget {
   });
 
   final Brightness brightness;
-  final DeenLang language;
+  final MuslimnLang language;
   final bool arabicIndicDigits;
   final Widget child;
 
-  /// Deen's look on the kit: the lab palette with a deep blue as the primary (the kit tints its
+  /// Muslimn's look on the kit: the lab palette with a deep blue as the primary (the kit tints its
   /// neutrals toward it, so blue runs through light and dark).
   static const config = ui.ThemeConfig(primary: Color(0xFF2F6BEA));
 
@@ -48,12 +48,12 @@ class DeenKit extends StatelessWidget {
         child: Builder(
           builder: (context) {
             final tokens = ui.ThemeProvider.of(context).colors;
-            final theme = DeenThemeData(
-              colors: DeenColors(tokens, brightness),
+            final theme = MuslimnThemeData(
+              colors: MuslimnColors(tokens, brightness),
               lang: language,
               arabicIndicDigits: arabicIndicDigits,
             );
-            return DeenTheme(
+            return MuslimnTheme(
               data: theme,
               // Status-bar icons follow the theme (dark icons on the light wash, light on dark).
               // Today overrides this while its photo is on screen (`SkyBackdrop.overlay`).
@@ -71,8 +71,8 @@ class DeenKit extends StatelessWidget {
 
 /// One tab's stack of pages. A page is any widget that builds a [ui.NavigationPage]; push it with
 /// `context.push(page)`, go back with `context.pop()`.
-class DeenStack extends StatefulWidget {
-  const DeenStack({required this.label, required this.root, super.key});
+class MuslimnStack extends StatefulWidget {
+  const MuslimnStack({required this.label, required this.root, super.key});
 
   /// Accessible name of the stack.
   final String label;
@@ -81,10 +81,10 @@ class DeenStack extends StatefulWidget {
   final Widget root;
 
   @override
-  State<DeenStack> createState() => _DeenStackState();
+  State<MuslimnStack> createState() => _MuslimnStackState();
 }
 
-class _DeenStackState extends State<DeenStack> {
+class _MuslimnStackState extends State<MuslimnStack> {
   final _path = ui.NavigationPath<Widget>();
   int _serial = 0;
 
@@ -125,11 +125,11 @@ class _StackScope extends InheritedWidget {
   bool updateShouldNotify(_StackScope old) => false;
 }
 
-extension DeenNavigation on BuildContext {
-  /// Pushes [page] on the nearest [DeenStack].
+extension MuslimnNavigation on BuildContext {
+  /// Pushes [page] on the nearest [MuslimnStack].
   void push(Widget page) {
     final scope = dependOnInheritedWidgetOfExactType<_StackScope>();
-    assert(scope != null, 'No DeenStack above this context');
+    assert(scope != null, 'No MuslimnStack above this context');
     scope!.push(page);
   }
 

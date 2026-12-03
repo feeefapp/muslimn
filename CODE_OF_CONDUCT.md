@@ -30,7 +30,7 @@ Examples of unacceptable behavior include:
 
 ## Project-specific expectations
 
-Deen serves people of every level of knowledge and several schools of thought. Disagreements about religious
+Muslimn serves people of every level of knowledge and several schools of thought. Disagreements about religious
 rulings are settled by sources and cited evidence, not by status or volume. Contributors are asked to be
 courteous when scholars differ, to avoid declaring other Muslims to be outside the faith, and to keep
 sectarian polemics out of issues, pull requests, code and data.
@@ -104,6 +104,6 @@ individuals.
 This Code of Conduct is adapted from the [Contributor Covenant][homepage], version 2.1, available at
 <https://www.contributor-covenant.org/version/2/1/code_of_conduct.html>, licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The "Project-specific expectations" section is
-Deen's own addition.
+Muslimn's own addition.
 
 [homepage]: https://www.contributor-covenant.org

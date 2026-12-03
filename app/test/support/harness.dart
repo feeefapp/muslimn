@@ -2,15 +2,15 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:deen/src/app/app.dart';
-import 'package:deen/src/app/bootstrap.dart';
-import 'package:deen/src/app/services.dart';
-import 'package:deen/src/features/prayer/sky.dart';
-import 'package:deen/src/auth/feeef_auth.dart';
-import 'package:deen/src/data/models.dart';
-import 'package:deen/src/notify/reminder.dart';
-import 'package:deen/src/notify/scheduler.dart';
-import 'package:deen/src/engine/engine.dart';
+import 'package:muslimn/src/app/app.dart';
+import 'package:muslimn/src/app/bootstrap.dart';
+import 'package:muslimn/src/app/services.dart';
+import 'package:muslimn/src/features/prayer/sky.dart';
+import 'package:muslimn/src/auth/feeef_auth.dart';
+import 'package:muslimn/src/data/models.dart';
+import 'package:muslimn/src/notify/reminder.dart';
+import 'package:muslimn/src/notify/scheduler.dart';
+import 'package:muslimn/src/engine/engine.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -84,7 +84,7 @@ Future<Services> testServices(
 }) async {
   final services = await tester.runAsync(() async {
     SharedPreferences.setMockInitialValues(prefs);
-    final dir = await Directory.systemTemp.createTemp('deen_test_');
+    final dir = await Directory.systemTemp.createTemp('muslimn_test_');
     addTearDown(() => dir.delete(recursive: true));
     return Bootstrap.run(
       supportDir: dir,
@@ -157,16 +157,16 @@ Future<void> loadFonts(WidgetTester tester) async {
       await loader.load();
     }
 
-    const base = 'packages/deen_design';
-    await load('packages/deen_design/DeenSans', [
+    const base = 'packages/muslimn_design';
+    await load('packages/muslimn_design/DeenSans', [
       '$base/fonts/dist/DeenSans-ExtraLight.ttf',
       '$base/fonts/dist/DeenSans-Light.ttf',
       '$base/fonts/dist/DeenSans-Medium.ttf',
     ]);
-    await load('packages/deen_design/AmiriQuran', [
+    await load('packages/muslimn_design/AmiriQuran', [
       '$base/fonts/dist/AmiriQuran-Regular.ttf',
     ]);
-    await load('packages/deen_design/DeenIcons', [
+    await load('packages/muslimn_design/DeenIcons', [
       '$base/icons/dist/deen-icons.ttf',
     ]);
     // The kit's own face backs Deen Sans for any glyph it lacks.
@@ -188,7 +188,7 @@ Future<void> pumpApp(
   await tester.pumpWidget(
     RepaintBoundary(
       key: _boundaryKey,
-      child: DeenApp(services: services, home: home, transparent: transparent),
+      child: MuslimnApp(services: services, home: home, transparent: transparent),
     ),
   );
   await settle(tester);
@@ -216,7 +216,7 @@ Future<void> shot(WidgetTester tester, String name) async {
   await tester.runAsync(() async {
     final image = await boundary.toImage(pixelRatio: 3);
     final data = await image.toByteData(format: ui.ImageByteFormat.png);
-    final dir = Platform.environment['DEEN_SHOT_DIR'] ?? '../docs/screenshots';
+    final dir = Platform.environment['MUSLIMN_SHOT_DIR'] ?? '../docs/screenshots';
     await Directory(dir).create(recursive: true);
     await File('$dir/$name.png').writeAsBytes(Uint8List.view(data!.buffer));
   });

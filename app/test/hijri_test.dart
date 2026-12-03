@@ -1,9 +1,9 @@
 // The Hijri date against the real bridge: the service, the saved shift, and the line on Today.
-import 'package:deen/src/data/models.dart';
-import 'package:deen/src/data/prayer_service.dart';
-import 'package:deen/src/data/settings.dart';
-import 'package:deen/src/engine/engine.dart';
-import 'package:deen/src/features/shell/shell.dart';
+import 'package:muslimn/src/data/models.dart';
+import 'package:muslimn/src/data/prayer_service.dart';
+import 'package:muslimn/src/data/settings.dart';
+import 'package:muslimn/src/engine/engine.dart';
+import 'package:muslimn/src/features/shell/shell.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -96,7 +96,7 @@ void main() {
           ...extra,
         },
       );
-      await pumpApp(tester, services, home: const DeenShell());
+      await pumpApp(tester, services, home: const MuslimnShell());
     }
 
     testWidgets('English shows the date under the Gregorian one', (

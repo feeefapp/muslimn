@@ -1,4 +1,4 @@
-import 'package:deen_design/deen_design.dart';
+import 'package:muslimn_design/muslimn_design.dart';
 import 'package:feeef_ui/feeef_ui.dart' as ui;
 import 'package:flutter/widgets.dart';
 
@@ -37,7 +37,7 @@ class TodayScreen extends StatelessWidget {
       builder: (context, _) {
         final place = services.settings.place;
         if (place == null) {
-          return DeenPage(
+          return MuslimnPage(
             title: context.l10n.tabToday,
             child: const _NoPlace(),
           );
@@ -109,7 +109,7 @@ class _Today extends StatelessWidget {
       // Polar day or night: no times to draw; the page says so.
     }
 
-    return DeenPage(
+    return MuslimnPage(
       title: context.placeName(place),
       backTitle: l10n.tabToday,
       // The city sits in the bar's glass; the dates and the next prayer sit on the photo below.
@@ -408,7 +408,7 @@ class _MethodFooter extends StatelessWidget {
     );
     final isha = info.ishaAngle != null
         ? context.degrees(info.ishaAngle!)
-        : context.deen.digits(
+        : context.muslimn.digits(
             l10n.ishaAfterMaghrib(info.ishaMinutesAfterMaghrib ?? 0),
           );
     final angles = l10n.methodAngles(context.degrees(info.fajrAngle), isha);

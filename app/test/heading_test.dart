@@ -1,9 +1,9 @@
 // The compass stream's smoothing, and the qibla screen driven by a live heading.
 import 'dart:async';
 
-import 'package:deen/src/features/qibla/qibla_screen.dart';
-import 'package:deen/src/sensors/heading.dart';
-import 'package:deen/src/ui/kit.dart';
+import 'package:muslimn/src/features/qibla/qibla_screen.dart';
+import 'package:muslimn/src/sensors/heading.dart';
+import 'package:muslimn/src/ui/kit.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -135,7 +135,7 @@ void main() {
       await pumpApp(
         tester,
         services,
-        home: const DeenStack(label: 'Qibla', root: QiblaScreen()),
+        home: const MuslimnStack(label: 'Qibla', root: QiblaScreen()),
       );
       expect(find.textContaining('No compass sensor'), findsOneWidget);
 

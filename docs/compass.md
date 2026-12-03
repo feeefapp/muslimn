@@ -25,7 +25,7 @@ static dial.
 
 It was tried first and rejected after reading its source: on iOS it reports `trueHeading`, which is only valid
 with location permission (otherwise -1, which would read as 359 degrees), and on Android it reports magnetic.
-Two meanings behind one number, and Deen does not ask for location. Check this again before swapping packages.
+Two meanings behind one number, and Muslimn does not ask for location. Check this again before swapping packages.
 
 ## Not verified on a device
 

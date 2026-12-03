@@ -3,9 +3,9 @@
 
 import 'package:flutter/widgets.dart' show IconData;
 
-/// Deen's hairline icon set: Phosphor thin geometry on one 256-unit grid with an 8-unit stroke.
+/// Muslimn's hairline icon set: Phosphor thin geometry on one 256-unit grid with an 8-unit stroke.
 ///
-/// Depend on `deen_design` (path: ../design); the package registers the font itself, so the app
+/// Depend on `muslimn_design` (path: ../design); the package registers the font itself, so the app
 /// declares nothing. Every icon names the package, so `Icon(DeenIcons.qibla)` just works.
 ///
 /// Icons marked "Mirrors" use `matchTextDirection`, so they flip by themselves in
@@ -15,7 +15,7 @@ abstract final class DeenIcons {
   static const IconData arrowLeft = IconData(
     0xe000,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: true,
   );
 
@@ -23,7 +23,7 @@ abstract final class DeenIcons {
   static const IconData arrowRight = IconData(
     0xe001,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: true,
   );
 
@@ -31,7 +31,7 @@ abstract final class DeenIcons {
   static const IconData arrowUpRight = IconData(
     0xe002,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: true,
   );
 
@@ -39,7 +39,7 @@ abstract final class DeenIcons {
   static const IconData bell = IconData(
     0xe003,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -47,7 +47,7 @@ abstract final class DeenIcons {
   static const IconData bellSlash = IconData(
     0xe004,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -55,7 +55,7 @@ abstract final class DeenIcons {
   static const IconData bookBookmark = IconData(
     0xe005,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -63,7 +63,7 @@ abstract final class DeenIcons {
   static const IconData bookOpen = IconData(
     0xe006,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -71,7 +71,7 @@ abstract final class DeenIcons {
   static const IconData bookOpenText = IconData(
     0xe007,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -79,7 +79,7 @@ abstract final class DeenIcons {
   static const IconData bookmark = IconData(
     0xe008,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -87,7 +87,7 @@ abstract final class DeenIcons {
   static const IconData calendar = IconData(
     0xe009,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -95,7 +95,7 @@ abstract final class DeenIcons {
   static const IconData caretDown = IconData(
     0xe00a,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -103,7 +103,7 @@ abstract final class DeenIcons {
   static const IconData caretLeft = IconData(
     0xe00b,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: true,
   );
 
@@ -111,7 +111,7 @@ abstract final class DeenIcons {
   static const IconData caretRight = IconData(
     0xe00c,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: true,
   );
 
@@ -119,7 +119,7 @@ abstract final class DeenIcons {
   static const IconData caretUp = IconData(
     0xe00d,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -127,7 +127,7 @@ abstract final class DeenIcons {
   static const IconData chat = IconData(
     0xe00e,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -135,7 +135,7 @@ abstract final class DeenIcons {
   static const IconData check = IconData(
     0xe00f,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -143,7 +143,7 @@ abstract final class DeenIcons {
   static const IconData checkCircle = IconData(
     0xe010,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -151,7 +151,7 @@ abstract final class DeenIcons {
   static const IconData clock = IconData(
     0xe011,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -159,7 +159,7 @@ abstract final class DeenIcons {
   static const IconData contrast = IconData(
     0xe012,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -167,7 +167,7 @@ abstract final class DeenIcons {
   static const IconData copy = IconData(
     0xe013,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -175,7 +175,7 @@ abstract final class DeenIcons {
   static const IconData download = IconData(
     0xe014,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -183,7 +183,7 @@ abstract final class DeenIcons {
   static const IconData edit = IconData(
     0xe015,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -191,7 +191,7 @@ abstract final class DeenIcons {
   static const IconData eye = IconData(
     0xe016,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -199,7 +199,7 @@ abstract final class DeenIcons {
   static const IconData eyeSlash = IconData(
     0xe017,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -207,7 +207,7 @@ abstract final class DeenIcons {
   static const IconData filter = IconData(
     0xe018,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -215,7 +215,7 @@ abstract final class DeenIcons {
   static const IconData globe = IconData(
     0xe019,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -223,7 +223,7 @@ abstract final class DeenIcons {
   static const IconData headphones = IconData(
     0xe01a,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -231,7 +231,7 @@ abstract final class DeenIcons {
   static const IconData heart = IconData(
     0xe01b,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -239,7 +239,7 @@ abstract final class DeenIcons {
   static const IconData info = IconData(
     0xe01c,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -247,7 +247,7 @@ abstract final class DeenIcons {
   static const IconData kaaba = IconData(
     0xe01d,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -255,7 +255,7 @@ abstract final class DeenIcons {
   static const IconData list = IconData(
     0xe01e,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -263,7 +263,7 @@ abstract final class DeenIcons {
   static const IconData location = IconData(
     0xe01f,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -271,7 +271,7 @@ abstract final class DeenIcons {
   static const IconData minus = IconData(
     0xe020,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -279,7 +279,7 @@ abstract final class DeenIcons {
   static const IconData moon = IconData(
     0xe021,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -287,7 +287,7 @@ abstract final class DeenIcons {
   static const IconData moonStars = IconData(
     0xe022,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -295,7 +295,7 @@ abstract final class DeenIcons {
   static const IconData more = IconData(
     0xe023,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -303,7 +303,7 @@ abstract final class DeenIcons {
   static const IconData moreVertical = IconData(
     0xe024,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -311,7 +311,7 @@ abstract final class DeenIcons {
   static const IconData mosque = IconData(
     0xe025,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -319,7 +319,7 @@ abstract final class DeenIcons {
   static const IconData package = IconData(
     0xe026,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -327,7 +327,7 @@ abstract final class DeenIcons {
   static const IconData pause = IconData(
     0xe027,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -335,7 +335,7 @@ abstract final class DeenIcons {
   static const IconData play = IconData(
     0xe028,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: true,
   );
 
@@ -343,7 +343,7 @@ abstract final class DeenIcons {
   static const IconData plus = IconData(
     0xe029,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -351,7 +351,7 @@ abstract final class DeenIcons {
   static const IconData prayerRug = IconData(
     0xe02a,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -359,7 +359,7 @@ abstract final class DeenIcons {
   static const IconData qibla = IconData(
     0xe02b,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -367,7 +367,7 @@ abstract final class DeenIcons {
   static const IconData quotes = IconData(
     0xe02c,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -375,7 +375,7 @@ abstract final class DeenIcons {
   static const IconData rehal = IconData(
     0xe02d,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -383,7 +383,7 @@ abstract final class DeenIcons {
   static const IconData repeat = IconData(
     0xe02e,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -391,7 +391,7 @@ abstract final class DeenIcons {
   static const IconData rubElHizb = IconData(
     0xe02f,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -399,7 +399,7 @@ abstract final class DeenIcons {
   static const IconData scroll = IconData(
     0xe030,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -407,7 +407,7 @@ abstract final class DeenIcons {
   static const IconData search = IconData(
     0xe031,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -415,7 +415,7 @@ abstract final class DeenIcons {
   static const IconData settings = IconData(
     0xe032,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -423,7 +423,7 @@ abstract final class DeenIcons {
   static const IconData share = IconData(
     0xe033,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -431,7 +431,7 @@ abstract final class DeenIcons {
   static const IconData skipBack = IconData(
     0xe034,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: true,
   );
 
@@ -439,7 +439,7 @@ abstract final class DeenIcons {
   static const IconData skipForward = IconData(
     0xe035,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: true,
   );
 
@@ -447,7 +447,7 @@ abstract final class DeenIcons {
   static const IconData sliders = IconData(
     0xe036,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -455,7 +455,7 @@ abstract final class DeenIcons {
   static const IconData sparkle = IconData(
     0xe037,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -463,7 +463,7 @@ abstract final class DeenIcons {
   static const IconData speakerHigh = IconData(
     0xe038,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -471,7 +471,7 @@ abstract final class DeenIcons {
   static const IconData starAndCrescent = IconData(
     0xe039,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -479,7 +479,7 @@ abstract final class DeenIcons {
   static const IconData sun = IconData(
     0xe03a,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -487,7 +487,7 @@ abstract final class DeenIcons {
   static const IconData sunHorizon = IconData(
     0xe03b,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -495,7 +495,7 @@ abstract final class DeenIcons {
   static const IconData sunrise = IconData(
     0xe03c,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -503,7 +503,7 @@ abstract final class DeenIcons {
   static const IconData sunset = IconData(
     0xe03d,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -511,7 +511,7 @@ abstract final class DeenIcons {
   static const IconData tasbih = IconData(
     0xe03e,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -519,7 +519,7 @@ abstract final class DeenIcons {
   static const IconData textSize = IconData(
     0xe03f,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -527,7 +527,7 @@ abstract final class DeenIcons {
   static const IconData translate = IconData(
     0xe040,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -535,7 +535,7 @@ abstract final class DeenIcons {
   static const IconData trash = IconData(
     0xe041,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -543,7 +543,7 @@ abstract final class DeenIcons {
   static const IconData user = IconData(
     0xe042,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -551,7 +551,7 @@ abstract final class DeenIcons {
   static const IconData warning = IconData(
     0xe043,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -559,7 +559,7 @@ abstract final class DeenIcons {
   static const IconData wifiOff = IconData(
     0xe044,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 
@@ -567,7 +567,7 @@ abstract final class DeenIcons {
   static const IconData x = IconData(
     0xe045,
     fontFamily: 'DeenIcons',
-    fontPackage: 'deen_design',
+    fontPackage: 'muslimn_design',
     matchTextDirection: false,
   );
 }

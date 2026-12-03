@@ -2,7 +2,7 @@
 //! Quran, written down independently of any dataset, so a corrupt or truncated source cannot
 //! quietly agree with itself.
 
-use deen_pack::{Ayah, Surah};
+use muslimn_pack::{Ayah, Surah};
 use sha2::{Digest, Sha256};
 
 /// Number of ayat in each surah (Hafs, Kufan count, 6,236 in total).
@@ -202,7 +202,7 @@ pub(crate) fn check_quran(surahs: &[Surah], ayat: &[Ayah]) -> Vec<String> {
             || t.contains("  ")
             || t.chars()
                 .any(|c| c.is_ascii_alphanumeric() || c == '|' || c == '<' || c == '>')
-            || !deen_core::text::contains_arabic(t);
+            || !muslimn_core::text::contains_arabic(t);
         if bad {
             fail(format!("{}:{} has malformed text {t:?}", a.surah, a.number));
         }

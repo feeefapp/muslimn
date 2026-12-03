@@ -21,7 +21,7 @@ L = {
         desc="An open-source, offline-first Quran, prayer times and qibla app in Arabic, French and English. Free, no account, no tracking.",
         tag="The Quran, prayer times and qibla. Offline.", lead="Open source, no account, no tracking. Once it is on your device it needs no network at all.",
         mac="Download for Mac", mac_note="macOS 12 or later · Apple silicon and Intel · signed and notarized",
-        mob="iOS and Android: in the repository, build from source for now.", view="View on GitHub",
+        mob="Android: the APK is on the release page. iOS: build from source for now.", view="View on GitHub",
         feats_h="What it does", feats=[
             ("Prayer times", "12 calculation methods including the Algerian Ministry of Religious Affairs, Standard or Hanafi asr, the Hijri date, and reminders that fire on the minute, even when the app is closed."),
             ("The Quran", "114 surahs and 6,236 ayat in the Uthmani script, verbatim, with juz, hizb, page and sajdah data. Read by page or by surah, bookmark, change the text size."),
@@ -47,7 +47,7 @@ L = {
         desc="تطبيق مفتوح المصدر للقرآن ومواقيت الصلاة والقبلة يعمل دون إنترنت، بالعربية والفرنسية والإنجليزية. مجاني، بلا حساب وبلا تتبّع.",
         tag="القرآن ومواقيت الصلاة والقبلة. بلا إنترنت.", lead="مفتوح المصدر، بلا حساب وبلا تتبّع. متى صار على جهازك لم يحتج إلى شبكة أبدًا.",
         mac="تنزيل لنظام ماك", mac_note="macOS 12 أو أحدث · أبل سيليكون وإنتل · موقَّع وموثَّق من أبل",
-        mob="iOS وأندرويد: المشروع في المستودع، ابنِه من المصدر حاليًا.", view="عرض على GitHub",
+        mob="أندرويد: ملف APK في صفحة الإصدار. iOS: ابنِه من المصدر حاليًا.", view="عرض على GitHub",
         feats_h="ماذا يقدّم", feats=[
             ("مواقيت الصلاة", "١٢ طريقة حساب منها طريقة وزارة الشؤون الدينية الجزائرية، وعصر شافعي أو حنفي، والتاريخ الهجري، وتنبيهات تعمل في الدقيقة حتى والتطبيق مغلق."),
             ("القرآن الكريم", "١١٤ سورة و٦٬٢٣٦ آية بالرسم العثماني كما هي، مع الجزء والحزب والصفحة وسجدات التلاوة. اقرأ بالصفحة أو بالسورة، وضع علامة، وغيّر حجم الخط."),
@@ -73,7 +73,7 @@ L = {
         desc="Une application libre pour le Coran, les horaires de prière et la qibla, hors ligne, en arabe, français et anglais. Gratuite, sans compte, sans pistage.",
         tag="Le Coran, les horaires de prière et la qibla. Hors ligne.", lead="Libre, sans compte, sans pistage. Une fois sur votre appareil, elle n'a plus besoin de réseau.",
         mac="Télécharger pour Mac", mac_note="macOS 12 ou plus · Apple silicon et Intel · signée et notariée",
-        mob="iOS et Android : dans le dépôt, à compiler soi-même pour l'instant.", view="Voir sur GitHub",
+        mob="Android : l'APK est sur la page des versions. iOS : à compiler soi-même pour l'instant.", view="Voir sur GitHub",
         feats_h="Ce qu'elle fait", feats=[
             ("Horaires de prière", "12 méthodes de calcul dont celle du ministère algérien des Affaires religieuses, asr standard ou hanafite, date hégirienne, et rappels à la minute, même application fermée."),
             ("Le Coran", "114 sourates et 6 236 versets en écriture ottomane, tels quels, avec juz, hizb, page et sajda. Lecture par page ou par sourate, marque-pages, taille du texte."),
