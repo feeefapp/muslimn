@@ -13,6 +13,15 @@ ROOT = HERE.parent
 PUB = HERE / "public"
 DOMAIN = "https://muslimn.apps.feeef.dev"
 REPO = "https://github.com/feeefapp/muslimn"
+import re
+VERSION = re.search(r"(?m)^version:\s*([0-9.]+)", (ROOT / "app/pubspec.yaml").read_text()).group(1)
+REL = f"{REPO}/releases/download/v{VERSION}"
+PLAY = "https://play.google.com/store/apps/details?id=org.feeef.muslimn"
+# What can be downloaded today. Flip a flag to "ready" and rebuild when a store listing or installer goes live
+# (add the file to the GitHub release first). A "soon" platform shows a disabled button, never a dead link.
+STATUS = {"macos": "ready", "windows": "soon", "play": "soon", "apk": "ready", "ios": "soon"}
+TESTFLIGHT = None  # set to the public TestFlight or App Store URL, then flip STATUS["ios"]
+
 UPDATED = {"en": "3 December 2026", "ar": "٣ ديسمبر ٢٠٢٦", "fr": "3 décembre 2026"}
 
 L = {
@@ -21,7 +30,7 @@ L = {
         desc="An open-source, offline-first Quran, prayer times and qibla app in Arabic, French and English. Free, no account, no tracking.",
         tag="The Quran, prayer times and qibla. Offline.", lead="Open source, no account, no tracking. Once it is on your device it needs no network at all.",
         mac="Download for Mac", mac_note="macOS 12 or later · Apple silicon and Intel · signed and notarized",
-        mob="Android: the APK is on the release page. iOS: build from source for now.", view="View on GitHub",
+        mob="Also for Windows, Android and iOS.", view="View on GitHub",
         feats_h="What it does", feats=[
             ("Prayer times", "12 calculation methods including the Algerian Ministry of Religious Affairs, Standard or Hanafi asr, the Hijri date, and reminders that fire on the minute, even when the app is closed."),
             ("The Quran", "114 surahs and 6,236 ayat in the Uthmani script, verbatim, with juz, hizb, page and sajdah data. Read by page or by surah, bookmark, change the text size."),
@@ -47,7 +56,7 @@ L = {
         desc="تطبيق مفتوح المصدر للقرآن ومواقيت الصلاة والقبلة يعمل دون إنترنت، بالعربية والفرنسية والإنجليزية. مجاني، بلا حساب وبلا تتبّع.",
         tag="القرآن ومواقيت الصلاة والقبلة. بلا إنترنت.", lead="مفتوح المصدر، بلا حساب وبلا تتبّع. متى صار على جهازك لم يحتج إلى شبكة أبدًا.",
         mac="تنزيل لنظام ماك", mac_note="macOS 12 أو أحدث · أبل سيليكون وإنتل · موقَّع وموثَّق من أبل",
-        mob="أندرويد: ملف APK في صفحة الإصدار. iOS: ابنِه من المصدر حاليًا.", view="عرض على GitHub",
+        mob="ويتوفر أيضًا لويندوز وأندرويد وiOS.", view="عرض على GitHub",
         feats_h="ماذا يقدّم", feats=[
             ("مواقيت الصلاة", "١٢ طريقة حساب منها طريقة وزارة الشؤون الدينية الجزائرية، وعصر شافعي أو حنفي، والتاريخ الهجري، وتنبيهات تعمل في الدقيقة حتى والتطبيق مغلق."),
             ("القرآن الكريم", "١١٤ سورة و٦٬٢٣٦ آية بالرسم العثماني كما هي، مع الجزء والحزب والصفحة وسجدات التلاوة. اقرأ بالصفحة أو بالسورة، وضع علامة، وغيّر حجم الخط."),
@@ -73,7 +82,7 @@ L = {
         desc="Une application libre pour le Coran, les horaires de prière et la qibla, hors ligne, en arabe, français et anglais. Gratuite, sans compte, sans pistage.",
         tag="Le Coran, les horaires de prière et la qibla. Hors ligne.", lead="Libre, sans compte, sans pistage. Une fois sur votre appareil, elle n'a plus besoin de réseau.",
         mac="Télécharger pour Mac", mac_note="macOS 12 ou plus · Apple silicon et Intel · signée et notariée",
-        mob="Android : l'APK est sur la page des versions. iOS : à compiler soi-même pour l'instant.", view="Voir sur GitHub",
+        mob="Aussi pour Windows, Android et iOS.", view="Voir sur GitHub",
         feats_h="Ce qu'elle fait", feats=[
             ("Horaires de prière", "12 méthodes de calcul dont celle du ministère algérien des Affaires religieuses, asr standard ou hanafite, date hégirienne, et rappels à la minute, même application fermée."),
             ("Le Coran", "114 sourates et 6 236 versets en écriture ottomane, tels quels, avec juz, hizb, page et sajda. Lecture par page ou par sourate, marque-pages, taille du texte."),
@@ -156,6 +165,33 @@ PRIV = {
 SHOTS = {"en": ["09-today-en-light", "06-reader-verses-en-light", "10-qibla-turning-en-dark", "17-reminders-on-en-dark", "12-settings-en-dark"],
          "ar": ["09-today-ar-light", "06-reader-flow-ar-light", "08-search-results-ar-light", "10-qibla-aligned-ar-light", "17-reminders-lead-ar-light"],
          "fr": ["09-today-fr-dark", "06-reader-flow-fatiha-fr-dark", "08-search-results-fr-dark", "11-prayer-settings-fr-dark"]}
+
+DL = {
+    "en": dict(title="Download Muslimn — Mac, Windows, Android, iOS", h="Download Muslimn", lead="Free, open source, no account. Pick your device.",
+        nav="Download", soon="Coming soon", ready="Download", ver="Version", sums="Every file's SHA-256 is in SHA256SUMS.txt on the release page.",
+        mac=("macOS", "macOS 12 or later · Apple silicon and Intel · signed and notarized", "Download the DMG", "Open the DMG and drag Muslimn to Applications."),
+        win=("Windows", "Windows 10 or later · 64-bit", "Download the installer", "Run the installer; it installs for your user and needs no administrator rights. Windows may show a SmartScreen notice until the app builds reputation: choose More info, then Run anyway."),
+        play=("Google Play", "Android 7 or later", "Get it on Google Play", "In review at Google; this button turns on when it is published."),
+        apk=("Android APK", "Android 7 or later · direct install", "Download the APK", "Allow installing from this source when Android asks. Updates are manual."),
+        ios=("iPhone and iPad", "iOS 15 or later", "Join the TestFlight beta", "On TestFlight now; the App Store listing follows. Write to us for an invitation."),
+        other="Other downloads", all="All releases and source"),
+    "ar": dict(title="تنزيل مسلمٌ — ماك وويندوز وأندرويد وiOS", h="تنزيل مسلمٌ", lead="مجاني، مفتوح المصدر، بلا حساب. اختر جهازك.",
+        nav="تنزيل", soon="قريبًا", ready="تنزيل", ver="الإصدار", sums="بصمة SHA-256 لكل ملف في SHA256SUMS.txt بصفحة الإصدار.",
+        mac=("macOS", "macOS 12 أو أحدث · أبل سيليكون وإنتل · موقَّع وموثَّق", "تنزيل ملف DMG", "افتح الملف واسحب مسلمٌ إلى مجلد التطبيقات."),
+        win=("ويندوز", "ويندوز 10 أو أحدث · 64 بت", "تنزيل المثبّت", "شغّل المثبّت؛ يُثبَّت للمستخدم الحالي دون صلاحيات المدير. قد يعرض ويندوز تنبيه SmartScreen: اختر «مزيد من المعلومات» ثم «تشغيل على أي حال»."),
+        play=("متجر Google Play", "أندرويد 7 أو أحدث", "احصل عليه من Google Play", "قيد المراجعة لدى Google؛ يعمل الزر حين يُنشر."),
+        apk=("ملف APK لأندرويد", "أندرويد 7 أو أحدث · تثبيت مباشر", "تنزيل ملف APK", "اسمح بالتثبيت من هذا المصدر حين يطلب أندرويد. التحديثات يدوية."),
+        ios=("آيفون وآيباد", "iOS 15 أو أحدث", "انضم إلى تجربة TestFlight", "على TestFlight الآن ثم يتبعه متجر التطبيقات. راسلنا لدعوتك."),
+        other="تنزيلات أخرى", all="كل الإصدارات والمصدر"),
+    "fr": dict(title="Télécharger Muslimn — Mac, Windows, Android, iOS", h="Télécharger Muslimn", lead="Gratuit, open source, sans compte. Choisissez votre appareil.",
+        nav="Télécharger", soon="Bientôt", ready="Télécharger", ver="Version", sums="Le SHA-256 de chaque fichier est dans SHA256SUMS.txt sur la page de la version.",
+        mac=("macOS", "macOS 12 ou plus · Apple silicon et Intel · signé et notarié", "Télécharger le DMG", "Ouvrez le DMG et glissez Muslimn dans Applications."),
+        win=("Windows", "Windows 10 ou plus · 64 bits", "Télécharger l'installateur", "Lancez l'installateur : il s'installe pour votre utilisateur, sans droits administrateur. Windows peut afficher un avis SmartScreen : choisissez Informations complémentaires, puis Exécuter quand même."),
+        play=("Google Play", "Android 7 ou plus", "Disponible sur Google Play", "En cours d'examen chez Google ; ce bouton s'active à la publication."),
+        apk=("APK Android", "Android 7 ou plus · installation directe", "Télécharger l'APK", "Autorisez l'installation depuis cette source quand Android le demande. Mises à jour manuelles."),
+        ios=("iPhone et iPad", "iOS 15 ou plus", "Rejoindre la bêta TestFlight", "Sur TestFlight pour l'instant, l'App Store suivra. Écrivez-nous pour une invitation."),
+        other="Autres téléchargements", all="Toutes les versions et le code"),
+}
 PATH = {"en": "/", "ar": "/ar/", "fr": "/fr/"}
 NAMES = {"en": "English", "ar": "العربية", "fr": "Français"}
 
@@ -200,6 +236,12 @@ article.doc{max-width:760px;margin:0 auto;padding:30px 20px 70px}
 article.doc h1{font-weight:200;font-size:44px;margin:10px 0 6px}article.doc h2{font-size:22px;font-weight:500;margin:34px 0 8px}
 article.doc .meta{color:var(--muted)}article.doc p{margin:0 0 12px}
 header.plain{border-bottom:1px solid var(--line)}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.dl .card{display:flex;flex-direction:column;gap:6px}.dl .card .req{font-size:14px;color:var(--muted)}
+.dl .card p.how{margin:6px 0 14px;flex:1}
+.btn.solid{background:var(--blue);color:#fff;text-align:center}.btn.off{background:var(--line);color:var(--muted);text-align:center;cursor:not-allowed}
+.dl .sub{color:var(--muted);margin:-14px 0 28px}
+nav.lang a.dlnav{font-weight:500;color:var(--ink);margin-inline-end:10px}.hero nav.lang a.dlnav{color:#fff}
 """
 
 
@@ -217,7 +259,7 @@ def head(lang, title, desc, path, extra=""):
 def top(lang, path):
     langs = "".join(f'<a href="{PATH[k]}{path}" hreflang="{k}"{" aria-current=page" if k == lang else ""}>{NAMES[k]}</a>' for k in L)
     return (f'<header class="top wrap"><a class="brand" href="{PATH[lang]}"><img src="/assets/icon-64.png" alt="" width="34" height="34">{L[lang]["name"]}</a>'
-            f'<nav class="lang" aria-label="Language">{langs}</nav></header>')
+            f'<nav class="lang" aria-label="Language"><a class="dlnav" href="{PATH[lang]}download/">{DL[lang]["nav"]}</a>{langs}</nav></header>')
 
 
 def footer(lang):
@@ -236,7 +278,7 @@ def home(lang):
     macimg = "macos-menubar-ar.webp" if lang == "ar" else "macos-menubar-en.webp"
     return (head(lang, t["title"], t["desc"], "") + '<div class="hero">' + top(lang, "") + '<div class="wrap">'
             f'<h1>{html.escape(t["tag"])}</h1><p class="lead">{html.escape(t["lead"])}</p>'
-            f'<div class="btns"><a class="btn" href="/download/macos">{html.escape(t["mac"])}</a><a class="btn ghost" href="{REPO}">{html.escape(t["view"])}</a></div>'
+            f'<div class="btns"><a class="btn" href="{PATH[lang]}download/">{html.escape(DL[lang]["nav"])}</a><a class="btn ghost" href="{REPO}">{html.escape(t["view"])}</a></div>'
             f'<p class="note">{html.escape(t["mac_note"])}<br>{html.escape(t["mob"])}</p></div><div class="strip">{shots}</div></div>'
             f'<main><section><div class="wrap"><h2>{html.escape(t["feats_h"])}</h2><div class="grid">{feats}</div></div></section>'
             f'<section style="background:var(--soft)"><div class="wrap mac"><div><h2>{html.escape(t["mac_h"])}</h2><p>{html.escape(t["mac_p"])}</p></div>'
@@ -244,6 +286,30 @@ def home(lang):
             f'<section><div class="wrap"><h2>{html.escape(t["pr_h"])}</h2><div class="grid">{prs}</div></div></section>'
             f'<section style="background:var(--soft)"><div class="wrap"><h2>{html.escape(t["dev_h"])}</h2><p style="max-width:720px">{html.escape(t["dev_p"])}</p><div class="links">{links}</div></div></section></main>'
             + footer(lang))
+
+
+
+def download(lang):
+    d = DL[lang]
+    def button(key, label, href):
+        if STATUS[key] == "ready" and href:
+            return f'<a class="btn solid" href="{href}">{html.escape(label)}</a>'
+        return f'<span class="btn off" aria-disabled="true">{html.escape(d["soon"])}</span>'
+    cards = [
+        ("macos", d["mac"], f"{REL}/Muslimn-{VERSION}-macos.dmg"),
+        ("windows", d["win"], f"{REL}/Muslimn-{VERSION}-windows-x64.exe"),
+        ("play", d["play"], PLAY),
+        ("apk", d["apk"], f"{REL}/Muslimn-{VERSION}-android.apk"),
+        ("ios", d["ios"], TESTFLIGHT),
+    ]
+    out = "".join(
+        f'<div class="card"><h3>{html.escape(c[0])}</h3><div class="req">{html.escape(c[1])}</div>'
+        f'<p class="how">{html.escape(c[3])}</p>{button(k, c[2], href)}</div>'
+        for k, c, href in cards)
+    return (head(lang, d["title"], d["lead"], "download/") + '<div class="plain">' + top(lang, "download/") + '</div>'
+            f'<article class="doc dl" style="max-width:1080px"><h1>{html.escape(d["h"])}</h1><p class="meta">{d["ver"]} {VERSION}</p>'
+            f'<p class="sub">{html.escape(d["lead"])}</p><div class="dl">{out}</div>'
+            f'<p class="meta" style="margin-top:28px">{html.escape(d["sums"])} <a href="{REPO}/releases">{html.escape(d["all"])}</a></p></article>' + footer(lang))
 
 
 def privacy(lang):
@@ -296,8 +362,9 @@ def main():
         base = PUB / PATH[lang].strip("/")
         write(base / "index.html", home(lang))
         write(base / "privacy" / "index.html", privacy(lang))
+        write(base / "download" / "index.html", download(lang))
     write(PUB / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
-    urls = "".join(f"<url><loc>{DOMAIN}{PATH[k]}{p}</loc></url>" for k in L for p in ("", "privacy/"))
+    urls = "".join(f"<url><loc>{DOMAIN}{PATH[k]}{p}</loc></url>" for k in L for p in ("", "download/", "privacy/"))
     write(PUB / "sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
     write(PUB / "404.html", head("en", "Not found — Muslimn", "Page not found", "") + '<article class="doc"><h1>404</h1><p><a href="/">Muslimn</a></p></article></body></html>')
     print("built", sum(1 for _ in PUB.rglob("*") if _.is_file()), "files")

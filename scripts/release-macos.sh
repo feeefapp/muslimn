@@ -64,8 +64,11 @@ codesign --force $sign_flags \
 codesign --verify --deep --strict --verbose=2 "$app"
 
 name="Muslimn-$version-macos"
-ln -s /Applications "$out/stage/Applications"
-hdiutil create -volname "Muslimn" -srcfolder "$out/stage" -ov -format UDZO "$out/$name.dmg" >/dev/null
+# The styled DMG (background, window size, icon positions) comes from installer/macos; dmgbuild writes the
+# Finder layout directly, so no Finder session is needed. Installed on first use into a throwaway venv.
+dmgvenv="${TMPDIR:-/tmp}/muslimn-dmgbuild"
+[ -x "$dmgvenv/bin/dmgbuild" ] || { python3 -m venv "$dmgvenv" && "$dmgvenv/bin/pip" install -q dmgbuild; }
+"$dmgvenv/bin/dmgbuild" -s "$root/installer/macos/dmg_settings.py" -D app_path="$app" -D assets="$root/installer/macos" "Muslimn" "$out/$name.dmg"
 # shellcheck disable=SC2086
 codesign --force $sign_flags --sign "$identity" "$out/$name.dmg"
 

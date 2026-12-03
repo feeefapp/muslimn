@@ -1,0 +1,58 @@
+name: Release Windows
+
+# Builds the Windows installer (Inno Setup) for a tag and attaches it to the release. Like macOS, the content
+# pack is signed offline and published first as the `packs-<version>` release (docs/releasing.md).
+# The installer is not code-signed unless you add a certificate step: Windows SmartScreen will warn on first run.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to attach the build to (for example v0.1.1)
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-windows
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and upload
+    runs-on: windows-latest
+    env:
+      TAG: ${{ github.event.inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - run: rustup show
+      - uses: Swatinem/rust-cache@v2
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Download the signed content pack
+        shell: bash
+        run: |
+          version=$(python -c "import json;print(json.load(open('data/packs.json'))['base']['version'])")
+          mkdir -p "$RUNNER_TEMP/pack"
+          gh release download "packs-$version" --pattern base.db.zst --pattern manifest.json --pattern manifest.sig --dir "$RUNNER_TEMP/pack"
+
+      - name: Build and package
+        shell: pwsh
+        run: |
+          $env:PATH += ";C:\Program Files (x86)\Inno Setup 6"
+          Push-Location app; flutter pub get; Pop-Location
+          scripts\release-windows.ps1 -Pack "$env:RUNNER_TEMP\pack"
+
+      - name: Attach to the release
+        shell: bash
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "Build of $TAG."
+          gh release upload "$TAG" out/release/Muslimn-*-windows-x64.exe out/release/Muslimn-*-windows-x64.zip out/release/SHA256SUMS-windows.txt --clobber

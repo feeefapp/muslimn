@@ -110,3 +110,17 @@ version. These come from the manifest; the app renders them.
 - The offline signing helper (today `muslimn-packer build-base --key-file` does it on whichever machine holds the key).
 - Make CI notarize (it needs the Developer ID certificate and the API key as secrets; today releases are
   built and notarized on the maintainer's Mac).
+
+### Windows
+
+`scripts/release-windows.ps1 -Pack <pack-dir>` (on Windows: Rust, Flutter, Visual Studio Desktop C++, Inno Setup 6)
+builds `muslimn_bridge.dll`, the app and `Muslimn-<version>-windows-x64.exe` (per-user install, no admin rights,
+English and French wizard) plus a portable `.zip`. CI: run the "Release Windows" workflow with the tag. The
+installer is not code-signed, so SmartScreen warns until the app has reputation or a certificate is added.
+Windows has no menu-bar panel (macOS only). Not yet built or run on a real Windows machine: run it once and
+smoke-test before announcing, then set `STATUS["windows"] = "ready"` in `site/build.py`.
+
+### DMG look
+
+`installer/macos/` holds the DMG background (`make_background.py` redraws it) and the `dmgbuild` layout; the
+macOS release script uses them (no Finder session needed).

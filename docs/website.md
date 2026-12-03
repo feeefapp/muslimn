@@ -6,7 +6,7 @@
   store images in `docs/store` and the fonts in `design/fonts/dist`. `site/public` is committed so the host
   needs no build tools. Rebuild with `python3 site/build.py` (Pillow) after changing text or images.
 - **Serving:** `site/Dockerfile` is nginx (about 1 MB of files). It sets no cookies, loads nothing from other
-  hosts (the Content-Security-Policy enforces it) and redirects `/download/macos` to the latest GitHub release.
+  hosts (the Content-Security-Policy enforces it) serves the download page (`/download/`, `/ar/download/`, `/fr/download/`) and redirects `/download/macos` to the latest GitHub release. Which platforms show a live button is `STATUS` in `site/build.py` (flip to `ready` when the Play listing, Windows installer or TestFlight link is live).
 - **Hosting:** Dokploy on `server.feeef.dev`, organization `apps`, project `muslimn`, application `site`, built
   from this repository (`main`, build path `/site`, Dockerfile). Dokploy does not watch a plain git URL: after
   pushing a site change, press Deploy on the application (or call `application.deploy`).

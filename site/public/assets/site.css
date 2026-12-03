@@ -39,3 +39,9 @@ article.doc{max-width:760px;margin:0 auto;padding:30px 20px 70px}
 article.doc h1{font-weight:200;font-size:44px;margin:10px 0 6px}article.doc h2{font-size:22px;font-weight:500;margin:34px 0 8px}
 article.doc .meta{color:var(--muted)}article.doc p{margin:0 0 12px}
 header.plain{border-bottom:1px solid var(--line)}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.dl .card{display:flex;flex-direction:column;gap:6px}.dl .card .req{font-size:14px;color:var(--muted)}
+.dl .card p.how{margin:6px 0 14px;flex:1}
+.btn.solid{background:var(--blue);color:#fff;text-align:center}.btn.off{background:var(--line);color:var(--muted);text-align:center;cursor:not-allowed}
+.dl .sub{color:var(--muted);margin:-14px 0 28px}
+nav.lang a.dlnav{font-weight:500;color:var(--ink);margin-inline-end:10px}.hero nav.lang a.dlnav{color:#fff}
