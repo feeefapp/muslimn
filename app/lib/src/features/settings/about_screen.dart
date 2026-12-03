@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../app/app_info.dart';
 import '../../app/services.dart';
+import '../../data/edition_repository.dart';
 import '../../ui/emblem.dart';
 import '../../ui/format.dart';
 import '../../ui/theme.dart';
@@ -62,6 +63,11 @@ class AboutScreen extends StatelessWidget {
                   line: l10n.licenseLabel(context.licenseName(s.license)),
                   detail: s.attribution,
                 ),
+              for (final e in [
+                ...services.editions.available(EditionKind.translation),
+                ...services.editions.available(EditionKind.tafsir),
+              ])
+                _credit(title: e.title, line: e.attribution),
               _credit(title: l10n.creditPlaces, line: l10n.creditPlacesLine),
               _credit(title: l10n.creditFonts, line: l10n.creditFontsLine),
               _credit(title: l10n.creditMethod, line: l10n.creditMethodLine),

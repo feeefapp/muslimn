@@ -27,13 +27,43 @@ type ToolResult = Result<Value, String>;
 /// What handlers can see: the pack, or the reason there is none.
 pub struct Context {
     pack: PackState,
+    editions: Vec<Pack>,
 }
 
 impl Context {
     /// A context over the given pack state.
     #[must_use]
     pub fn new(pack: PackState) -> Self {
-        Self { pack }
+        Self {
+            pack,
+            editions: Vec::new(),
+        }
+    }
+
+    /// A context that also serves these verified edition packs (translations and tafsir).
+    #[must_use]
+    pub fn with_editions(pack: PackState, editions: Vec<Pack>) -> Self {
+        Self { pack, editions }
+    }
+
+    fn edition(&self, id: &str) -> Result<&Pack, String> {
+        self.editions
+            .iter()
+            .find(|p| p.manifest().id == id)
+            .ok_or_else(|| {
+                let ids: Vec<&str> = self
+                    .editions
+                    .iter()
+                    .map(|p| p.manifest().id.as_str())
+                    .collect();
+                if ids.is_empty() {
+                    "no editions are loaded (start muslimn-mcp with --editions <dir> or set \
+                     MUSLIMN_EDITIONS)"
+                        .to_owned()
+                } else {
+                    format!("unknown edition {id:?}; available: {}", ids.join(", "))
+                }
+            })
     }
 
     fn pack(&self) -> Result<&Pack, String> {
@@ -56,7 +86,7 @@ struct Tool {
     run: fn(&Context, &Args) -> ToolResult,
 }
 
-const TOOLS: [Tool; 6] = [
+const TOOLS: [Tool; 8] = [
     Tool {
         name: "quran_get_ayah",
         title: "Quran: get ayah",
@@ -86,6 +116,26 @@ const TOOLS: [Tool; 6] = [
             juz, and the ayat with a sajdah marker. Contains no Quran text.",
         schema: schema_surah_info,
         run: quran_surah_info,
+    },
+    Tool {
+        name: "edition_get",
+        title: "Translation or tafsir: get ayah",
+        description: "Fetch what a translation or tafsir edition says about one ayah, quoted verbatim \
+            from a signature-verified pack, with its source credit. Editions are named by id, for \
+            example tr-fr-hamidullah, tr-en-saheeh (translations) or tafsir-ar-muyassar (tafsir); a \
+            tafsir entry may cover several ayat, and the range is returned. Always quote unchanged, \
+            name the edition, and never present a translation as the Quran itself.",
+        schema: schema_edition_get,
+        run: edition_get,
+    },
+    Tool {
+        name: "edition_search",
+        title: "Translation or tafsir: search",
+        description: "Search the text of one translation or tafsir edition by words in its own \
+            language. Returns the best matching entries, most relevant first, each verbatim with \
+            its citation. Use quran_search for the Arabic Quran text.",
+        schema: schema_edition_search,
+        run: edition_search,
     },
     Tool {
         name: "prayer_times",
@@ -187,6 +237,32 @@ fn schema_search() -> Value {
             "phrase": { "type": "boolean", "default": false, "description": "Require the words to appear next to each other, in order." }
         },
         "required": ["query"],
+        "additionalProperties": false
+    })
+}
+
+fn schema_edition_get() -> Value {
+    json!({
+        "type": "object",
+        "properties": {
+            "edition": { "type": "string", "minLength": 1, "maxLength": 64, "description": "Edition id, for example tr-en-saheeh." },
+            "surah": { "type": "integer", "minimum": 1, "maximum": 114, "description": "Surah number." },
+            "ayah": { "type": "integer", "minimum": 1, "maximum": 286, "description": "Ayah number within the surah." }
+        },
+        "required": ["edition", "surah", "ayah"],
+        "additionalProperties": false
+    })
+}
+
+fn schema_edition_search() -> Value {
+    json!({
+        "type": "object",
+        "properties": {
+            "edition": { "type": "string", "minLength": 1, "maxLength": 64, "description": "Edition id, for example tafsir-ar-muyassar." },
+            "query": { "type": "string", "minLength": 1, "maxLength": 200, "description": "Words to search for, in the edition's language." },
+            "limit": { "type": "integer", "minimum": 1, "maximum": 50, "default": 10, "description": "Maximum number of entries to return." }
+        },
+        "required": ["edition", "query"],
         "additionalProperties": false
     })
 }
@@ -442,6 +518,71 @@ fn quran_search(ctx: &Context, args: &Args) -> ToolResult {
         results.push(entry);
     }
     Ok(json!({
+        "query": query,
+        "count": results.len(),
+        "results": results,
+        "source": source_json(pack)?,
+        "notice": NOTICE,
+    }))
+}
+
+fn entry_json(e: &muslimn_pack::Entry) -> Value {
+    json!({
+        "citation": format!("Quran {}", reference(e.surah, e.first_ayah, e.last_ayah)),
+        "surah": e.surah,
+        "first_ayah": e.first_ayah,
+        "last_ayah": e.last_ayah,
+        "text": e.text,
+        "footnotes": e.footnotes,
+    })
+}
+
+fn edition_get(ctx: &Context, args: &Args) -> ToolResult {
+    only(args, &["edition", "surah", "ayah"])?;
+    let id = string(args, "edition")?;
+    let surah = small(int(args, "surah", 1, 114)?)?;
+    let ayah = small(int(args, "ayah", 1, 286)?)?;
+    let pack = ctx.edition(id)?;
+    let entry = pack
+        .edition_entry(surah, ayah)
+        .map_err(|e| e.to_string())?
+        .ok_or_else(|| format!("edition {id} has no text for {surah}:{ayah}"))?;
+    Ok(json!({
+        "edition": id,
+        "entry": entry_json(&entry),
+        "source": source_json(pack)?,
+        "notice": NOTICE,
+    }))
+}
+
+fn edition_search(ctx: &Context, args: &Args) -> ToolResult {
+    only(args, &["edition", "query", "limit"])?;
+    let id = string(args, "edition")?;
+    let query = string(args, "query")?;
+    if query.chars().count() > 200 {
+        return Err("query is longer than 200 characters".into());
+    }
+    let limit = opt_int(args, "limit", 1, MAX_SEARCH)?.unwrap_or(10);
+    let options = SearchOptions {
+        limit: usize::try_from(limit).unwrap_or(10),
+        ..SearchOptions::default()
+    };
+    let pack = ctx.edition(id)?;
+    let hits = pack
+        .search_edition(query, &options)
+        .map_err(|e| e.to_string())?;
+    let results: Vec<Value> = hits
+        .iter()
+        .map(|h| {
+            let mut v = entry_json(&h.entry);
+            if let Some(o) = v.as_object_mut() {
+                o.insert("rank".into(), json!(h.rank));
+            }
+            v
+        })
+        .collect();
+    Ok(json!({
+        "edition": id,
         "query": query,
         "count": results.len(),
         "results": results,

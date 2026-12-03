@@ -185,7 +185,7 @@ pub fn write_edition_pack(
     let mut sorted: Vec<&Entry> = entries.iter().collect();
     sorted.sort_by_key(|e| (e.surah, e.first_ayah));
     for pair in sorted.windows(2) {
-        let (a, b) = (pair[0], pair[1]);
+        let [a, b] = pair else { continue };
         if a.surah == b.surah && a.last_ayah >= b.first_ayah {
             return Err(Error::Invalid(format!(
                 "entries {}:{}-{} and {}:{}-{} overlap",

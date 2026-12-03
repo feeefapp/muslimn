@@ -27,6 +27,11 @@ definitions:
       for f in base.db.zst manifest.json manifest.sig; do
         curl -sSfL "$base/$f" -o "app/assets/packs/$f"
       done
+      for id in tr-fr-hamidullah tr-en-saheeh tafsir-ar-muyassar; do
+        for ext in db.zst manifest.json manifest.sig; do
+          curl -sSfL "$base/$id.$ext" -o "app/assets/editions/$id.$ext"
+        done
+      done
   keys: &keys
     name: Release keys
     script: |

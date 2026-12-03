@@ -42,7 +42,9 @@ jobs:
         run: |
           version=$(python -c "import json;print(json.load(open('data/packs.json'))['base']['version'])")
           mkdir -p "$RUNNER_TEMP/pack"
-          gh release download "packs-$version" --pattern base.db.zst --pattern manifest.json --pattern manifest.sig --dir "$RUNNER_TEMP/pack"
+          gh release download "packs-$version" --pattern "*.db.zst" --pattern "*manifest.json" --pattern "*manifest.sig" --dir "$RUNNER_TEMP/pack"
+          mkdir -p "$RUNNER_TEMP/pack/editions"
+          for f in "$RUNNER_TEMP"/pack/tr-* "$RUNNER_TEMP"/pack/tafsir-*; do mv "$f" "$RUNNER_TEMP/pack/editions/"; done
 
       - name: Build and package
         shell: pwsh

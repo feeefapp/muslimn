@@ -4,7 +4,7 @@
 #
 #   scripts/release-macos.sh <pack-dir>
 #
-# <pack-dir> holds base.db.zst, manifest.json and manifest.sig, signed with a release key (never
+# <pack-dir> (with editions/ beside the base pack, see scripts/editions.sh) holds base.db.zst, manifest.json and manifest.sig, signed with a release key (never
 # `--dev-key`: the release app refuses those). See docs/releasing.md. Output goes to out/release/.
 #
 # Environment:
@@ -17,6 +17,7 @@ set -eu
 root=$(cd "$(dirname "$0")/.." && pwd)
 pack=$(cd "${1:?usage: scripts/release-macos.sh <pack-dir>}" && pwd)
 app_dir="$root/app"
+. "$root/scripts/editions.sh"
 out="$root/out/release"
 packs="$app_dir/assets/packs"
 
@@ -38,10 +39,11 @@ fi
 
 # The dev-signed pack that local runs bundle is put back afterwards.
 backup=$(mktemp -d)
-restore() { rm -f "$packs"/base.db.zst "$packs"/manifest.json "$packs"/manifest.sig; cp -p "$backup"/* "$packs"/ 2>/dev/null || true; rm -rf "$backup"; }
+restore() { editions_restore; rm -f "$packs"/base.db.zst "$packs"/manifest.json "$packs"/manifest.sig; cp -p "$backup"/* "$packs"/ 2>/dev/null || true; rm -rf "$backup"; }
 cp -p "$packs"/base.db.zst "$packs"/manifest.json "$packs"/manifest.sig "$backup"/ 2>/dev/null || true
 trap restore EXIT
 cp "$pack"/base.db.zst "$pack"/manifest.json "$pack"/manifest.sig "$packs"/
+editions_swap "$pack" "$app_dir"
 
 cd "$app_dir"
 flutter build macos --release --build-name "$version" --build-number "$build" \

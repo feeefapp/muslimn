@@ -28,8 +28,18 @@ New-Item -ItemType Directory -Force $out | Out-Null
 $backup = Join-Path ([IO.Path]::GetTempPath()) ("muslimn-packs-" + [guid]::NewGuid())
 New-Item -ItemType Directory $backup | Out-Null
 Get-ChildItem $packs -Include base.db.zst, manifest.json, manifest.sig -Recurse | Copy-Item -Destination $backup
+$editions = Join-Path $app 'assets\editions'
+$edBackup = Join-Path $backup 'editions'
+New-Item -ItemType Directory $edBackup | Out-Null
+Copy-Item (Join-Path $editions '*') $edBackup -ErrorAction SilentlyContinue
+foreach ($id in 'tr-fr-hamidullah', 'tr-en-saheeh', 'tafsir-ar-muyassar') {
+  foreach ($ext in 'db.zst', 'manifest.json', 'manifest.sig') {
+    if (-not (Test-Path (Join-Path $Pack "editions\$id.$ext"))) { throw "missing $Pack\editions\$id.$ext" }
+  }
+}
 try {
-  Copy-Item (Join-Path $Pack '*') $packs -Force
+  Copy-Item (Join-Path $Pack 'base.db.zst'), (Join-Path $Pack 'manifest.json'), (Join-Path $Pack 'manifest.sig') $packs -Force
+  Copy-Item (Join-Path $Pack 'editions\*') $editions -Force
 
   Push-Location $root
   cargo build -p muslimn-bridge --release
@@ -39,7 +49,9 @@ try {
   flutter build windows --release --build-name $version --build-number $build "--dart-define=MUSLIMN_PACK_KEYS=$keys"
   Pop-Location
 } finally {
-  Copy-Item (Join-Path $backup '*') $packs -Force -ErrorAction SilentlyContinue
+  Copy-Item (Join-Path $backup '*.*') $packs -Force -ErrorAction SilentlyContinue
+  Remove-Item (Join-Path $editions '*') -Force -ErrorAction SilentlyContinue
+  Copy-Item (Join-Path $edBackup '*') $editions -Force -ErrorAction SilentlyContinue
   Remove-Item $backup -Recurse -Force
 }
 

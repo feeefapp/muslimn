@@ -18,6 +18,8 @@ explanation, not a protocol error.
 | `quran_get_ayah` | `surah` 1-114, `ayah`, optional `to_ayah` (same surah, at most 50 ayat) | `citation` (`"Quran 2:255"`), surah names, per ayah the verbatim Uthmani `text_ar`, `juz`, `hizb`, `hizb_quarter`, `page`, `sajdah`, plus pack `source` and `license_notice` |
 | `quran_search` | `query` (Arabic), optional `limit` 1-50 (default 10), `phrase` | ayat best first, each with `citation`, `text_ar`, position metadata and `rank` |
 | `quran_surah_info` | `surah` | names, Meccan/Medinan, revelation order, ayah count, first/last page and juz, sajdah ayat. No Quran text |
+| `edition_get` | `edition`, `surah`, `ayah` | what a translation or tafsir edition says about one ayah (a tafsir entry may cover several; the range is returned), verbatim with its source credit. Needs `--editions <dir>` |
+| `edition_search` | `edition`, `query`, `limit` | full-text search inside one edition, in its own language |
 | `prayer_times` | `latitude`, `longitude`, `date` (`YYYY-MM-DD`), optional `utc_offset` (`+01:00`, `-0500`, `Z`; default UTC), `method` (default `muslim_world_league`; the ids of `muslimn-core`), `hanafi_asr` | fajr, sunrise, dhuhr, asr, maghrib, isha and the middle and last third of the night, each as local `HH:MM`, ISO 8601 and Unix seconds; the parameters used |
 | `qibla` | `latitude`, `longitude` | bearing in degrees from true north, distance in km |
 | `hijri_date` | `date`, optional `adjust` -2..2 | tabular civil Hijri date with Arabic and English month names, `basis: "tabular_civil"` and a caveat |
@@ -119,3 +121,7 @@ tool or malformed `tools/call` `-32602`. Batches, resources, prompts and logging
 
 `cargo test -p muslimn-mcp`: unit tests for the protocol and helpers, and an integration test that spawns the binary,
 builds a dev-signed fixture pack and calls every tool, plus the no-pack, wrong-key and tampered-pack cases.
+
+## Editions
+
+`--editions <dir>` (or `MUSLIMN_EDITIONS`) points at a directory with one installed edition per subfolder (`manifest.json`, `manifest.sig`, `<id>.db`). Each is verified like the base pack; one that fails is skipped with a line on stderr and never served.

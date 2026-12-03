@@ -12,8 +12,8 @@ use std::io::Write;
 use std::path::Path;
 use std::process::{Command, Stdio};
 
-use muslimn_pack::build::{PackSpec, dev_signing_key, write_base_pack};
-use muslimn_pack::{Ayah, Place, Surah};
+use muslimn_pack::build::{PackSpec, dev_signing_key, write_base_pack, write_edition_pack};
+use muslimn_pack::{Ayah, Entry, PackKind, Place, Surah};
 use serde_json::{Value, json};
 
 fn surah(id: u16, name_ar: &str, translit: &str, count: u16) -> Surah {
@@ -219,7 +219,7 @@ fn every_tool_works_over_stdio_against_a_dev_signed_pack() {
     assert_eq!(result(&answers, 1), &json!({}));
 
     let tools = result(&answers, 2)["tools"].as_array().unwrap();
-    assert_eq!(tools.len(), 6);
+    assert_eq!(tools.len(), 8);
 
     // quran_get_ayah: verbatim text and citation.
     let a = ok_content(&answers, 10);
@@ -410,4 +410,96 @@ fn garbage_on_stdin_gets_errors_and_the_server_keeps_going() {
     assert_eq!(lines[0]["error"]["code"], -32700);
     assert_eq!(lines[1]["error"]["code"], -32700);
     assert_eq!(lines[2]["id"], 5);
+}
+
+#[test]
+fn edition_tools_serve_verified_translations_and_tafsir() {
+    let base = tempfile::tempdir().unwrap();
+    build_pack(base.path());
+    let editions = tempfile::tempdir().unwrap();
+    let spec = |id: &str, language: &str| PackSpec {
+        id: id.into(),
+        version: "2026.12.1".into(),
+        language: Some(language.into()),
+        sources: vec![],
+        extra_meta: [("license_notice".to_owned(), "fixture credit".to_owned())].into(),
+    };
+    let entry = |first: u16, last: u16, text: &str| Entry {
+        surah: 1,
+        first_ayah: first,
+        last_ayah: last,
+        text: text.into(),
+        footnotes: None,
+    };
+    let fr = editions.path().join("tr-fr-test");
+    std::fs::create_dir_all(&fr).unwrap();
+    write_edition_pack(
+        &spec("tr-fr-test", "fr"),
+        PackKind::Translation,
+        &[
+            entry(1, 1, "Au nom d'Allah"),
+            entry(2, 2, "Louange a Allah"),
+            entry(3, 3, "Le Misericordieux"),
+        ],
+        &fr,
+        &dev_signing_key(),
+    )
+    .unwrap();
+    let tafsir = editions.path().join("tafsir-ar-test");
+    std::fs::create_dir_all(&tafsir).unwrap();
+    write_edition_pack(
+        &spec("tafsir-ar-test", "ar"),
+        PackKind::Tafsir,
+        &[entry(1, 3, "شرح السورة")],
+        &tafsir,
+        &dev_signing_key(),
+    )
+    .unwrap();
+
+    let mut requests = handshake();
+    requests.push(call(
+        1,
+        "edition_get",
+        json!({"edition": "tr-fr-test", "surah": 1, "ayah": 2}),
+    ));
+    requests.push(call(
+        2,
+        "edition_get",
+        json!({"edition": "tafsir-ar-test", "surah": 1, "ayah": 3}),
+    ));
+    requests.push(call(
+        3,
+        "edition_search",
+        json!({"edition": "tr-fr-test", "query": "misericordieux"}),
+    ));
+    requests.push(call(
+        4,
+        "edition_get",
+        json!({"edition": "nope", "surah": 1, "ayah": 1}),
+    ));
+    requests.push(call(
+        5,
+        "edition_get",
+        json!({"edition": "tr-fr-test", "surah": 2, "ayah": 1}),
+    ));
+    let (answers, stderr) = session(
+        &[
+            "--dev-key",
+            "--pack",
+            base.path().to_str().unwrap(),
+            "--editions",
+            editions.path().to_str().unwrap(),
+        ],
+        &requests,
+    );
+    assert!(stderr.contains("edition tr-fr-test"), "{stderr}");
+    let one = ok_content(&answers, 1);
+    assert_eq!(one["entry"]["text"], "Louange a Allah");
+    assert_eq!(one["entry"]["citation"], "Quran 1:2");
+    assert_eq!(one["source"]["license_notice"], "fixture credit");
+    let two = ok_content(&answers, 2);
+    assert_eq!(two["entry"]["citation"], "Quran 1:1-3");
+    assert_eq!(ok_content(&answers, 3)["count"], 1);
+    assert!(err_text(&answers, 4).contains("available: tafsir-ar-test, tr-fr-test"));
+    assert!(err_text(&answers, 5).contains("no text"));
 }

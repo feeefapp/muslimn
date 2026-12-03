@@ -37,6 +37,14 @@ impl Server {
         }
     }
 
+    /// A server that also serves verified edition packs (translations and tafsir).
+    #[must_use]
+    pub fn with_editions(pack: PackState, editions: Vec<muslimn_pack::Pack>) -> Self {
+        Self {
+            ctx: Context::with_editions(pack, editions),
+        }
+    }
+
     /// Handles one line of input and returns the line to send back, or `None` for notifications.
     /// Never panics and never fails: every problem becomes a JSON-RPC error.
     #[must_use]
@@ -271,7 +279,7 @@ mod tests {
     }
 
     #[test]
-    fn tools_list_has_six_read_only_tools_with_schemas() {
+    fn tools_list_has_eight_read_only_tools_with_schemas() {
         let r = ask(
             &server(),
             r#"{"jsonrpc":"2.0","id":1,"method":"tools/list"}"#,
@@ -284,6 +292,8 @@ mod tests {
                 "quran_get_ayah",
                 "quran_search",
                 "quran_surah_info",
+                "edition_get",
+                "edition_search",
                 "prayer_times",
                 "qibla",
                 "hijri_date"

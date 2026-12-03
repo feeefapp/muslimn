@@ -44,6 +44,11 @@ cargo run -p muslimn-packer -- keygen --out release-2026.key    # writes the sec
 
    (For the unsigned comparison use `--dev-key` on both, then sign once on the offline machine.)
 4. `cargo run -p muslimn-packer -- verify out/base --pubkey <release public key hex>`.
+   Build the three bundled editions the same way (ids and datasets are `EDITIONS` in the Makefile) into
+   `out/release-editions/`: `muslimn-packer build-edition --key-file /secure/release.key --pack-id <id> --out <dir> <dataset>`,
+   then publish each `<id>.db.zst`, `<id>.manifest.json`, `<id>.manifest.sig` with the base pack (the release
+   scripts read them from `<pack dir>/editions/`, `scripts/editions.sh`). QuranEnc's terms apply: keep the
+   notice in the pack, state the version, no modification.
 5. Publish `base.db.zst`, `manifest.json` and `manifest.sig` to the content host; tag the commit.
 6. Bump the pack `version` in `data/packs.json` (`YYYY.MM.N`) *before* building; the installer refuses to
    install an older version over a newer one.

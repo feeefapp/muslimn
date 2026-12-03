@@ -150,6 +150,7 @@ jobs:
       - if: env.SKIP != '1'
         run: |
           cp out/base/base.db.zst out/base/manifest.json out/base/manifest.sig app/assets/packs/
+          make editions && for e in out/editions/*/; do id=$(basename "$e"); cp "$e/$id.db.zst" app/assets/editions/; cp "$e/manifest.json" "app/assets/editions/$id.manifest.json"; cp "$e/manifest.sig" "app/assets/editions/$id.manifest.sig"; done
           cargo build -p muslimn-bridge --features dev-key --locked
           cd app && flutter pub get && flutter test
         env:

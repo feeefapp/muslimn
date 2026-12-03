@@ -80,3 +80,32 @@ pub fn open(dir: Option<&Path>, dev_key: bool) -> PackState {
         )),
     }
 }
+
+/// Opens and verifies every edition pack under `dir`: each subdirectory holds one installed edition
+/// (`manifest.json`, `manifest.sig`, `<id>.db`). An edition that fails verification is skipped and
+/// reported in the second half of the result, never served.
+#[must_use]
+pub fn open_editions(dir: &Path, dev_key: bool) -> (Vec<Pack>, Vec<String>) {
+    let verifier = match verifier(dev_key) {
+        Ok(v) => v,
+        Err(e) => return (Vec::new(), vec![e]),
+    };
+    let mut packs = Vec::new();
+    let mut problems = Vec::new();
+    let Ok(read) = std::fs::read_dir(dir) else {
+        return (packs, vec![format!("cannot read {}", dir.display())]);
+    };
+    let mut dirs: Vec<_> = read
+        .filter_map(Result::ok)
+        .map(|e| e.path())
+        .filter(|p| p.is_dir())
+        .collect();
+    dirs.sort();
+    for sub in dirs {
+        match Pack::open(&sub, &verifier) {
+            Ok(p) => packs.push(p),
+            Err(e) => problems.push(format!("{}: {e}", sub.display())),
+        }
+    }
+    (packs, problems)
+}

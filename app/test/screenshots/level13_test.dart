@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:muslimn/src/data/edition_repository.dart';
 import 'package:muslimn/src/features/quran/ayah_sheet.dart';
 import 'package:muslimn/src/features/quran/reader_screen.dart';
+import 'package:muslimn/src/features/settings/about_screen.dart';
 import 'package:muslimn/src/features/settings/settings_screen.dart';
 import 'package:muslimn/src/ui/kit.dart';
 
@@ -128,6 +129,36 @@ void main() {
       tester,
       name: '44-settings-translation-fr',
       home: const MuslimnStack(label: 'Settings', root: SettingsScreen()),
+    );
+  });
+
+  testWidgets('every edition covers all 6236 ayat; search is fast (B8)', (tester) async {
+    usePhone(tester);
+    final services = await testServices(tester);
+    final editions = services.editions;
+    for (final id in EditionRepository.bundledIds) {
+      var covered = 0;
+      for (var surah = 1; surah <= 114; surah++) {
+        final ayat = services.quran.surah(surah).ayahCount;
+        for (var a = 1; a <= ayat; a++) {
+          if (editions.entry(id, surah, a) != null) covered++;
+        }
+      }
+      expect(covered, 6236, reason: id);
+    }
+    final watch = Stopwatch()..start();
+    for (final id in EditionRepository.bundledIds) {
+      editions.search(id, id.startsWith('tafsir') ? 'الله' : 'allah');
+    }
+    expect(watch.elapsedMilliseconds, lessThan(150));
+  });
+
+  testWidgets('About credits every edition', (tester) async {
+    await scene(
+      tester,
+      name: '45-about-editions',
+      language: 'en',
+      home: const MuslimnStack(label: 'Settings', root: AboutScreen()),
     );
   });
 }
