@@ -116,6 +116,21 @@ void usePhone(WidgetTester tester, {double width = 390, double height = 844}) {
   addTearDown(tester.view.reset);
 }
 
+/// A desktop-sized window: no phone safe areas, 2x pixels.
+void useWindow(
+  WidgetTester tester, {
+  double width = 1100,
+  double height = 760,
+}) {
+  const ratio = 2.0;
+  tester.view
+    ..devicePixelRatio = ratio
+    ..physicalSize = Size(width * ratio, height * ratio)
+    ..padding = FakeViewPadding.zero
+    ..viewPadding = FakeViewPadding.zero;
+  addTearDown(tester.view.reset);
+}
+
 bool _fontsLoaded = false;
 
 /// Registers the design package's fonts so screenshots render real glyphs, not test boxes.
@@ -188,7 +203,11 @@ Future<void> pumpApp(
   await tester.pumpWidget(
     RepaintBoundary(
       key: _boundaryKey,
-      child: MuslimnApp(services: services, home: home, transparent: transparent),
+      child: MuslimnApp(
+        services: services,
+        home: home,
+        transparent: transparent,
+      ),
     ),
   );
   await settle(tester);
@@ -216,7 +235,8 @@ Future<void> shot(WidgetTester tester, String name) async {
   await tester.runAsync(() async {
     final image = await boundary.toImage(pixelRatio: 3);
     final data = await image.toByteData(format: ui.ImageByteFormat.png);
-    final dir = Platform.environment['MUSLIMN_SHOT_DIR'] ?? '../docs/screenshots';
+    final dir =
+        Platform.environment['MUSLIMN_SHOT_DIR'] ?? '../docs/screenshots';
     await Directory(dir).create(recursive: true);
     await File('$dir/$name.png').writeAsBytes(Uint8List.view(data!.buffer));
   });

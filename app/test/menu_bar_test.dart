@@ -413,6 +413,7 @@ void main() {
         });
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
             .setMockMethodCallHandler(channel, (call) async {
+              if (call.method == 'setChrome') return null; // the window colour, not the login item
               sent.add(call);
               if (call.method == 'setLoginItem') {
                 state = call.arguments == true ? 'on' : 'off';

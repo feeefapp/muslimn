@@ -5,15 +5,14 @@ import '../../l10n/app_localizations.dart';
 import '../data/settings.dart';
 import '../features/onboarding/onboarding.dart';
 import '../features/shell/shell.dart';
+import '../ui/adaptive.dart';
 import '../ui/kit.dart';
 import '../ui/theme.dart';
+import '../ui/window_chrome.dart';
 import 'services.dart';
 
 /// The app root: localization, theme, and the choice between onboarding and the main shell.
 class MuslimnApp extends StatelessWidget {
-  /// The widest the app's content gets, in logical pixels.
-  static const double maxContentWidth = 560;
-
   const MuslimnApp({
     required this.services,
     this.home,
@@ -63,28 +62,21 @@ class MuslimnApp extends StatelessWidget {
                 ThemeChoice.dark => Brightness.dark,
                 ThemeChoice.system => MediaQuery.platformBrightnessOf(context),
               };
-              // On a desktop window or a tablet the app keeps phone proportions, centred,
-              // instead of stretching rows across the screen.
+              // Wide windows are laid out by the screens themselves (`WindowForm`, the shell's sidebar).
               return MuslimnKit(
                 brightness: brightness,
                 language: MuslimnLang.of(Localizations.localeOf(context)),
                 arabicIndicDigits: settings.arabicIndicDigits,
                 child: Builder(
                   builder: (context) {
-                    final content = Align(
-                      alignment: Alignment.topCenter,
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(
-                          maxWidth: maxContentWidth,
-                        ),
-                        child: child ?? const SizedBox.shrink(),
-                      ),
-                    );
+                    final content = child ?? const SizedBox.shrink();
                     return transparent
                         ? content
-                        : ColoredBox(
-                            color: context.colors.ground,
-                            child: content,
+                        : WindowChrome(
+                            child: ColoredBox(
+                              color: context.colors.ground,
+                              child: content,
+                            ),
                           );
                   },
                 ),
@@ -106,8 +98,9 @@ class _Root extends StatelessWidget {
     final settings = context.services.settings;
     return ListenableBuilder(
       listenable: settings,
-      builder: (context, _) =>
-          settings.onboarded ? const MuslimnShell() : const OnboardingFlow(),
+      builder: (context, _) => settings.onboarded
+          ? const MuslimnShell()
+          : const ReadableColumn(maxWidth: 560, child: OnboardingFlow()),
     );
   }
 }

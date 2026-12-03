@@ -4,13 +4,44 @@ import 'package:flutter/widgets.dart';
 
 import '../../app/services.dart';
 import '../../data/models.dart';
+import '../../ui/adaptive.dart';
 import '../../ui/format.dart';
 import '../../ui/kit.dart';
 import '../../ui/marker.dart';
 import '../../ui/theme.dart';
 import '../search/search_screen.dart';
+import '../shell/shell.dart';
 import 'bookmarks_screen.dart';
 import 'reader_screen.dart';
+
+/// Set by [QuranHome] in a wide window, where the list sits beside the reader: rows open a surah in
+/// the right-hand pane instead of pushing a page. Without a host (phones) [open] pushes the reader.
+class ReaderHost extends InheritedWidget {
+  const ReaderHost({
+    required this.openIn,
+    required this.current,
+    required super.child,
+    super.key,
+  });
+
+  final void Function(int surah, int? ayah) openIn;
+  final int current;
+
+  static void open(BuildContext context, int surah, {int? ayah}) {
+    final host = context.getInheritedWidgetOfExactType<ReaderHost>();
+    if (host != null) {
+      host.openIn(surah, ayah);
+    } else {
+      context.push(ReaderScreen(surah: surah, initialAyah: ayah));
+    }
+  }
+
+  static int? currentOf(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<ReaderHost>()?.current;
+
+  @override
+  bool updateShouldNotify(ReaderHost old) => old.current != current;
+}
 
 /// The Quran tab: every surah or every juz, with a dock to continue where you stopped.
 class QuranHome extends StatefulWidget {
@@ -22,6 +53,27 @@ class QuranHome extends StatefulWidget {
 
 class _QuranHomeState extends State<QuranHome> {
   bool _byJuz = false;
+
+  void _onSearchCommand() {
+    if (mounted) context.push(const SearchScreen());
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    ShellCommands.openSearch.addListener(_onSearchCommand);
+  }
+
+  @override
+  void dispose() {
+    ShellCommands.openSearch.removeListener(_onSearchCommand);
+    super.dispose();
+  }
+
+  /// Wide windows: the surah shown in the reader pane, and the ayah to land on.
+  int? _paneSurah;
+  int? _paneAyah;
+  int _paneSeq = 0;
 
   /// The two lists are built once and reused: the kit's list section is not lazy, so rebuilding
   /// 114 rows whenever the reading position changes (the reader writes it on every scroll stop)
@@ -38,6 +90,36 @@ class _QuranHomeState extends State<QuranHome> {
 
   @override
   Widget build(BuildContext context) {
+    if (context.form != WindowForm.expanded) return _list(context);
+    final settings = context.services.settings;
+    final last = settings.lastRead?.split(':');
+    final surah = _paneSurah ?? (last == null ? 1 : int.parse(last[0]));
+    final ayah =
+        _paneAyah ??
+        (last == null || _paneSurah != null ? null : int.parse(last[1]));
+    return ReaderHost(
+      current: surah,
+      openIn: (s, a) => setState(() {
+        _paneSurah = s;
+        _paneAyah = a;
+        _paneSeq++;
+      }),
+      child: Row(
+        children: [
+          SizedBox(width: 380, child: _list(context)),
+          Expanded(
+            child: MuslimnStack(
+              key: ValueKey('reader-$surah-$ayah-$_paneSeq'),
+              label: context.l10n.quranTitle,
+              root: ReaderScreen(surah: surah, initialAyah: ayah),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _list(BuildContext context) {
     final l10n = context.l10n;
     final settings = context.services.settings;
     final c = context.colors;
@@ -159,7 +241,7 @@ class _SurahRow extends StatelessWidget {
               ),
             ),
       chevron: true,
-      onClick: () => context.push(ReaderScreen(surah: surah.id)),
+      onClick: () => ReaderHost.open(context, surah.id),
     );
   }
 }
@@ -192,9 +274,7 @@ class _JuzRow extends StatelessWidget {
             .copyWith(fontSize: 19),
       ),
       chevron: true,
-      onClick: () => context.push(
-        ReaderScreen(surah: start.surah, initialAyah: start.number),
-      ),
+      onClick: () => ReaderHost.open(context, start.surah, ayah: start.number),
     );
   }
 }

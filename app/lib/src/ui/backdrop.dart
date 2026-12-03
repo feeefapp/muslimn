@@ -1,6 +1,8 @@
 import 'package:feeef_ui/feeef_ui.dart' as ui;
 import 'package:flutter/widgets.dart';
 
+import 'adaptive.dart';
+
 import 'theme.dart';
 
 /// A page on the kit's [ui.NavigationPage] with Muslimn's backdrop: a soft wash of the primary
@@ -53,7 +55,7 @@ class MuslimnPage extends StatelessWidget {
       contentPadding: contentPadding,
       contentLabel: contentLabel,
       background: background ?? const MuslimnGlow(),
-      child: child,
+      child: child == null ? null : ReadableColumn(child: child!),
     );
   }
 }
