@@ -602,6 +602,7 @@ dependencies = [
  "muslimn-core",
  "muslimn-pack",
  "roxmltree",
+ "rusqlite",
  "serde",
  "serde_json",
  "sha2",

@@ -66,6 +66,15 @@ fn run(request_json: &str) -> Reply {
             with_pack(&params, |p| Ok(json!(p.juz(juz)?)))
         }
         "quran.search" => quran_search(&params),
+        "edition.entry" => {
+            let (surah, number): (u16, u16) = (field(&params, "surah")?, field(&params, "number")?);
+            with_edition(&params, |p| Ok(json!(p.edition_entry(surah, number)?)))
+        }
+        "edition.surah" => {
+            let surah: u16 = field(&params, "surah")?;
+            with_edition(&params, |p| Ok(json!(p.edition_surah(surah)?)))
+        }
+        "edition.search" => edition_search(&params),
         "prayer.methods" => Ok(prayer_methods()),
         "prayer.times" => prayer_times(&params),
         "qibla.compute" => qibla_compute(&params),
@@ -195,6 +204,35 @@ fn with_pack(params: &Value, f: impl FnOnce(&Pack) -> Reply) -> Reply {
         .get(&id)
         .ok_or_else(|| BridgeError::new("no_pack", format!("pack {id:?} is not open")))?;
     f(pack)
+}
+
+/// Runs `f` on the open edition pack named by the required `params.pack` (a translation or tafsir).
+fn with_edition(params: &Value, f: impl FnOnce(&Pack) -> Reply) -> Reply {
+    let id: String = field(params, "pack")?;
+    let st: std::sync::MutexGuard<'_, State> = state::lock();
+    let pack = st
+        .packs
+        .get(&id)
+        .ok_or_else(|| BridgeError::new("no_pack", format!("pack {id:?} is not open")))?;
+    f(pack)
+}
+
+fn edition_search(params: &Value) -> Reply {
+    let query: String = field(params, "query")?;
+    let defaults = SearchOptions::default();
+    let options = SearchOptions {
+        limit: opt(params, "limit")?.unwrap_or(defaults.limit),
+        prefix: opt(params, "prefix")?.unwrap_or(defaults.prefix),
+        phrase: opt(params, "phrase")?.unwrap_or(defaults.phrase),
+    };
+    with_edition(params, |pack| {
+        let mut results = Vec::new();
+        for hit in pack.search_edition(&query, &options)? {
+            let spans = text::match_spans(&hit.entry.text, &query, options.prefix);
+            results.push(json!({ "entry": hit.entry, "rank": hit.rank, "spans": spans }));
+        }
+        Ok(Value::Array(results))
+    })
 }
 
 fn quran_search(params: &Value) -> Reply {

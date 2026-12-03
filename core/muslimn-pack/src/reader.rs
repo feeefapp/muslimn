@@ -159,6 +159,17 @@ impl Pack {
                 }
             }
         }
+        if matches!(self.manifest.kind, PackKind::Translation | PackKind::Tafsir) {
+            let actual: i64 = self
+                .conn
+                .query_row("SELECT COUNT(*) FROM entry", [], |r| r.get(0))?;
+            let expected = self.manifest.counts.get("entries").copied();
+            if expected != u64::try_from(actual).ok() {
+                return Err(Error::Invalid(format!(
+                    "entries: database has {actual}, manifest says {expected:?}"
+                )));
+            }
+        }
         Ok(())
     }
 }

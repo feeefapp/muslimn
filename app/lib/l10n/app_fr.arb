@@ -196,5 +196,11 @@
   "menuBarLoginApproval": "Autorisez مسلمٌ dans Réglages Système, sous Éléments de connexion, pour terminer.",
   "menuBarLoginOpenSettings": "Ouvrir les éléments de connexion",
   "menuBarQuit": "Quitter",
-  "menuBarNoPlace": "Choisissez votre ville dans l’app pour voir ici les horaires de prière."
+  "menuBarNoPlace": "Choisissez votre ville dans l’app pour voir ici les horaires de prière.",
+  "tafsirTitle": "Tafsir",
+  "translationTitle": "Traduction",
+  "translationNone": "Aucune",
+  "footnotesTitle": "Notes",
+  "tafsirCovers": "Couvre les versets {from} à {to}",
+  "editionSource": "Source : {name}"
 }

@@ -5,10 +5,12 @@ import 'package:flutter/foundation.dart'
 import 'package:flutter/widgets.dart';
 
 import '../../app/services.dart';
+import '../../data/edition_repository.dart';
 import '../../data/models.dart';
 import '../../data/settings.dart';
 import '../../menubar/login_item.dart';
 import '../../ui/format.dart';
+import '../quran/editions_ui.dart';
 import '../../ui/kit.dart';
 import '../../ui/theme.dart';
 import '../quran/text_size.dart';
@@ -266,6 +268,22 @@ class _SettingsScreenState extends State<SettingsScreen>
                     value: settings.readerByVerse,
                     onChanged: settings.setReaderByVerse,
                   ),
+                  _editionRow(
+                    context,
+                    kind: EditionKind.translation,
+                    title: l10n.translationTitle,
+                    icon: DeenIcons.translate,
+                  ),
+                  if (context.services.editions
+                          .available(EditionKind.tafsir)
+                          .length >
+                      1)
+                    _editionRow(
+                      context,
+                      kind: EditionKind.tafsir,
+                      title: l10n.tafsirTitle,
+                      icon: DeenIcons.bookOpenText,
+                    ),
                   Padding(
                     padding: const EdgeInsets.all(16),
                     child: TextSizePanel(sample: sample, title: true),
@@ -287,6 +305,36 @@ class _SettingsScreenState extends State<SettingsScreen>
           ),
         );
       },
+    );
+  }
+
+  /// A row that shows the chosen translation or tafsir and opens the list of what is installed.
+  Widget _editionRow(
+    BuildContext context, {
+    required EditionKind kind,
+    required String title,
+    required IconData icon,
+  }) {
+    final editions = context.services.editions;
+    final current = kind == EditionKind.translation
+        ? context.translationId
+        : context.tafsirId;
+    final name = current == null
+        ? context.l10n.translationNone
+        : editions.edition(current)?.title ?? current;
+    return ui.ListRow(
+      leading: Icon(icon),
+      title: Text(title),
+      subtitle: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
+      chevron: true,
+      onClick: () => ui.showSheet<void>(
+        context,
+        builder: (_) => ui.Sheet(
+          label: title,
+          title: Text(title),
+          child: _EditionChoices(kind: kind),
+        ),
+      ),
     );
   }
 
@@ -447,6 +495,44 @@ class _LanguageChoices extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// The installed editions of one kind, plus `None` for translations.
+class _EditionChoices extends StatelessWidget {
+  const _EditionChoices({required this.kind});
+
+  final EditionKind kind;
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = context.services.settings;
+    final editions = context.services.editions.available(kind);
+    final translation = kind == EditionKind.translation;
+    return ListenableBuilder(
+      listenable: settings,
+      builder: (context, _) {
+        final current = translation ? context.translationId : context.tafsirId;
+        return ui.ListSection(
+          children: [
+            if (translation)
+              ui.ListRow(
+                title: Text(context.l10n.translationNone),
+                trailing: current == null ? const Icon(DeenIcons.check) : null,
+                onClick: () => settings.setTranslation(''),
+              ),
+            for (final e in editions)
+              ui.ListRow(
+                title: Text(e.title),
+                trailing: current == e.id ? const Icon(DeenIcons.check) : null,
+                onClick: () => translation
+                    ? settings.setTranslation(e.id)
+                    : settings.setTafsir(e.id),
+              ),
+          ],
+        );
+      },
     );
   }
 }

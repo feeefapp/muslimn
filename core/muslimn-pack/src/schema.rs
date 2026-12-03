@@ -52,3 +52,33 @@ CREATE VIRTUAL TABLE ayah_fts USING fts5 (
   tokenize = 'unicode61 remove_diacritics 2'
 );
 ";
+
+/// DDL for an edition pack (a translation or a tafsir): text keyed by the ayat it explains. A
+/// translation has one entry per ayah (`first_ayah = last_ayah`); a classical tafsir groups ayat, so
+/// an entry covers `first_ayah..=last_ayah`. `text` is the upstream text byte for byte; `entry_fts`
+/// indexes the normalized form and holds no text of its own.
+pub const EDITION_SCHEMA_SQL: &str = "
+CREATE TABLE meta (
+  key   TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+) WITHOUT ROWID;
+
+CREATE TABLE entry (
+  id          INTEGER PRIMARY KEY,
+  surah       INTEGER NOT NULL CHECK (surah BETWEEN 1 AND 114),
+  first_ayah  INTEGER NOT NULL CHECK (first_ayah > 0),
+  last_ayah   INTEGER NOT NULL CHECK (last_ayah >= first_ayah),
+  text        TEXT    NOT NULL,
+  footnotes   TEXT,
+  text_norm   TEXT    NOT NULL
+);
+
+CREATE UNIQUE INDEX entry_start ON entry (surah, first_ayah);
+
+CREATE VIRTUAL TABLE entry_fts USING fts5 (
+  text_norm,
+  content = 'entry',
+  content_rowid = 'id',
+  tokenize = 'unicode61 remove_diacritics 2'
+);
+";

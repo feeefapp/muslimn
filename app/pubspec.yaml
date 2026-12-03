@@ -42,6 +42,7 @@ flutter:
 
   assets:
     - assets/packs/
+    - assets/editions/
     - assets/places.json
     - assets/backgrounds/
 

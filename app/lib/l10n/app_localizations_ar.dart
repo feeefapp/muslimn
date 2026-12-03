@@ -705,4 +705,26 @@ class L10nAr extends L10n {
   @override
   String get menuBarNoPlace =>
       'اختر مدينتك في التطبيق لتظهر مواقيت الصلاة هنا.';
+
+  @override
+  String get tafsirTitle => 'التفسير';
+
+  @override
+  String get translationTitle => 'الترجمة';
+
+  @override
+  String get translationNone => 'بدون';
+
+  @override
+  String get footnotesTitle => 'هوامش';
+
+  @override
+  String tafsirCovers(int from, int to) {
+    return 'يشمل الآيات $from إلى $to';
+  }
+
+  @override
+  String editionSource(String name) {
+    return 'المصدر: $name';
+  }
 }

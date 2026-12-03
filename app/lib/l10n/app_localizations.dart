@@ -1280,6 +1280,42 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Choose your city in the app to see prayer times here.'**
   String get menuBarNoPlace;
+
+  /// No description provided for @tafsirTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tafsir'**
+  String get tafsirTitle;
+
+  /// No description provided for @translationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation'**
+  String get translationTitle;
+
+  /// No description provided for @translationNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get translationNone;
+
+  /// No description provided for @footnotesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get footnotesTitle;
+
+  /// No description provided for @tafsirCovers.
+  ///
+  /// In en, this message translates to:
+  /// **'Covers ayat {from} to {to}'**
+  String tafsirCovers(int from, int to);
+
+  /// No description provided for @editionSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {name}'**
+  String editionSource(String name);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

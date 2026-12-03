@@ -698,4 +698,26 @@ class L10nFr extends L10n {
   @override
   String get menuBarNoPlace =>
       'Choisissez votre ville dans l’app pour voir ici les horaires de prière.';
+
+  @override
+  String get tafsirTitle => 'Tafsir';
+
+  @override
+  String get translationTitle => 'Traduction';
+
+  @override
+  String get translationNone => 'Aucune';
+
+  @override
+  String get footnotesTitle => 'Notes';
+
+  @override
+  String tafsirCovers(int from, int to) {
+    return 'Couvre les versets $from à $to';
+  }
+
+  @override
+  String editionSource(String name) {
+    return 'Source : $name';
+  }
 }

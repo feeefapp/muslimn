@@ -698,4 +698,26 @@ class L10nEn extends L10n {
   @override
   String get menuBarNoPlace =>
       'Choose your city in the app to see prayer times here.';
+
+  @override
+  String get tafsirTitle => 'Tafsir';
+
+  @override
+  String get translationTitle => 'Translation';
+
+  @override
+  String get translationNone => 'None';
+
+  @override
+  String get footnotesTitle => 'Notes';
+
+  @override
+  String tafsirCovers(int from, int to) {
+    return 'Covers ayat $from to $to';
+  }
+
+  @override
+  String editionSource(String name) {
+    return 'Source: $name';
+  }
 }

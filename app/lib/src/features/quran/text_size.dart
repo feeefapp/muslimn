@@ -53,7 +53,9 @@ class TextSizePanel extends StatelessWidget {
                       for (var i = 0; i < 4; i++)
                         ui.SegmentOption<int>(
                           value: i,
-                          label: context.muslimn.number(const [24, 28, 34, 40][i]),
+                          label: context.muslimn.number(
+                            const [24, 28, 34, 40][i],
+                          ),
                         ),
                     ],
                   ),

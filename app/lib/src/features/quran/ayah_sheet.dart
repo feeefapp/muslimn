@@ -9,6 +9,7 @@ import '../../app/services.dart';
 import '../../data/models.dart';
 import '../../ui/format.dart';
 import '../../ui/theme.dart';
+import 'editions_ui.dart';
 
 /// "Al-Baqarah 2:255": the surah's name in the app language, then surah and ayah numbers.
 String ayahReference(BuildContext context, Ayah ayah) {
@@ -78,6 +79,10 @@ class AyahSheet extends StatelessWidget {
               ),
             ),
           ),
+          if (context.translationId case final id?)
+            _EditionSection(pack: id, ayah: ayah, title: l10n.translationTitle),
+          if (context.tafsirId case final id?)
+            _EditionSection(pack: id, ayah: ayah, title: l10n.tafsirTitle),
           if (ayah.sajdah != null)
             Padding(
               padding: inset,
@@ -96,6 +101,90 @@ class AyahSheet extends StatelessWidget {
                 ],
               ),
             ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A translation or a tafsir of one ayah: its text, a note when the text covers several ayat, its
+/// footnotes, and the credit line its licence requires.
+class _EditionSection extends StatelessWidget {
+  const _EditionSection({
+    required this.pack,
+    required this.ayah,
+    required this.title,
+  });
+
+  final String pack;
+  final Ayah ayah;
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final services = context.services;
+    final edition = services.editions.edition(pack);
+    final entry = services.editions.entry(pack, ayah.surah, ayah.number);
+    if (edition == null || entry == null) return const SizedBox.shrink();
+    final l10n = context.l10n;
+    final c = context.colors;
+    final type = context.type;
+    final muslimn = context.muslimn;
+    final sizes = ui.ThemeProvider.of(context).sizes;
+    final inset = EdgeInsets.symmetric(horizontal: sizes.listInset);
+    final direction = editionDirection(edition);
+    final arabic = edition.language == 'ar';
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 8,
+        children: [
+          Padding(
+            padding: inset,
+            child: Text(title, style: type.label.copyWith(color: c.muted)),
+          ),
+          DecoratedBox(
+            decoration: ShapeDecoration(
+              color: c.soft,
+              shape: ui.SuperellipseBorder(radius: sizes.listRadius),
+            ),
+            child: Padding(
+              padding: EdgeInsets.all(sizes.listInset),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 10,
+                children: [
+                  if (entry.coversSeveral)
+                    Text(
+                      muslimn.digits(
+                        l10n.tafsirCovers(entry.firstAyah, entry.lastAyah),
+                      ),
+                      style: type.caption,
+                    ),
+                  Text(
+                    entry.text,
+                    textDirection: direction,
+                    textAlign: TextAlign.start,
+                    style: arabic
+                        ? type
+                              .quran(0, c.ink)
+                              .copyWith(fontSize: 20, height: 1.9)
+                        : type.body,
+                  ),
+                  if (entry.footnotes != null) ...[
+                    Text(l10n.footnotesTitle, style: type.label),
+                    Text(
+                      entry.footnotes!,
+                      textDirection: direction,
+                      style: type.bodySmall.copyWith(color: c.muted),
+                    ),
+                  ],
+                  Text(l10n.editionSource(edition.title), style: type.caption),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );

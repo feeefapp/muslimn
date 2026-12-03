@@ -8,6 +8,8 @@
 # The dev-signed pack the app bundles for local runs; `make app-pack` creates it, release CI replaces it.
 /app/assets/packs/*
 !/app/assets/packs/.gitkeep
+/app/assets/editions/*
+!/app/assets/editions/.gitkeep
 # Local signing keys. The release key never lives on a dev machine.
 *.key
 *.secret

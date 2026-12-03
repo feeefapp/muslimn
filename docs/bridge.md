@@ -42,6 +42,9 @@ code generator to keep in sync. The Dart side is [`app/lib/src/engine/engine.dar
 | `quran.resolve` | `reference` (such as `2:255`), optional `pack` | the ayah |
 | `quran.page` / `quran.juz` | `page` / `juz`, optional `pack` | the ayat of a mushaf page or a juz |
 | `quran.search` | `query`, optional `limit`, `prefix`, `phrase`, `pack` | list of `{ayah, rank, spans}`; `spans` are the matched character ranges, for highlighting |
+| `edition.entry` | `pack`, `surah`, `number` | the translation or tafsir text that covers that ayah (`{surah, first_ayah, last_ayah, text, footnotes}`), or `null` |
+| `edition.surah` | `pack`, `surah` | every entry of the edition for that surah |
+| `edition.search` | `pack`, `query`, optional `limit`, `prefix`, `phrase` | list of `{entry, rank, spans}` |
 | `prayer.methods` | none | the supported calculation methods and their parameters |
 | `prayer.times` | `latitude`, `longitude`, `date`, then `method` with optional `adjustments` and `asr`, or a full `params` | `{today, tomorrow, sunnah}`: UTC instants, plus the middle and last third of the night |
 | `hijri.from_gregorian` | `date`, optional `adjust` (days, -2..2) | `{year, month, day, basis}`; `basis` is `tabular_civil`: a rule that can differ from a country's announcement by a day |

@@ -3,12 +3,13 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart' show WidgetsBinding;
+import 'package:flutter/widgets.dart' show WidgetsBinding, debugPrint;
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 
 import '../auth/feeef_auth.dart';
+import '../data/edition_repository.dart';
 import '../data/places.dart';
 import '../data/prayer_service.dart';
 import '../data/quran_repository.dart';
@@ -68,7 +69,32 @@ abstract final class Bootstrap {
       'keys': (trust ?? TrustConfig.fromEnvironment()).keys,
       'dev': (trust ?? TrustConfig.fromEnvironment()).developmentKey,
     });
-    await _ensureBasePack(core, assets, supportDir);
+    await _ensurePack(
+      core,
+      assets,
+      supportDir,
+      id: basePackId,
+      db: 'assets/packs/base.db.zst',
+      manifest: 'assets/packs/manifest.json',
+      signature: 'assets/packs/manifest.sig',
+    );
+    // The bundled translations and tafsir. A missing one (a build made without `make app-pack`)
+    // only means that edition is not offered; the Quran itself never depends on them.
+    for (final id in EditionRepository.bundledIds) {
+      try {
+        await _ensurePack(
+          core,
+          assets,
+          supportDir,
+          id: id,
+          db: 'assets/editions/$id.db.zst',
+          manifest: 'assets/editions/$id.manifest.json',
+          signature: 'assets/editions/$id.manifest.sig',
+        );
+      } on Object catch (e) {
+        debugPrint('edition $id unavailable: $e');
+      }
+    }
 
     final prayer = PrayerService(core);
     final settings = await Settings.load(
@@ -87,6 +113,7 @@ abstract final class Bootstrap {
     return Services(
       engine: core,
       quran: QuranRepository(core),
+      editions: EditionRepository(core),
       prayer: prayer,
       places: await Places.load(assets),
       settings: settings,
@@ -118,6 +145,7 @@ abstract final class Bootstrap {
     return Services(
       engine: core,
       quran: QuranRepository(core),
+      editions: EditionRepository(core),
       prayer: prayer,
       places: await Places.load(bundle ?? rootBundle),
       settings: settings,
@@ -133,19 +161,21 @@ abstract final class Bootstrap {
     );
   }
 
-  /// Installs the bundled base pack on first launch or when the app ships a newer one, then
-  /// opens it. A pack that is already installed opens without touching the bundled copy.
-  static Future<void> _ensureBasePack(
+  /// Installs a bundled pack on first launch or when the app ships a newer one, then opens it. A
+  /// pack that is already installed opens without touching the bundled copy.
+  static Future<void> _ensurePack(
     Engine core,
     AssetBundle assets,
-    Directory support,
-  ) async {
+    Directory support, {
+    required String id,
+    required String db,
+    required String manifest,
+    required String signature,
+  }) async {
     final root = Directory(p.join(support.path, 'packs'));
-    final installed = Directory(p.join(root.path, basePackId));
+    final installed = Directory(p.join(root.path, id));
 
-    final bundledManifest = await assets.loadString(
-      'assets/packs/manifest.json',
-    );
+    final bundledManifest = await assets.loadString(manifest);
     final bundledVersion =
         (jsonDecode(bundledManifest) as Map<String, dynamic>)['version']
             as String;
@@ -153,11 +183,11 @@ abstract final class Bootstrap {
     String? installedVersion;
     if (installed.existsSync()) {
       try {
-        final manifest = core.call('pack.open', {
+        final opened = core.call('pack.open', {
           'dir': installed.path,
           'quick': true,
         }) as Map;
-        installedVersion = manifest['version'] as String;
+        installedVersion = opened['version'] as String;
       } on EngineException {
         installedVersion =
             null; // Damaged or untrusted: reinstall from the bundled copy.
@@ -168,12 +198,12 @@ abstract final class Bootstrap {
       return;
     }
 
-    final staging = Directory(p.join(support.path, 'staging'));
+    final staging = Directory(p.join(support.path, 'staging-$id'));
     if (staging.existsSync()) staging.deleteSync(recursive: true);
     staging.createSync(recursive: true);
     try {
-      Future<String> stage(String name) async {
-        final data = await assets.load('assets/packs/$name');
+      Future<String> stage(String asset, String name) async {
+        final data = await assets.load(asset);
         final path = p.join(staging.path, name);
         await File(path).writeAsBytes(
           data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
@@ -181,13 +211,13 @@ abstract final class Bootstrap {
         return path;
       }
 
-      final download = await stage('base.db.zst');
-      final manifest = await stage('manifest.json');
-      final signature = await stage('manifest.sig');
+      final download = await stage(db, '$id.db.zst');
+      final manifestFile = await stage(manifest, 'manifest.json');
+      final signatureFile = await stage(signature, 'manifest.sig');
       core.call('pack.install', {
         'download': download,
-        'manifest': manifest,
-        'signature': signature,
+        'manifest': manifestFile,
+        'signature': signatureFile,
         'root': root.path,
       });
     } finally {

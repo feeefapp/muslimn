@@ -5,6 +5,7 @@
 //! muslimn-packer fetch [--pin] [ID...]    download raw datasets, verify pinned hashes
 //! muslimn-packer keygen --out FILE        create a signing key
 //! muslimn-packer build-base --out DIR     build, check and sign the Quran base pack
+//! muslimn-packer build-edition ID --pack-id P --out DIR   build a translation or tafsir pack from a QuranEnc edition
 //! muslimn-packer verify DIR               re-verify a pack: signature, hashes, and the Quran checks
 //! ```
 
@@ -12,6 +13,7 @@
 #![allow(clippy::print_stdout, clippy::print_stderr)]
 
 mod assemble;
+mod edition;
 mod fetch;
 mod integrity;
 mod sources;
@@ -24,8 +26,9 @@ use anyhow::{Context, Result, bail, ensure};
 use clap::{Args, Parser, Subcommand};
 use muslimn_pack::build::{
     PackSpec, dev_signing_key, generate_signing_key, signing_key_from_hex, write_base_pack,
+    write_edition_pack,
 };
-use muslimn_pack::{Pack, SigningKey, SourceRef, Verifier};
+use muslimn_pack::{Pack, PackKind, SigningKey, SourceRef, Verifier};
 use serde::Deserialize;
 
 use sources::{Dataset, SourcesFile};
@@ -78,6 +81,22 @@ enum Command {
         #[arg(long)]
         pin: bool,
     },
+    /// Build, check and sign a translation or tafsir pack from a QuranEnc edition.
+    BuildEdition {
+        #[command(flatten)]
+        signing: Signing,
+        /// Dataset id in sources.json (a QuranEnc translation or tafsir).
+        dataset: String,
+        /// Pack id (kebab-case), for example `tr-fr-hamidullah`.
+        #[arg(long)]
+        pack_id: String,
+        /// Content version, `YYYY.MM.N`.
+        #[arg(long, default_value = "2026.12.0")]
+        version: String,
+        /// Output directory.
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Re-verify a built pack (signature, hashes) and re-run the Quran integrity checks on its contents.
     Verify {
         /// Pack directory.
@@ -129,6 +148,13 @@ fn main() -> Result<()> {
             ref out,
             pin,
         } => build_base(&cli, signing, out, pin),
+        Command::BuildEdition {
+            ref signing,
+            ref dataset,
+            ref pack_id,
+            ref version,
+            ref out,
+        } => build_edition(&cli, signing, dataset, pack_id, version, out),
         Command::Verify {
             ref dir,
             ref pubkeys,
@@ -334,6 +360,77 @@ fn build_base(cli: &Cli, signing: &Signing, out: &Path, pin: bool) -> Result<()>
     println!(
         "  public key {}",
         hex::encode(signer.verifying_key().as_bytes())
+    );
+    Ok(())
+}
+
+fn build_edition(
+    cli: &Cli,
+    signing: &Signing,
+    dataset_id: &str,
+    pack_id: &str,
+    version: &str,
+    out: &Path,
+) -> Result<()> {
+    let sources = SourcesFile::load(&cli.sources)?;
+    let signer = load_signer(signing)?;
+    let ds = sources.dataset(dataset_id)?.clone();
+    ds.require_cleared()?;
+    let kind = match ds.kind.as_str() {
+        "translation" => PackKind::Translation,
+        "tafsir" => PackKind::Tafsir,
+        other => bail!("{dataset_id} is a {other} dataset, not a translation or tafsir"),
+    };
+    let path = ds.raw_path(&cli.raw)?;
+    ensure!(
+        path.exists(),
+        "{}: {} is missing; run `muslimn-packer fetch {}`",
+        ds.id,
+        path.display(),
+        ds.id
+    );
+    let pinned = ds.sha256.as_deref().with_context(|| {
+        format!("{}: sha256 is not pinned; run `muslimn-packer fetch --pin {}`", ds.id, ds.id)
+    })?;
+    let actual = fetch::sha256_of_file(&path)?;
+    ensure!(actual == pinned, "{}: raw file has sha256 {actual}, sources.json pins {pinned}", ds.id);
+
+    // The Quran the edition explains: ayah counts per surah come from the reviewed Tanzil record.
+    let text_ds = sources.dataset("tanzil-uthmani")?;
+    let counts: Vec<u16> = text_ds
+        .integrity
+        .as_ref()
+        .and_then(|i| i.get("ayat_per_surah"))
+        .and_then(|a| serde_json::from_value(a.clone()).ok())
+        .context("tanzil-uthmani has no integrity.ayat_per_surah")?;
+    let entries = edition::read_quranenc(&path, &counts)?;
+
+    let mut extra_meta = BTreeMap::new();
+    extra_meta.insert(
+        "license_notice".to_owned(),
+        ds.license.attribution.clone().unwrap_or_default(),
+    );
+    for key in ["quranenc_key", "edition_version", "last_update"] {
+        if let Some(value) = ds.integrity_str(key) {
+            extra_meta.insert(key.to_owned(), value.to_owned());
+        }
+    }
+    let spec = PackSpec {
+        id: pack_id.to_owned(),
+        version: version.to_owned(),
+        language: Some(ds.language.clone()),
+        sources: vec![source_ref(&ds)],
+        extra_meta,
+    };
+    let manifest = write_edition_pack(&spec, kind, &entries, out, &signer)
+        .map_err(|e| anyhow::anyhow!("{e}"))?;
+    println!(
+        "built {} {} ({} entries, {} bytes, download {} bytes)",
+        manifest.id,
+        manifest.version,
+        manifest.counts.get("entries").copied().unwrap_or_default(),
+        manifest.database.size,
+        manifest.download.as_ref().map_or(0, |d| d.size)
     );
     Ok(())
 }

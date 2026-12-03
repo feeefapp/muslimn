@@ -29,11 +29,12 @@ when it works and is tested; "blocked" items wait on a licence or a decision and
 - [x] A8 Screenshots at three window sizes checked, widget tests for the breakpoints
 
 ## B. Translations and tafsir
-- [ ] B1 Packer: translation kind; fr Hamidullah and en Saheeh from QuranEnc, pinned, notice kept
-- [ ] B2 Packer: tafsir kind; Muyassar and Mukhtasar, Tabari, Ibn Kathir, Baghawi, Jalalayn
-- [ ] B3 Pack reader and bridge: translation and tafsir by ayah, tafsir search
+- [x] B1 Packer: translation kind; fr Hamidullah and en Saheeh from QuranEnc, pinned, notice kept
+- [x] B2a Tafsir kind; Muyassar bundled
+- [ ] B2b Classical tafsirs (Tabari, Ibn Kathir, Baghawi, Jalalayn) from the Quranpedia dump as downloadable packs
+- [x] B3 Pack reader and bridge: translation and tafsir by ayah, tafsir search
 - [ ] B4 Optional signed packs: download, verify, install, remove (reuses atomic install)
-- [ ] B5 Reader UI: translation under each ayah, edition picker, tafsir sheet per ayah
+- [x] B5 Reader UI: translation under each ayah, edition picker, tafsir sheet per ayah
 - [ ] B6 Attribution: QuranEnc seven terms and Quranpedia credit in About and each pack
 - [ ] B7 MCP tools for translation and tafsir
 - [ ] B8 Tests: counts per edition verified, search under 50 ms

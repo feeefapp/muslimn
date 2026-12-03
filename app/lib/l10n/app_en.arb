@@ -429,5 +429,28 @@
   "menuBarLoginApproval": "Allow مسلمٌ in System Settings, under Login Items, to finish.",
   "menuBarLoginOpenSettings": "Open Login Items",
   "menuBarQuit": "Quit",
-  "menuBarNoPlace": "Choose your city in the app to see prayer times here."
+  "menuBarNoPlace": "Choose your city in the app to see prayer times here.",
+  "tafsirTitle": "Tafsir",
+  "translationTitle": "Translation",
+  "translationNone": "None",
+  "footnotesTitle": "Notes",
+  "tafsirCovers": "Covers ayat {from} to {to}",
+  "@tafsirCovers": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "editionSource": "Source: {name}",
+  "@editionSource": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -128,6 +128,7 @@ void main() {
       home: const ReaderScreen(surah: 32, initialAyah: 15),
       extra: {
         'bookmarks': ['32:15'],
+        'translation': '',
       },
       after: () async {
         final mark = find.byWidgetPredicate(

@@ -9,7 +9,9 @@ import '../../ui/format.dart';
 import '../../ui/marker.dart';
 import '../../ui/theme.dart';
 import '../../ui/kit.dart';
+import '../../data/edition_repository.dart';
 import 'ayah_sheet.dart';
+import 'editions_ui.dart';
 import 'text_size.dart';
 
 /// Reads one surah, either flowing like a mushaf page or one ayah per block. Tapping an ayah
@@ -61,6 +63,11 @@ class _ReaderScreenState extends State<ReaderScreen> {
     );
   }
 
+  /// One ayah per block: the person's choice, or always while a translation is shown (it sits under
+  /// each ayah, which a flowing page has no room for).
+  bool get _byVerse =>
+      context.services.settings.readerByVerse || context.translationId != null;
+
   GlobalKey _key(int firstAyah) => _keys.putIfAbsent(firstAyah, GlobalKey.new);
 
   /// The first ayah of the block (a paragraph in flow mode, the ayah itself otherwise) that
@@ -71,7 +78,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
   void _scrollToInitial() {
     final initial = widget.initialAyah;
     if (initial == null || initial <= 1 || !mounted) return;
-    final byVerse = context.services.settings.readerByVerse;
+    final byVerse = _byVerse;
     final target = _keys[_blockStart(initial, byVerse)]?.currentContext;
     if (target != null) {
       Scrollable.ensureVisible(
@@ -92,7 +99,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
         ? viewport.localToGlobal(Offset.zero).dy
         : 0.0;
     final top = origin + _topReserve;
-    final byVerse = context.services.settings.readerByVerse;
+    final byVerse = _byVerse;
     final starts = byVerse
         ? [for (final a in _ayat) a.number]
         : [for (var i = 1; i <= _ayat.length; i += _flowChunk) i];
@@ -142,7 +149,20 @@ class _ReaderScreenState extends State<ReaderScreen> {
       child: ListenableBuilder(
         listenable: settings,
         builder: (context, _) {
-          final byVerse = settings.readerByVerse;
+          final byVerse = _byVerse;
+          final translationId = context.translationId;
+          final translationEdition = translationId == null
+              ? null
+              : services.editions.edition(translationId);
+          final translations = translationId == null
+              ? const <int, EditionEntry>{}
+              : {
+                  for (final e in services.editions.surah(
+                    translationId,
+                    _surah.id,
+                  ))
+                    e.firstAyah: e,
+                };
           final style = context.type.quran(
             settings.quranSize,
             context.colors.ink,
@@ -160,11 +180,16 @@ class _ReaderScreenState extends State<ReaderScreen> {
                 ui.IconButton(
                   variant: ui.ButtonVariant.text,
                   appearance: ui.ButtonAppearance.toolbar,
-                  ariaLabel: byVerse
+                  ariaLabel: settings.readerByVerse
                       ? l10n.readerPageMode
                       : l10n.readerSurahMode,
-                  icon: Icon(byVerse ? DeenIcons.bookOpenText : DeenIcons.list),
-                  onClick: () => settings.setReaderByVerse(!byVerse),
+                  icon: Icon(
+                    settings.readerByVerse
+                        ? DeenIcons.bookOpenText
+                        : DeenIcons.list,
+                  ),
+                  onClick: () =>
+                      settings.setReaderByVerse(!settings.readerByVerse),
                 ),
                 ui.IconButton(
                   variant: ui.ButtonVariant.text,
@@ -200,6 +225,10 @@ class _ReaderScreenState extends State<ReaderScreen> {
                             style: style,
                             selected: _selected == a.number,
                             bookmarked: settings.bookmarks.contains(a.key),
+                            translation: translations[a.number]?.text,
+                            translationDirection: translationEdition == null
+                                ? TextDirection.ltr
+                                : editionDirection(translationEdition),
                             onTap: () => _open(a),
                           ),
                         )
@@ -406,12 +435,18 @@ class _VerseBlock extends StatefulWidget {
     required this.selected,
     required this.bookmarked,
     required this.onTap,
+    this.translation,
+    this.translationDirection = TextDirection.ltr,
   });
 
   final Ayah ayah;
   final TextStyle style;
   final bool selected;
   final bool bookmarked;
+
+  /// The translation of this ayah, shown under it.
+  final String? translation;
+  final TextDirection translationDirection;
   final VoidCallback onTap;
 
   @override
@@ -478,6 +513,15 @@ class _VerseBlockState extends State<_VerseBlock> {
                   textAlign: TextAlign.start,
                   style: widget.style,
                 ),
+                if (widget.translation != null) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    widget.translation!,
+                    textDirection: widget.translationDirection,
+                    textAlign: TextAlign.start,
+                    style: context.type.body.copyWith(color: c.muted),
+                  ),
+                ],
               ],
             ),
           ),

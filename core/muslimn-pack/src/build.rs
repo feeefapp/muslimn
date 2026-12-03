@@ -14,7 +14,10 @@ use rusqlite::{Connection, params};
 use crate::error::Error;
 use crate::manifest::{FileInfo, MANIFEST_FORMAT, Manifest, PackKind, SourceRef};
 use crate::quran::{Ayah, Place, Surah};
-use crate::schema::{APPLICATION_ID, BASE_SCHEMA_SQL, PAGE_SIZE, SCHEMA_VERSION};
+use crate::edition::Entry;
+use crate::schema::{
+    APPLICATION_ID, BASE_SCHEMA_SQL, EDITION_SCHEMA_SQL, PAGE_SIZE, SCHEMA_VERSION,
+};
 use crate::verify::{SignatureFile, key_id, sha256_file};
 
 /// What identifies a pack being built.
@@ -102,12 +105,38 @@ pub fn write_base_pack(
 
     write_database(spec, surahs, ayat, &db_path)?;
 
-    let (sha256, size) = sha256_file(&db_path)?;
-    let download = compress(&db_path, &out_dir.join(format!("{db_name}.zst")))?;
+    seal(
+        spec,
+        PackKind::Base,
+        BTreeMap::from([
+            ("surahs".to_owned(), surahs.len() as u64),
+            ("ayat".to_owned(), ayat.len() as u64),
+        ]),
+        &db_path,
+        out_dir,
+        signer,
+    )
+}
+
+/// Hashes and compresses the finished database, then writes and signs the manifest.
+fn seal(
+    spec: &PackSpec,
+    kind: PackKind,
+    counts: BTreeMap<String, u64>,
+    db_path: &Path,
+    out_dir: &Path,
+    signer: &SigningKey,
+) -> Result<Manifest, Error> {
+    let db_name = db_path
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    let (sha256, size) = sha256_file(db_path)?;
+    let download = compress(db_path, &out_dir.join(format!("{db_name}.zst")))?;
     let manifest = Manifest {
         format: MANIFEST_FORMAT,
         id: spec.id.clone(),
-        kind: PackKind::Base,
+        kind,
         version: spec.version.clone(),
         schema: SCHEMA_VERSION,
         language: spec.language.clone(),
@@ -117,10 +146,7 @@ pub fn write_base_pack(
             sha256,
         },
         download: Some(download),
-        counts: BTreeMap::from([
-            ("surahs".to_owned(), surahs.len() as u64),
-            ("ayat".to_owned(), ayat.len() as u64),
-        ]),
+        counts,
         sources: spec.sources.clone(),
     };
     // Re-parse our own bytes so an invalid id is rejected here, not on a user's phone.
@@ -134,6 +160,111 @@ pub fn write_base_pack(
     write_file(&out_dir.join("manifest.json"), &manifest_bytes)?;
     write_file(&out_dir.join("manifest.sig"), &signature.to_bytes()?)?;
     Ok(manifest)
+}
+
+/// Writes an edition pack (a translation or a tafsir): `out_dir/{id}.db`, `.db.zst`, `manifest.json`
+/// and `manifest.sig`. Entries must not overlap; they are stored in reading order.
+///
+/// # Errors
+///
+/// [`Error::Invalid`] for a kind that is not `Translation` or `Tafsir`, no entries, an empty text
+/// or overlapping entries; [`Error::Io`] and [`Error::Sqlite`] otherwise.
+pub fn write_edition_pack(
+    spec: &PackSpec,
+    kind: PackKind,
+    entries: &[Entry],
+    out_dir: &Path,
+    signer: &SigningKey,
+) -> Result<Manifest, Error> {
+    if !matches!(kind, PackKind::Translation | PackKind::Tafsir) {
+        return Err(Error::Invalid(format!("{kind:?} is not an edition kind")));
+    }
+    if entries.is_empty() {
+        return Err(Error::Invalid("an edition pack needs entries".into()));
+    }
+    let mut sorted: Vec<&Entry> = entries.iter().collect();
+    sorted.sort_by_key(|e| (e.surah, e.first_ayah));
+    for pair in sorted.windows(2) {
+        let (a, b) = (pair[0], pair[1]);
+        if a.surah == b.surah && a.last_ayah >= b.first_ayah {
+            return Err(Error::Invalid(format!(
+                "entries {}:{}-{} and {}:{}-{} overlap",
+                a.surah, a.first_ayah, a.last_ayah, b.surah, b.first_ayah, b.last_ayah
+            )));
+        }
+    }
+    if let Some(empty) = sorted.iter().find(|e| e.text.trim().is_empty()) {
+        return Err(Error::Invalid(format!(
+            "entry {}:{} has no text",
+            empty.surah, empty.first_ayah
+        )));
+    }
+    std::fs::create_dir_all(out_dir).map_err(|e| Error::io(out_dir, e))?;
+    let db_path = out_dir.join(format!("{}.db", spec.id));
+    for stale in [
+        db_path.clone(),
+        out_dir.join(format!("{}.db.zst", spec.id)),
+    ] {
+        match std::fs::remove_file(&stale) {
+            Ok(()) => {}
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+            Err(e) => return Err(Error::io(&stale, e)),
+        }
+    }
+
+    let mut conn = Connection::open(&db_path)?;
+    conn.pragma_update(None, "page_size", PAGE_SIZE)?;
+    conn.pragma_update(None, "journal_mode", "OFF")?;
+    conn.pragma_update(None, "synchronous", "OFF")?;
+    conn.pragma_update(None, "application_id", APPLICATION_ID)?;
+    conn.pragma_update(None, "user_version", SCHEMA_VERSION)?;
+    conn.execute_batch(EDITION_SCHEMA_SQL)?;
+    let tx = conn.transaction()?;
+    {
+        let mut insert = tx.prepare(
+            "INSERT INTO entry (surah, first_ayah, last_ayah, text, footnotes, text_norm)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+        )?;
+        for e in &sorted {
+            insert.execute(params![
+                e.surah,
+                e.first_ayah,
+                e.last_ayah,
+                e.text,
+                e.footnotes,
+                normalize_arabic(&e.text)
+            ])?;
+        }
+    }
+    {
+        let mut meta = tx.prepare("INSERT INTO meta (key, value) VALUES (?1, ?2)")?;
+        for (k, v) in [
+            ("pack_id", spec.id.as_str()),
+            ("pack_version", spec.version.as_str()),
+        ] {
+            meta.execute([k, v])?;
+        }
+        for (k, v) in &spec.extra_meta {
+            if matches!(k.as_str(), "pack_id" | "pack_version") {
+                return Err(Error::Invalid(format!("extra meta key {k:?} is reserved")));
+            }
+            meta.execute([k.as_str(), v.as_str()])?;
+        }
+    }
+    tx.execute("INSERT INTO entry_fts (entry_fts) VALUES ('rebuild')", [])?;
+    tx.execute("INSERT INTO entry_fts (entry_fts) VALUES ('optimize')", [])?;
+    tx.commit()?;
+    conn.execute_batch("VACUUM")?;
+    conn.close().map_err(|(_, e)| Error::Sqlite(e))?;
+
+    seal(
+        spec,
+        kind,
+        BTreeMap::from([("entries".to_owned(), sorted.len() as u64)]),
+        &db_path,
+        out_dir,
+        signer,
+    )
 }
 
 fn write_file(path: &Path, bytes: &[u8]) -> Result<(), Error> {

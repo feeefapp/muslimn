@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../auth/feeef_auth.dart';
+import '../data/edition_repository.dart';
 import '../data/places.dart';
 import '../data/prayer_service.dart';
 import '../data/quran_repository.dart';
@@ -13,6 +14,7 @@ class Services {
   Services({
     required this.engine,
     required this.quran,
+    required this.editions,
     required this.prayer,
     required this.places,
     required this.settings,
@@ -24,6 +26,9 @@ class Services {
 
   final Engine engine;
   final QuranRepository quran;
+
+  /// Translations and tafsir.
+  final EditionRepository editions;
   final PrayerService prayer;
   final Places places;
   final Settings settings;

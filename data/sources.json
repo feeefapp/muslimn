@@ -1033,7 +1033,7 @@
       "file": "french_hameedullah.sqlite",
       "format": "sqlite (zip also offered) and JSON API; csv/xml/pdf where listed",
       "version": "1.0.2",
-      "sha256": null,
+      "sha256": "8158f03268738d5d480b256fef7eec1141da4af5ee93290fe6d84f2e678cfcbf",
       "license": {
         "spdx": "LicenseRef-QuranEnc-Terms",
         "url": "https://quranenc.com/en/browse/french_hameedullah",
@@ -1159,7 +1159,7 @@
       "file": "english_saheeh.sqlite",
       "format": "sqlite (zip also offered) and JSON API; csv/xml/pdf where listed",
       "version": "1.1.2",
-      "sha256": null,
+      "sha256": "8e3feedb9b6735d60355c53aef9ebc4b86a8b995d118c0387e7e1bd93b67eddb",
       "license": {
         "spdx": "LicenseRef-QuranEnc-Terms",
         "url": "https://quranenc.com/en/browse/english_saheeh",
@@ -1869,7 +1869,7 @@
       "file": "arabic_moyassar.sqlite",
       "format": "sqlite (zip also offered) and JSON API",
       "version": "1.0.1",
-      "sha256": null,
+      "sha256": "fc13633092c980060a7bcf2b558e88bd276df6c801d8de53f96355ee9e6310c8",
       "license": {
         "spdx": "LicenseRef-QuranEnc-Terms",
         "url": "https://quranenc.com/en/browse/arabic_moyassar",

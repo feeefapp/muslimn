@@ -31,6 +31,7 @@
 //! # }
 //! ```
 
+pub mod edition;
 pub mod error;
 pub mod manifest;
 pub mod quran;
@@ -44,6 +45,7 @@ pub mod build;
 pub mod install;
 
 pub use ed25519_dalek::{SigningKey, VerifyingKey};
+pub use edition::{EditionHit, Entry};
 pub use error::Error;
 pub use manifest::{FileInfo, Manifest, PackKind, SourceRef};
 pub use quran::{Ayah, Place, SearchHit, SearchOptions, Surah};

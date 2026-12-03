@@ -49,6 +49,8 @@ class Settings extends ChangeNotifier {
   Place? _place;
   int _quranSize = 1;
   bool _readerByVerse = false;
+  String? _translation; // null: the language's default; '' none; else a pack id
+  String _tafsir = 'tafsir-ar-muyassar';
   bool _onboarded = false;
   bool _remindersOn = false;
   Set<Prayer> _reminderPrayers = {...defaultReminderPrayers};
@@ -74,6 +76,12 @@ class Settings extends ChangeNotifier {
 
   /// Reader layout: false flows the text like a mushaf page, true shows one ayah per block.
   bool get readerByVerse => _readerByVerse;
+
+  /// The translation pack id the person chose: `''` for none, null to follow the language.
+  String? get translation => _translation;
+
+  /// The tafsir pack id shown under an ayah's actions.
+  String get tafsir => _tafsir;
   bool get onboarded => _onboarded;
 
   /// Whether prayer reminders are on. Off until the person turns them on, which is also when the
@@ -119,6 +127,8 @@ class Settings extends ChangeNotifier {
     _hijriAdjust = (_prefs.getInt('hijriAdjust') ?? 0).clamp(-2, 2);
     _quranSize = (_prefs.getInt('quranSize') ?? 1).clamp(0, 3);
     _readerByVerse = _prefs.getBool('readerByVerse') ?? false;
+    _translation = _prefs.getString('translation');
+    _tafsir = _prefs.getString('tafsir') ?? _tafsir;
     _onboarded = _prefs.getBool('onboarded') ?? false;
     _remindersOn = _prefs.getBool('remindersOn') ?? false;
     final stored = _prefs.getStringList('reminderPrayers');
@@ -210,6 +220,20 @@ class Settings extends ChangeNotifier {
   Future<void> setQuranSize(int v) {
     _quranSize = v.clamp(0, 3);
     return _save(() => _prefs.setInt('quranSize', _quranSize));
+  }
+
+  Future<void> setTranslation(String? v) {
+    _translation = v;
+    return _save(
+      () => v == null
+          ? _prefs.remove('translation')
+          : _prefs.setString('translation', v),
+    );
+  }
+
+  Future<void> setTafsir(String v) {
+    _tafsir = v;
+    return _save(() => _prefs.setString('tafsir', v));
   }
 
   Future<void> setReaderByVerse(bool v) {

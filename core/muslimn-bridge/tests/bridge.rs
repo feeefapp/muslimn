@@ -288,6 +288,8 @@ fn trust_install_open_and_read_a_pack() {
             .len(),
         0
     );
+
+    edition_pack_is_readable_through_the_bridge();
 }
 
 #[test]
@@ -320,4 +322,37 @@ fn the_c_abi_round_trips_and_survives_bad_input() {
         text
     };
     assert!(answer.contains("bad_request"), "{answer}");
+}
+
+/// Called from the trust test: it shares that test's process-wide key set and open packs.
+fn edition_pack_is_readable_through_the_bridge() {
+    use muslimn_pack::build::write_edition_pack;
+    use muslimn_pack::{Entry, PackKind};
+    let dir = tempfile::tempdir().unwrap();
+    let key = dev_signing_key();
+    let entries = vec![
+        Entry { surah: 1, first_ayah: 1, last_ayah: 1, text: "Au nom d'Allah".into(), footnotes: None },
+        Entry { surah: 1, first_ayah: 2, last_ayah: 3, text: "Louange à Allah, le Miséricordieux".into(), footnotes: Some("n".into()) },
+    ];
+    let spec = PackSpec {
+        id: "tr-fr-bridge-test".into(),
+        version: "2026.12.0".into(),
+        language: Some("fr".into()),
+        sources: Vec::new(),
+        extra_meta: std::collections::BTreeMap::new(),
+    };
+    write_edition_pack(&spec, PackKind::Translation, &entries, dir.path(), &key).unwrap();
+    ok("trust.configure", json!({ "dev": true }));
+    let manifest = ok("pack.open", json!({ "dir": dir.path() }));
+    assert_eq!(manifest["id"], "tr-fr-bridge-test");
+
+    let entry = ok("edition.entry", json!({ "pack": "tr-fr-bridge-test", "surah": 1, "number": 3 }));
+    assert_eq!(entry["first_ayah"], 2);
+    assert_eq!(entry["footnotes"], "n");
+    assert_eq!(ok("edition.entry", json!({ "pack": "tr-fr-bridge-test", "surah": 2, "number": 1 })), Value::Null);
+    assert_eq!(ok("edition.surah", json!({ "pack": "tr-fr-bridge-test", "surah": 1 })).as_array().unwrap().len(), 2);
+    let hits = ok("edition.search", json!({ "pack": "tr-fr-bridge-test", "query": "miseric" }));
+    assert_eq!(hits.as_array().unwrap().len(), 1);
+    assert_eq!(err_code("edition.entry", json!({ "pack": "nope", "surah": 1, "number": 1 })), "no_pack");
+    assert_eq!(err_code("edition.entry", json!({ "surah": 1, "number": 1 })), "bad_request");
 }

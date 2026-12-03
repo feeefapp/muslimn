@@ -196,5 +196,11 @@
   "menuBarLoginApproval": "اسمح لـ«مسلمٌ» في إعدادات النظام، ضمن عناصر تسجيل الدخول، لإتمام التفعيل.",
   "menuBarLoginOpenSettings": "فتح عناصر تسجيل الدخول",
   "menuBarQuit": "إنهاء",
-  "menuBarNoPlace": "اختر مدينتك في التطبيق لتظهر مواقيت الصلاة هنا."
+  "menuBarNoPlace": "اختر مدينتك في التطبيق لتظهر مواقيت الصلاة هنا.",
+  "tafsirTitle": "التفسير",
+  "translationTitle": "الترجمة",
+  "translationNone": "بدون",
+  "footnotesTitle": "هوامش",
+  "tafsirCovers": "يشمل الآيات {from} إلى {to}",
+  "editionSource": "المصدر: {name}"
 }
