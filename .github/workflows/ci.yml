@@ -22,7 +22,7 @@ jobs:
     name: Rust (fmt, clippy, tests, docs)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # The toolchain is pinned in rust-toolchain.toml; rustup installs it on first use.
       - run: rustup show
       - uses: Swatinem/rust-cache@v2
@@ -41,14 +41,14 @@ jobs:
     name: Dependencies (licenses, advisories, bans)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: EmbarkStudios/cargo-deny-action@v2
 
   conformance:
     name: Conformance vectors are current
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v4
         with:
           version: 9.12.2
@@ -63,7 +63,7 @@ jobs:
     name: Icon font and fonts rebuild identically
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v4
         with:
           version: 9.12.2
@@ -82,7 +82,7 @@ jobs:
     name: Flutter app (analyze, tests that need no pack)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: rustup show
       - uses: Swatinem/rust-cache@v2
       - uses: subosito/flutter-action@v2
@@ -102,7 +102,7 @@ jobs:
     name: macOS app builds (debug, with the menu bar panel)
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: rustup show
       - uses: Swatinem/rust-cache@v2
       - uses: subosito/flutter-action@v2
@@ -122,7 +122,7 @@ jobs:
     # job runs only when a maintainer has made it available as the TANZIL_TEXT_B64 secret.
     if: ${{ github.event_name == 'push' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: rustup show
       - uses: Swatinem/rust-cache@v2
       - name: Place the Tanzil text
