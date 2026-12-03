@@ -52,7 +52,7 @@ jobs:
       - uses: pnpm/action-setup@v4
         with:
           version: 9.12.2
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           # Exact patch version: the vectors carry local times from the bundled ICU time zone data
           # (Africa/Casablanca differs between Node 22 patch releases), so a floating 22 is not stable.
@@ -67,7 +67,7 @@ jobs:
       - uses: pnpm/action-setup@v4
         with:
           version: 9.12.2
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
       - uses: actions/setup-python@v5
