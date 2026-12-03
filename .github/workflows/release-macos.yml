@@ -1,6 +1,6 @@
 name: Release macOS
 
-# Builds the universal macOS app from a tag and attaches it to the release. The content pack is NOT
+# Builds the universal macOS app for a tag and attaches it to the release. The content pack is NOT
 # built here: its signing key never touches CI (docs/releasing.md). It is signed offline and published
 # first as a release named `packs-<pack version>`, whose assets this workflow downloads.
 #
@@ -11,9 +11,10 @@ name: Release macOS
 # Without the certificate the app is signed ad hoc and macOS will refuse it until the person removes the
 # quarantine flag; use that only to check the build.
 
+# Manual only. A tag must not start it: the releases are built, signed and notarized on the maintainer's
+# Mac (scripts/release-macos.sh) and this workflow, with --clobber, would replace those files with its own
+# build, which is not notarized unless the secrets above are set.
 on:
-  push:
-    tags: ["v*"]
   workflow_dispatch:
     inputs:
       tag:

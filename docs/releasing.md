@@ -77,7 +77,7 @@ the repository, made once with `keytool`). **Back that key up**: for Google Play
 the upload key, and a lost upload key needs a reset through Play support. Without the variable the build is
 debug-signed and must not be shipped.
 
-`.github/workflows/release-macos.yml` does the macOS steps 2 to 4 on a tag. It needs the secrets listed at its top
+`.github/workflows/release-macos.yml` does the macOS steps 2 to 4 when started by hand (never on a tag: it replaces the release's files). It needs the secrets listed at its top
 (the Developer ID certificate and, optionally, the notarization credentials).
 It never signs a pack: the signing key stays out of CI.
 
