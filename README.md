@@ -24,7 +24,7 @@ Website: <https://muslimn.apps.feeef.dev> · [Privacy policy](https://muslimn.ap
 > The app is signed with a Developer ID and **notarized by Apple**, so it opens normally. Check the download
 > against `SHA256SUMS.txt` on the release page.
 
-**Android (8 or later):** get `Muslimn-<version>-android.apk` from the same page (signed with the project's upload key, not from a store yet). iOS is in the repository; build it from source (see
+**Android (8 or later):** get `Muslimn-<version>-android.apk` from the same page (signed with the project's upload key, not from a store yet). iOS is on TestFlight (internal testing); you can also build it from source (see
 [Build from source](#build-from-source)). There is no store release yet.
 
 ## What it does
@@ -126,7 +126,7 @@ else; release packs are signed offline ([docs/releasing.md](docs/releasing.md)).
 |---|---|---|
 | 0 | Sources and licenses | done |
 | 1 | `muslimn-core` (prayer, qibla), pack format and packer, Quran base pack, conformance vectors | done |
-| 2 | App v1: Quran text, prayer times and reminders, qibla, ar/fr/en | built; macOS preview released, Android runs on an emulator, iOS unbuilt, audio open |
+| 2 | App v1: Quran text, prayer times and reminders, qibla, ar/fr/en | built; macOS preview released, Android in Play review, iOS on TestFlight, audio open |
 | 3 | Hadith and Tafsir packs | |
 | 4 | MCP server | built, stdio only ([docs/mcp.md](docs/mcp.md)); no hosted variant yet |
 | 5 | AI chat with citations | |

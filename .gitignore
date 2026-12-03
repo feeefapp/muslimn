@@ -15,3 +15,4 @@
 
 # Local path overrides (the Feeef UI kit from the working tree).
 pubspec_overrides.yaml
+app/ios/muslimn_bridge/build/

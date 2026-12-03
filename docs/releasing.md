@@ -77,6 +77,23 @@ the repository, made once with `keytool`). **Back that key up**: for Google Play
 the upload key, and a lost upload key needs a reset through Play support. Without the variable the build is
 debug-signed and must not be shipped.
 
+### iOS (TestFlight)
+
+Bundle `org.feeef.muslimn`, team `97L93HH6B4`, profile "Muslimn App Store" (App Store type, made through the App Store
+Connect API for the Apple Distribution certificate in the keychain). The build is local; Codemagic is not set up
+because it would need the API key pasted into its web form (`codemagic.yaml` is in the repository for when it is).
+
+1. Bundle the release pack and keys exactly as `scripts/release-android.sh` does, then
+   `flutter build ipa --release --build-name <v> --build-number <n> --export-options-plist <plist> --dart-define=MUSLIMN_PACK_KEYS=<keys>`
+   (plist: method `app-store-connect`, manual signing, the profile above). Needs the iOS platform component
+   (`xcodebuild -downloadPlatform iOS`) and `LANG=en_US.UTF-8` for CocoaPods.
+2. If the export fails with "Copy failed", Homebrew's `rsync` is shadowing the system one: export with
+   `PATH=/usr/bin:/bin:/usr/sbin:/sbin:/Applications/Xcode.app/Contents/Developer/usr/bin xcodebuild -exportArchive ...`.
+3. Upload: `xcrun altool --upload-app -f <ipa> -t ios --apiKey <id> --apiIssuer <issuer>` (key file in
+   `~/.appstoreconnect/private_keys`, removed afterwards). Then set the build's export compliance
+   (`usesNonExemptEncryption`: false, the app only verifies ed25519 signatures) and add testers to a TestFlight group.
+4. Build numbers must rise on every upload; Android's own counter is separate.
+
 `.github/workflows/release-macos.yml` does the macOS steps 2 to 4 when started by hand (never on a tag: it replaces the release's files). It needs the secrets listed at its top
 (the Developer ID certificate and, optionally, the notarization credentials).
 It never signs a pack: the signing key stays out of CI.
