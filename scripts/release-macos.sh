@@ -81,7 +81,7 @@ else
   echo "not notarized (set MUSLIMN_NOTARY_PROFILE to notarize)"
 fi
 
-rm "$out/stage/Applications"
+rm -f "$out/stage/Applications"
 ditto -c -k --keepParent "$app" "$out/$name.zip"
 rm -rf "$out/stage"
 cp "$pack"/base.db.zst "$pack"/manifest.json "$pack"/manifest.sig "$out"/
