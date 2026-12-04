@@ -720,4 +720,68 @@ class L10nFr extends L10n {
   String editionSource(String name) {
     return 'Source : $name';
   }
+
+  @override
+  String get playAyah => 'Lire à partir d’ici';
+
+  @override
+  String get audioListen => 'Écouter';
+
+  @override
+  String get audioPause => 'Pause';
+
+  @override
+  String get audioNext => 'Verset suivant';
+
+  @override
+  String get audioPrevious => 'Verset précédent';
+
+  @override
+  String get audioRepeatOff => 'Répétition : non';
+
+  @override
+  String get audioRepeatAyah => 'Répétition : verset';
+
+  @override
+  String get audioRepeatSurah => 'Répétition : sourate';
+
+  @override
+  String get audioSpeed => 'Vitesse';
+
+  @override
+  String get audioReciter => 'Récitateur';
+
+  @override
+  String get audioStop => 'Fermer le lecteur';
+
+  @override
+  String get audioOffline =>
+      'Récitation inaccessible. Vérifiez la connexion ou téléchargez la sourate.';
+
+  @override
+  String get audioCredit => 'Récitation d’EveryAyah.com';
+
+  @override
+  String get audioStorage => 'Récitations sur cet appareil';
+
+  @override
+  String get audioDownload => 'Télécharger la sourate';
+
+  @override
+  String get audioRemove => 'Supprimer le téléchargement';
+
+  @override
+  String get audioDownloaded => 'Sur cet appareil';
+
+  @override
+  String get audioNone => 'Aucune récitation téléchargée.';
+
+  @override
+  String audioUsed(String size) {
+    return 'Occupe $size';
+  }
+
+  @override
+  String get warshNote =>
+      'Récitation de Warsh. Le texte affiché est celui de Hafs.';
 }

@@ -48,11 +48,11 @@ when it works and is tested; "blocked" items wait on a licence or a decision and
 - [ ] C6 Qira'at differences (farsh al-huruf) data and UI
 
 ## D. Audio
-- [ ] D1 Decision record: upstream stream/download, no redistribution, reciter credit
-- [ ] D2 Reciter catalog (including Warsh reciters) with each source's terms
+- [x] D1 Decision record: upstream stream/download, no redistribution, reciter credit
+- [x] D2 Reciter catalog (including Warsh reciters) with each source's terms
 - [ ] D3 Audio engine on macOS, Windows, Android, iOS; background and media controls
-- [ ] D4 Player: mini player, ayah-by-ayah highlight, repeat, speed
-- [ ] D5 Download manager per surah, storage screen
+- [x] D4 Player: mini player, ayah-by-ayah highlight, repeat, speed
+- [x] D5 Download manager per surah, storage screen
 - [ ] D6 Verified by real playback on macOS and Android
 
 ## E. Hadith

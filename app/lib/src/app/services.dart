@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../audio/audio_controller.dart';
 import '../auth/feeef_auth.dart';
 import '../data/edition_repository.dart';
 import '../data/places.dart';
@@ -15,6 +16,7 @@ class Services {
     required this.engine,
     required this.quran,
     required this.editions,
+    required this.audio,
     required this.prayer,
     required this.places,
     required this.settings,
@@ -29,6 +31,9 @@ class Services {
 
   /// Translations and tafsir.
   final EditionRepository editions;
+
+  /// Recitation: playback and downloads.
+  final AudioController audio;
   final PrayerService prayer;
   final Places places;
   final Settings settings;

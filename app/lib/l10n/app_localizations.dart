@@ -1316,6 +1316,126 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Source: {name}'**
   String editionSource(String name);
+
+  /// No description provided for @playAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Play from here'**
+  String get playAyah;
+
+  /// No description provided for @audioListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get audioListen;
+
+  /// No description provided for @audioPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get audioPause;
+
+  /// No description provided for @audioNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next ayah'**
+  String get audioNext;
+
+  /// No description provided for @audioPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous ayah'**
+  String get audioPrevious;
+
+  /// No description provided for @audioRepeatOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat: off'**
+  String get audioRepeatOff;
+
+  /// No description provided for @audioRepeatAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat: ayah'**
+  String get audioRepeatAyah;
+
+  /// No description provided for @audioRepeatSurah.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat: surah'**
+  String get audioRepeatSurah;
+
+  /// No description provided for @audioSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get audioSpeed;
+
+  /// No description provided for @audioReciter.
+  ///
+  /// In en, this message translates to:
+  /// **'Reciter'**
+  String get audioReciter;
+
+  /// No description provided for @audioStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Close player'**
+  String get audioStop;
+
+  /// No description provided for @audioOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t reach the recitation. Check your connection, or download the surah.'**
+  String get audioOffline;
+
+  /// No description provided for @audioCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Recitation from EveryAyah.com'**
+  String get audioCredit;
+
+  /// No description provided for @audioStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Recitations on this device'**
+  String get audioStorage;
+
+  /// No description provided for @audioDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download surah'**
+  String get audioDownload;
+
+  /// No description provided for @audioRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove download'**
+  String get audioRemove;
+
+  /// No description provided for @audioDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'On this device'**
+  String get audioDownloaded;
+
+  /// No description provided for @audioNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No downloaded recitations yet.'**
+  String get audioNone;
+
+  /// No description provided for @audioUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses {size}'**
+  String audioUsed(String size);
+
+  /// No description provided for @warshNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Warsh recitation. The text on screen is Hafs.'**
+  String get warshNote;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

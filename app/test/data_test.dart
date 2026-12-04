@@ -52,12 +52,12 @@ void main() {
     }
 
     test(
-      'the Maghreb defaults to 0-9, the rest of the Arabic world to ٠-٩',
+      'every country defaults to 0-9; ٠-٩ is opt-in',
       () async {
         expect((await load({}, 'DZ')).arabicIndicDigits, isFalse);
         expect((await load({}, 'MA')).arabicIndicDigits, isFalse);
-        expect((await load({}, 'EG')).arabicIndicDigits, isTrue);
-        expect((await load({}, null)).arabicIndicDigits, isTrue);
+        expect((await load({}, 'EG')).arabicIndicDigits, isFalse);
+        expect((await load({}, null)).arabicIndicDigits, isFalse);
       },
     );
 

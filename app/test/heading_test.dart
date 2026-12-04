@@ -1,9 +1,11 @@
+import 'dart:math' as math;
 // The compass stream's smoothing, and the qibla screen driven by a live heading.
 import 'dart:async';
 
 import 'package:muslimn/src/features/qibla/qibla_screen.dart';
 import 'package:muslimn/src/sensors/heading.dart';
 import 'package:muslimn/src/ui/kit.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -152,6 +154,102 @@ void main() {
       await settle(tester);
       expect(find.text('You face the qibla'), findsNothing);
       await tester.pumpWidget(const SizedBox());
+    });
+  });
+
+  testWidgets('arriving at the qibla gives one firm tap, leaving and returning another', (
+    tester,
+  ) async {
+    usePhone(tester);
+    await loadFonts(tester);
+    final taps = <String>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'HapticFeedback.vibrate') taps.add('${call.arguments}');
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    final headings = StreamController<double>.broadcast();
+    addTearDown(headings.close);
+    final services = await testServices(
+      tester,
+      headings: headings.stream,
+      prefs: {'language': 'en', 'onboarded': true, 'place': _algiers},
+    );
+    final q = services
+        .prayer
+        .qibla(services.settings.place!, services.now())
+        .magneticBearing;
+    await pumpApp(
+      tester,
+      services,
+      home: const MuslimnStack(label: 'Qibla', root: QiblaScreen()),
+    );
+    headings.add((q + 90) % 360);
+    await settle(tester);
+    taps.clear();
+    for (var step = 80; step >= 0; step -= 4) {
+      headings.add((q + step) % 360);
+      await tester.pump(const Duration(milliseconds: 40));
+    }
+    await settle(tester);
+    expect(find.text('You face the qibla'), findsOneWidget);
+    expect(taps.where((t) => t.contains('heavyImpact')), hasLength(1));
+    expect(taps.where((t) => t.contains('selectionClick')), isNotEmpty);
+    headings.add((q + 40) % 360);
+    await settle(tester);
+    taps.clear();
+    headings.add(q);
+    await settle(tester);
+    expect(taps.where((t) => t.contains('heavyImpact')), hasLength(1));
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  group('headingFromQuaternion', () {
+    double deg(double d) => d * math.pi / 180;
+    // Rotation about the vertical (z) axis by [a] degrees counter-clockwise seen from above.
+    double h(double a) =>
+        headingFromQuaternion(math.cos(deg(a) / 2), 0, 0, math.sin(deg(a) / 2));
+
+    test('flat: top of the phone is the heading, clockwise from north', () {
+      expect(h(0), closeTo(0, 1e-6));
+      expect(h(-90), closeTo(90, 1e-6)); // turned clockwise to face east
+      expect(h(90), closeTo(270, 1e-6));
+      expect(h(180), closeTo(180, 1e-6));
+    });
+
+    test('upright (phone standing, camera facing north) still reads north', () {
+      // Tilt the top of the phone up by 90 degrees about the east axis.
+      final half = deg(90) / 2;
+      expect(
+        headingFromQuaternion(math.cos(half), math.sin(half), 0, 0),
+        closeTo(0, 1e-6),
+      );
+    });
+
+    test('upright and facing east reads east, with no jump at 45 degrees of tilt', () {
+      double at(double tilt) {
+        // Face east (z rotation -90) then tilt about the phone's own x axis.
+        final qz = [math.cos(deg(-45)), 0.0, 0.0, math.sin(deg(-45))];
+        final qx = [math.cos(deg(tilt) / 2), math.sin(deg(tilt) / 2), 0.0, 0.0];
+        // q = qz * qx
+        final w = qz[0] * qx[0] - qz[1] * qx[1] - qz[2] * qx[2] - qz[3] * qx[3];
+        final x = qz[0] * qx[1] + qz[1] * qx[0] + qz[2] * qx[3] - qz[3] * qx[2];
+        final y = qz[0] * qx[2] - qz[1] * qx[3] + qz[2] * qx[0] + qz[3] * qx[1];
+        final z = qz[0] * qx[3] + qz[1] * qx[2] - qz[2] * qx[1] + qz[3] * qx[0];
+        return headingFromQuaternion(w, x, y, z);
+      }
+
+      for (final tilt in [0.0, 30.0, 44.0, 46.0, 60.0, 90.0]) {
+        expect(at(tilt), closeTo(90, 0.5), reason: 'tilt $tilt');
+      }
     });
   });
 }

@@ -14,6 +14,7 @@ import '../quran/editions_ui.dart';
 import '../../ui/kit.dart';
 import '../../ui/theme.dart';
 import '../quran/text_size.dart';
+import '../audio/player_bar.dart';
 import 'about_screen.dart';
 import 'prayer_settings_screen.dart';
 import 'reminders_screen.dart';
@@ -284,6 +285,23 @@ class _SettingsScreenState extends State<SettingsScreen>
                       title: l10n.tafsirTitle,
                       icon: DeenIcons.bookOpenText,
                     ),
+                  ui.ListRow(
+                    leading: const Icon(DeenIcons.headphones),
+                    title: Text(l10n.audioReciter),
+                    subtitle: Text(
+                      context.reciterName(context.services.audio.reciter),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    chevron: true,
+                    onClick: () => showReciterSheet(context),
+                  ),
+                  ui.ListRow(
+                    leading: const Icon(DeenIcons.download),
+                    title: Text(l10n.audioStorage),
+                    chevron: true,
+                    onClick: () => context.push(const AudioStorageScreen()),
+                  ),
                   Padding(
                     padding: const EdgeInsets.all(16),
                     child: TextSizePanel(sample: sample, title: true),

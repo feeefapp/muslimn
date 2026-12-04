@@ -29,6 +29,8 @@ dependencies:
       ref: 9044d03bf6b3ada7965f189a2ecf2141f941589d
   flutter_local_notifications: ^20.1.0
   flutter_rotation_sensor: ^0.4.1
+  just_audio: ^0.10.6
+  just_audio_windows: ^0.2.4
 dev_dependencies:
   flutter_test:
     sdk: flutter

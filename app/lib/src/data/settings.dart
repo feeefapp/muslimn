@@ -33,14 +33,12 @@ class Settings extends ChangeNotifier {
     return s;
   }
 
-  static const _westernDigitCountries = {'DZ', 'MA', 'TN', 'LY', 'MR', 'EH'};
-
   final SharedPreferences _prefs;
   String? _deviceCountry;
 
   String? _language; // null follows the device
   ThemeChoice _theme = ThemeChoice.system;
-  bool _arabicIndicDigits = true;
+  bool _arabicIndicDigits = false;
   bool _use24h = true;
   String?
   _method; // null: Algeria for Algerian places, else Muslim World League
@@ -51,6 +49,9 @@ class Settings extends ChangeNotifier {
   bool _readerByVerse = false;
   String? _translation; // null: the language's default; '' none; else a pack id
   String _tafsir = 'tafsir-ar-muyassar';
+  String _reciter = 'alafasy';
+  double _speed = 1;
+  int _repeat = 0; // 0 off, 1 the ayah, 2 the surah
   bool _onboarded = false;
   bool _remindersOn = false;
   Set<Prayer> _reminderPrayers = {...defaultReminderPrayers};
@@ -82,6 +83,15 @@ class Settings extends ChangeNotifier {
 
   /// The tafsir pack id shown under an ayah's actions.
   String get tafsir => _tafsir;
+
+  /// The reciter id (see `audio/reciters.dart`).
+  String get reciter => _reciter;
+
+  /// Playback speed, 0.5 to 2.
+  double get speed => _speed;
+
+  /// 0 off, 1 repeat the ayah, 2 repeat the surah.
+  int get repeat => _repeat;
   bool get onboarded => _onboarded;
 
   /// Whether prayer reminders are on. Off until the person turns them on, which is also when the
@@ -118,9 +128,8 @@ class Settings extends ChangeNotifier {
     _theme =
         ThemeChoice.values.asNameMap()[_prefs.getString('theme')] ??
         ThemeChoice.system;
-    _arabicIndicDigits =
-        _prefs.getBool('arabicIndicDigits') ??
-        !_westernDigitCountries.contains(deviceCountry);
+    // 0-9 everywhere by default, Arabic included; ٠-٩ is an opt-in in Settings.
+    _arabicIndicDigits = _prefs.getBool('arabicIndicDigits') ?? false;
     _use24h = _prefs.getBool('use24h') ?? true;
     _method = _prefs.getString('method');
     _hanafiAsr = _prefs.getBool('hanafiAsr') ?? false;
@@ -129,6 +138,9 @@ class Settings extends ChangeNotifier {
     _readerByVerse = _prefs.getBool('readerByVerse') ?? false;
     _translation = _prefs.getString('translation');
     _tafsir = _prefs.getString('tafsir') ?? _tafsir;
+    _reciter = _prefs.getString('reciter') ?? _reciter;
+    _speed = (_prefs.getDouble('speed') ?? 1).clamp(0.5, 2.0);
+    _repeat = (_prefs.getInt('repeat') ?? 0).clamp(0, 2);
     _onboarded = _prefs.getBool('onboarded') ?? false;
     _remindersOn = _prefs.getBool('remindersOn') ?? false;
     final stored = _prefs.getStringList('reminderPrayers');
@@ -234,6 +246,21 @@ class Settings extends ChangeNotifier {
   Future<void> setTafsir(String v) {
     _tafsir = v;
     return _save(() => _prefs.setString('tafsir', v));
+  }
+
+  Future<void> setReciter(String v) {
+    _reciter = v;
+    return _save(() => _prefs.setString('reciter', v));
+  }
+
+  Future<void> setSpeed(double v) {
+    _speed = v.clamp(0.5, 2.0);
+    return _save(() => _prefs.setDouble('speed', _speed));
+  }
+
+  Future<void> setRepeat(int v) {
+    _repeat = v.clamp(0, 2);
+    return _save(() => _prefs.setInt('repeat', _repeat));
   }
 
   Future<void> setReaderByVerse(bool v) {

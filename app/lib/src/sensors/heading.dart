@@ -15,11 +15,39 @@ import 'package:flutter_rotation_sensor/flutter_rotation_sensor.dart';
 Stream<double>? deviceHeadings() {
   if (kIsWeb || !RotationSensor.isPlatformSupported) return null;
   RotationSensor.referenceFrame = ReferenceFrame.magneticNorth;
+  // The default is 5 readings a second, which is what made the dial step. 50 a second feeds the
+  // per-frame smoothing in the qibla screen.
+  RotationSensor.samplingPeriod = SensorInterval.gameInterval;
   return smoothHeadings(
-    RotationSensor.orientationStream.map(
-      (event) => event.eulerAngles.azimuth * 180 / math.pi,
-    ),
+    RotationSensor.orientationStream.map((e) {
+      final q = e.quaternion;
+      return headingFromQuaternion(q.w, q.x, q.y, q.z);
+    }),
+    smoothing: 0.6,
+    minStep: 0.1,
   );
+}
+
+/// Compass heading in degrees clockwise from magnetic north for a device orientation quaternion
+/// (device to world, world x = east, y = north, z = up).
+///
+/// Euler azimuth breaks down when the phone is held upright, which is how people hold it to find
+/// the qibla: the heading then jumps. Instead this takes the direction the top of the phone points
+/// when it lies flat-ish, and the direction the back of the phone faces when it stands up; both
+/// agree at 45 degrees of tilt, so the switch is seamless.
+double headingFromQuaternion(double w, double x, double y, double z) {
+  // Top of the phone (device +y) in world coordinates.
+  final topEast = 2 * (x * y - z * w);
+  final topNorth = 1 - 2 * (x * x + z * z);
+  final topUp = 2 * (y * z + x * w);
+  double east = topEast;
+  double north = topNorth;
+  if (topUp.abs() > math.sqrt1_2) {
+    // Back of the phone (device -z) in world coordinates.
+    east = -2 * (x * z + y * w);
+    north = -2 * (y * z - x * w);
+  }
+  return (math.atan2(east, north) * 180 / math.pi + 360) % 360;
 }
 
 /// Steadies a raw compass stream: each reading moves a [smoothing] share of the way along the

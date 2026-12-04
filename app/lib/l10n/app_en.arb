@@ -452,5 +452,32 @@
         "type": "String"
       }
     }
-  }
+  },
+  "playAyah": "Play from here",
+  "audioListen": "Listen",
+  "audioPause": "Pause",
+  "audioNext": "Next ayah",
+  "audioPrevious": "Previous ayah",
+  "audioRepeatOff": "Repeat: off",
+  "audioRepeatAyah": "Repeat: ayah",
+  "audioRepeatSurah": "Repeat: surah",
+  "audioSpeed": "Speed",
+  "audioReciter": "Reciter",
+  "audioStop": "Close player",
+  "audioOffline": "Can’t reach the recitation. Check your connection, or download the surah.",
+  "audioCredit": "Recitation from EveryAyah.com",
+  "audioStorage": "Recitations on this device",
+  "audioDownload": "Download surah",
+  "audioRemove": "Remove download",
+  "audioDownloaded": "On this device",
+  "audioNone": "No downloaded recitations yet.",
+  "audioUsed": "Uses {size}",
+  "@audioUsed": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "warshNote": "Warsh recitation. The text on screen is Hafs."
 }

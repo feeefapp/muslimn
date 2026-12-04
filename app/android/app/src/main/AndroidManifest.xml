@@ -1,7 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Prayer reminders: the notification itself (Android 13+), an alarm at the exact minute the
          person can allow in Settings, and a re-plan after a reboot or an app update. Nothing else:
-         no location, no network. -->
+         no location. Network only for recitation audio (EveryAyah) when the person plays or downloads. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />

@@ -240,6 +240,16 @@ class _AyahActionsState extends State<_AyahActions> {
           label: widget.reference,
           actions: [
             ui.CommandAction(
+              id: 'play',
+              label: l10n.playAyah,
+              icon: const Icon(DeenIcons.play),
+              priority: 8,
+              onAction: () {
+                context.services.audio.play(ayah.surah, ayah.number);
+                Navigator.maybeOf(context)?.maybePop();
+              },
+            ),
+            ui.CommandAction(
               id: 'copy',
               label: plain ? l10n.copied : l10n.copyAyah,
               icon: Icon(plain ? DeenIcons.check : DeenIcons.copy),

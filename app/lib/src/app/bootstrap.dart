@@ -8,6 +8,8 @@ import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 
+import '../audio/audio_backend.dart';
+import '../audio/audio_controller.dart';
 import '../auth/feeef_auth.dart';
 import '../data/edition_repository.dart';
 import '../data/places.dart';
@@ -46,7 +48,7 @@ class TrustConfig {
 }
 
 /// Builds the app's services: opens the Rust core, makes sure the base pack is installed and
-/// open, loads places and settings. The only network the whole path touches is none.
+/// open, loads places and settings. Startup touches no network; audio streams only when the person plays or downloads a recitation.
 abstract final class Bootstrap {
   static const String basePackId = 'base';
 
@@ -60,6 +62,7 @@ abstract final class Bootstrap {
     DateTime Function()? now,
     Stream<double>? headings,
     ReminderScheduler? scheduler,
+    AudioBackend? audio,
   }) async {
     final core = engine ?? FfiEngine.open();
     final assets = bundle ?? rootBundle;
@@ -114,6 +117,7 @@ abstract final class Bootstrap {
       engine: core,
       quran: QuranRepository(core),
       editions: EditionRepository(core),
+      audio: _audio(core, settings, supportDir, audio ?? JustAudioBackend()),
       prayer: prayer,
       places: await Places.load(assets),
       settings: settings,
@@ -146,6 +150,7 @@ abstract final class Bootstrap {
       engine: core,
       quran: QuranRepository(core),
       editions: EditionRepository(core),
+      audio: _audio(core, settings, Directory.systemTemp, const SilentBackend()),
       prayer: prayer,
       places: await Places.load(bundle ?? rootBundle),
       settings: settings,
@@ -158,6 +163,21 @@ abstract final class Bootstrap {
         now: clock,
         deviceLocale: () => WidgetsBinding.instance.platformDispatcher.locale,
       ),
+    );
+  }
+
+  static AudioController _audio(
+    Engine core,
+    Settings settings,
+    Directory support,
+    AudioBackend backend,
+  ) {
+    final quran = QuranRepository(core);
+    return AudioController(
+      settings: settings,
+      backend: backend,
+      root: Directory(p.join(support.path, 'audio')),
+      ayahCount: (s) => quran.surah(s).ayahCount,
     );
   }
 

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:muslimn/src/app/app.dart';
+import 'package:muslimn/src/audio/audio_backend.dart';
 import 'package:muslimn/src/app/bootstrap.dart';
 import 'package:muslimn/src/app/services.dart';
 import 'package:muslimn/src/features/prayer/sky.dart';
@@ -95,6 +96,7 @@ Future<Services> testServices(
       auth: auth ?? FakeFeeefAuth(),
       scheduler: scheduler ?? FakeScheduler(),
       headings: headings,
+      audio: const SilentBackend(),
       now: () => now ?? algiersAfternoon,
     );
   });

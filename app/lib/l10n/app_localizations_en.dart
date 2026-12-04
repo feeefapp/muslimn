@@ -720,4 +720,67 @@ class L10nEn extends L10n {
   String editionSource(String name) {
     return 'Source: $name';
   }
+
+  @override
+  String get playAyah => 'Play from here';
+
+  @override
+  String get audioListen => 'Listen';
+
+  @override
+  String get audioPause => 'Pause';
+
+  @override
+  String get audioNext => 'Next ayah';
+
+  @override
+  String get audioPrevious => 'Previous ayah';
+
+  @override
+  String get audioRepeatOff => 'Repeat: off';
+
+  @override
+  String get audioRepeatAyah => 'Repeat: ayah';
+
+  @override
+  String get audioRepeatSurah => 'Repeat: surah';
+
+  @override
+  String get audioSpeed => 'Speed';
+
+  @override
+  String get audioReciter => 'Reciter';
+
+  @override
+  String get audioStop => 'Close player';
+
+  @override
+  String get audioOffline =>
+      'Can’t reach the recitation. Check your connection, or download the surah.';
+
+  @override
+  String get audioCredit => 'Recitation from EveryAyah.com';
+
+  @override
+  String get audioStorage => 'Recitations on this device';
+
+  @override
+  String get audioDownload => 'Download surah';
+
+  @override
+  String get audioRemove => 'Remove download';
+
+  @override
+  String get audioDownloaded => 'On this device';
+
+  @override
+  String get audioNone => 'No downloaded recitations yet.';
+
+  @override
+  String audioUsed(String size) {
+    return 'Uses $size';
+  }
+
+  @override
+  String get warshNote => 'Warsh recitation. The text on screen is Hafs.';
 }

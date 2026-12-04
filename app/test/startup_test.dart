@@ -8,6 +8,7 @@
 import 'dart:io';
 
 import 'package:muslimn/src/app/bootstrap.dart';
+import 'package:muslimn/src/audio/audio_backend.dart';
 import 'package:muslimn/src/engine/engine.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -24,6 +25,7 @@ Future<Duration> _bootstrap(Directory dir) async {
     trust: const TrustConfig(developmentKey: true),
     prefs: await SharedPreferences.getInstance(),
     scheduler: FakeScheduler(),
+    audio: const SilentBackend(),
   );
   return watch.elapsed;
 }

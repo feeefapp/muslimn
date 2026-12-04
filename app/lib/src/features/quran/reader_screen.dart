@@ -10,6 +10,7 @@ import '../../ui/marker.dart';
 import '../../ui/theme.dart';
 import '../../ui/kit.dart';
 import '../../data/edition_repository.dart';
+import '../audio/player_bar.dart';
 import 'ayah_sheet.dart';
 import 'editions_ui.dart';
 import 'text_size.dart';
@@ -115,6 +116,33 @@ class _ReaderScreenState extends State<ReaderScreen> {
     return false;
   }
 
+  int? _followed;
+
+  /// The ayah a recitation starts from: the one the person picked, else where they stopped reading.
+  int _startAyah() {
+    final picked = _selected ?? widget.initialAyah;
+    if (picked != null) return picked;
+    final last = context.services.settings.lastRead;
+    if (last != null && last.startsWith('${_surah.id}:')) {
+      return int.tryParse(last.split(':').last) ?? 1;
+    }
+    return 1;
+  }
+
+  /// Keeps the ayah being recited on screen.
+  void _follow(int ayah) {
+    if (!mounted) return;
+    final target = _keys[_blockStart(ayah, _byVerse)]?.currentContext;
+    if (target != null) {
+      Scrollable.ensureVisible(
+        target,
+        alignment: 0.3,
+        duration: const Duration(milliseconds: 350),
+        curve: Curves.easeOutCubic,
+      );
+    }
+  }
+
   Future<void> _open(Ayah ayah) async {
     setState(() => _selected = ayah.number);
     await showAyahSheet(context, ayah);
@@ -147,8 +175,18 @@ class _ReaderScreenState extends State<ReaderScreen> {
     return NotificationListener<ScrollNotification>(
       onNotification: _onScrollEnd,
       child: ListenableBuilder(
-        listenable: settings,
+        listenable: Listenable.merge([settings, services.audio]),
         builder: (context, _) {
+          final audio = services.audio;
+          final playingHere = audio.active && audio.surah == _surah.id;
+          final playingAyah = playingHere ? audio.ayah : null;
+          if (playingAyah != null && playingAyah != _followed) {
+            _followed = playingAyah;
+            WidgetsBinding.instance.addPostFrameCallback(
+              (_) => _follow(playingAyah),
+            );
+          }
+          final shown = _selected ?? playingAyah;
           final byVerse = _byVerse;
           final translationId = context.translationId;
           final translationEdition = translationId == null
@@ -170,13 +208,28 @@ class _ReaderScreenState extends State<ReaderScreen> {
           final basmala = services.quran.info().basmala;
           final showBasmala =
               _surah.id != 1 && _surah.id != 9 && basmala != null;
-          return MuslimnPage(
+          final page = MuslimnPage(
             title: context.surahName(_surah),
             titleDisplay: ui.TitleDisplay.inline,
             contentPadding: 16,
             trailing: ui.ToolbarGroup(
               label: context.surahName(_surah),
               children: [
+                ui.IconButton(
+                  variant: ui.ButtonVariant.text,
+                  appearance: ui.ButtonAppearance.toolbar,
+                  ariaLabel: playingHere && audio.playing
+                      ? l10n.audioPause
+                      : l10n.audioListen,
+                  icon: Icon(
+                    playingHere && audio.playing
+                        ? DeenIcons.pause
+                        : DeenIcons.play,
+                  ),
+                  onClick: () => playingHere
+                      ? audio.toggle()
+                      : audio.play(_surah.id, _startAyah()),
+                ),
                 ui.IconButton(
                   variant: ui.ButtonVariant.text,
                   appearance: ui.ButtonAppearance.toolbar,
@@ -223,7 +276,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                           child: _VerseBlock(
                             ayah: a,
                             style: style,
-                            selected: _selected == a.number,
+                            selected: shown == a.number,
                             bookmarked: settings.bookmarks.contains(a.key),
                             translation: translations[a.number]?.text,
                             translationDirection: translationEdition == null
@@ -242,14 +295,21 @@ class _ReaderScreenState extends State<ReaderScreen> {
                               (i + _flowChunk).clamp(0, _ayat.length),
                             ),
                             style: style,
-                            selected: _selected,
+                            selected: shown,
                             onTap: _open,
                           ),
                         ),
+                    if (audio.active) const SizedBox(height: 96),
                   ],
                 );
               },
             ),
+          );
+          return Stack(
+            children: [
+              Positioned.fill(child: page),
+              const Positioned(left: 0, right: 0, bottom: 0, child: PlayerBar()),
+            ],
           );
         },
       ),

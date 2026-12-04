@@ -727,4 +727,67 @@ class L10nAr extends L10n {
   String editionSource(String name) {
     return 'المصدر: $name';
   }
+
+  @override
+  String get playAyah => 'استمع من هنا';
+
+  @override
+  String get audioListen => 'استماع';
+
+  @override
+  String get audioPause => 'إيقاف مؤقت';
+
+  @override
+  String get audioNext => 'الآية التالية';
+
+  @override
+  String get audioPrevious => 'الآية السابقة';
+
+  @override
+  String get audioRepeatOff => 'التكرار: بلا';
+
+  @override
+  String get audioRepeatAyah => 'التكرار: الآية';
+
+  @override
+  String get audioRepeatSurah => 'التكرار: السورة';
+
+  @override
+  String get audioSpeed => 'السرعة';
+
+  @override
+  String get audioReciter => 'القارئ';
+
+  @override
+  String get audioStop => 'إغلاق المشغّل';
+
+  @override
+  String get audioOffline =>
+      'تعذّر الوصول إلى التلاوة. تحقّق من الاتصال أو نزّل السورة.';
+
+  @override
+  String get audioCredit => 'التلاوة من EveryAyah.com';
+
+  @override
+  String get audioStorage => 'التلاوات على هذا الجهاز';
+
+  @override
+  String get audioDownload => 'تنزيل السورة';
+
+  @override
+  String get audioRemove => 'حذف التنزيل';
+
+  @override
+  String get audioDownloaded => 'على هذا الجهاز';
+
+  @override
+  String get audioNone => 'لا توجد تلاوات منزّلة بعد.';
+
+  @override
+  String audioUsed(String size) {
+    return 'تشغل $size';
+  }
+
+  @override
+  String get warshNote => 'تلاوة ورش. النص المعروض برواية حفص.';
 }
