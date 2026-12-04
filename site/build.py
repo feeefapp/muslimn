@@ -28,7 +28,7 @@ L = {
     "en": dict(
         dir="ltr", name="Muslimn", title="Muslimn — Quran, prayer times and qibla, offline",
         desc="An open-source, offline-first Quran, prayer times and qibla app in Arabic, French and English. Free, no account, no tracking.",
-        tag="The Quran, prayer times and qibla. Offline.", lead="Open source, no account, no tracking. Once it is on your device it needs no network at all.",
+        tag="The Quran, prayer times and qibla. Offline.", lead="Open source, no account, no tracking. Everything but recitation audio works with no network at all.",
         mac="Download for Mac", mac_note="macOS 12 or later · Apple silicon and Intel · signed and notarized",
         mob="Also for Windows, Android and iOS.", view="View on GitHub",
         feats_h="What it does", feats=[
@@ -41,7 +41,7 @@ L = {
         ],
         mac_h="In your menu bar", mac_p="The next prayer and the time left sit beside the icon. A click opens the day, drawn by the same code as the app.",
         pr_h="Principles", prs=[
-            ("Offline first", "Reading, search, prayer times, qibla and reminders run from files on your device."),
+            ("Offline first", "Reading, translations, tafsir, search, prayer times, qibla and reminders run from files on your device. Recitation streams only when you press play, or plays offline once you download a surah."),
             ("Content you can trust", "The text is shipped verbatim from sources whose license allows it, pinned by hash and signed with a release key the app checks."),
             ("Private by design", "No analytics, no ads, no account needed. Your place never leaves your device."),
             ("Honest about uncertainty", "Where a calculation or a source is unverified we say so. Nothing here is a fatwa."),
@@ -80,7 +80,7 @@ L = {
     "fr": dict(
         dir="ltr", name="Muslimn", title="Muslimn — Coran, horaires de prière et qibla, hors ligne",
         desc="Une application libre pour le Coran, les horaires de prière et la qibla, hors ligne, en arabe, français et anglais. Gratuite, sans compte, sans pistage.",
-        tag="Le Coran, les horaires de prière et la qibla. Hors ligne.", lead="Libre, sans compte, sans pistage. Une fois sur votre appareil, elle n'a plus besoin de réseau.",
+        tag="Le Coran, les horaires de prière et la qibla. Hors ligne.", lead="Libre, sans compte, sans pistage. Tout, sauf l'audio des récitations, fonctionne sans réseau.",
         mac="Télécharger pour Mac", mac_note="macOS 12 ou plus · Apple silicon et Intel · signée et notariée",
         mob="Aussi pour Windows, Android et iOS.", view="Voir sur GitHub",
         feats_h="Ce qu'elle fait", feats=[
@@ -93,7 +93,7 @@ L = {
         ],
         mac_h="Dans votre barre des menus", mac_p="La prochaine prière et le temps restant à côté de l'icône. Un clic ouvre la journée, dessinée par le même code que l'application.",
         pr_h="Principes", prs=[
-            ("Hors ligne d'abord", "Lecture, recherche, horaires, qibla et rappels fonctionnent depuis des fichiers sur votre appareil."),
+            ("Hors ligne d'abord", "Lecture, traductions, tafsir, recherche, horaires, qibla et rappels fonctionnent depuis des fichiers sur votre appareil. La récitation est diffusée seulement quand vous appuyez sur lecture, ou jouée hors ligne une fois la sourate téléchargée."),
             ("Un contenu fiable", "Le texte est livré tel quel, de sources dont la licence le permet, épinglé par empreinte et signé d'une clé de publication que l'application vérifie."),
             ("Privé par conception", "Aucune analyse, aucune publicité, aucun compte requis. Votre lieu ne quitte pas votre appareil."),
             ("Honnête sur l'incertain", "Quand un calcul ou une source n'est pas vérifié, nous le disons. Rien ici n'est une fatwa."),
@@ -108,7 +108,7 @@ L = {
 PRIV = {
     "en": dict(title="Privacy policy — Muslimn", h="Privacy policy", updated="Last updated", intro="Muslimn is built to work without collecting anything about you. This page says exactly what the app and this website do with data.",
         secs=[
-            ("The short version", ["We do not collect, sell or share personal data. The app has no analytics, no advertising, no crash reporting and no tracking of any kind. It works fully with no account and no network."]),
+            ("The short version", ["We do not collect, sell or share personal data. The app has no analytics, no advertising, no crash reporting and no tracking of any kind. It works with no account. Reading, prayer times and qibla need no network. Recitation audio is the one exception: when you press play or download, the app fetches the audio from EveryAyah.com, which sees your IP address like any website you visit; Muslimn sends it nothing else."]),
             ("The app", [
                 "<b>Your place.</b> You choose your city from a list bundled with the app. It is stored only on your device and is used to compute prayer times and the qibla on your device. The app does not read your GPS location and never sends your place anywhere.",
                 "<b>Settings, bookmarks and reading position</b> are stored on your device only.",
@@ -144,7 +144,7 @@ PRIV = {
         ]),
     "fr": dict(title="Politique de confidentialité — Muslimn", h="Politique de confidentialité", updated="Dernière mise à jour", intro="Muslimn est conçue pour fonctionner sans rien collecter sur vous. Cette page dit exactement ce que l'application et ce site font des données.",
         secs=[
-            ("En bref", ["Nous ne collectons, ne vendons ni ne partageons aucune donnée personnelle. L'application n'a ni analyse, ni publicité, ni rapport de plantage, ni pistage d'aucune sorte. Elle fonctionne entièrement sans compte et sans réseau."]),
+            ("En bref", ["Nous ne collectons, ne vendons ni ne partageons aucune donnée personnelle. L'application n'a ni analyse, ni publicité, ni rapport de plantage, ni pistage d'aucune sorte. Elle fonctionne sans compte. Lecture, horaires et qibla n'ont pas besoin de réseau. L'audio des récitations est la seule exception : quand vous lancez la lecture ou un téléchargement, l'application récupère l'audio sur EveryAyah.com, qui voit votre adresse IP comme tout site visité ; Muslimn ne lui envoie rien d'autre."]),
             ("L'application", [
                 "<b>Votre lieu.</b> Vous choisissez votre ville dans une liste fournie avec l'application. Elle reste sur votre appareil et sert à calculer les horaires et la qibla sur votre appareil. L'application ne lit pas votre position GPS et n'envoie jamais votre lieu nulle part.",
                 "<b>Réglages, marque-pages et position de lecture</b> restent sur votre appareil.",

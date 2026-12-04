@@ -138,7 +138,7 @@ abstract class L10n {
   /// No description provided for @obWelcomeBody.
   ///
   /// In en, this message translates to:
-  /// **'No account and no internet needed. Free, open source, and private.'**
+  /// **'No account needed. Free, open source, and private. Only recitation audio uses the internet.'**
   String get obWelcomeBody;
 
   /// No description provided for @obStart.
@@ -234,7 +234,7 @@ abstract class L10n {
   /// No description provided for @obReadyBody.
   ///
   /// In en, this message translates to:
-  /// **'The Quran and prayer times are on this device. Everything works offline.'**
+  /// **'The Quran, translations and prayer times are on this device and work offline. Recitation streams, or plays offline once downloaded.'**
   String get obReadyBody;
 
   /// No description provided for @obOpenApp.

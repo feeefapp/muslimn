@@ -1,7 +1,7 @@
 name: muslimn
 description: "Muslimn, an offline-first Quran, prayer times and qibla app."
 publish_to: none
-version: 0.1.1+2
+version: 0.2.0+3
 
 environment:
   sdk: ^3.14.0

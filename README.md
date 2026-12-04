@@ -5,7 +5,8 @@
 
 An open-source, **offline-first** Quran, prayer times and qibla app, in Arabic, French and English. It
 follows the Qur'an and the Sunnah of the Prophet ﷺ as understood by the Salaf, and once its content is on
-the device it works with no network at all.
+the device everything but recitation audio works with no network (audio streams from EveryAyah.com, or
+plays offline once downloaded).
 
 <p align="center">
   <img src="docs/screenshots/hero-phones.png" alt="Today with the next prayer over a sunset minaret, the same screen at night in Arabic, the Quran reader, and the qibla compass" width="900">

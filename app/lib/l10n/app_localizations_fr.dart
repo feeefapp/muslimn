@@ -30,7 +30,7 @@ class L10nFr extends L10n {
 
   @override
   String get obWelcomeBody =>
-      'Aucun compte ni connexion requis. Gratuit, open source et privé.';
+      'Aucun compte requis. Gratuit, open source et privé. Seul l’audio des récitations utilise Internet.';
 
   @override
   String get obStart => 'Commencer';
@@ -84,7 +84,7 @@ class L10nFr extends L10n {
 
   @override
   String get obReadyBody =>
-      'Le Coran et les heures de prière sont sur cet appareil. Tout fonctionne hors ligne.';
+      'Le Coran, les traductions et les heures de prière sont sur cet appareil et fonctionnent hors ligne. La récitation est diffusée, ou jouée hors ligne une fois téléchargée.';
 
   @override
   String get obOpenApp => 'Ouvrir مسلمٌ';

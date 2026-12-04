@@ -6,7 +6,7 @@
   "tabQibla": "Qibla",
   "tabSettings": "Settings",
   "obWelcomeTitle": "Quran, prayer times and qibla. All on your device.",
-  "obWelcomeBody": "No account and no internet needed. Free, open source, and private.",
+  "obWelcomeBody": "No account needed. Free, open source, and private. Only recitation audio uses the internet.",
   "obStart": "Get started",
   "obContinue": "Continue",
   "obBack": "Back",
@@ -29,7 +29,7 @@
     }
   },
   "obReadyTitle": "You are ready",
-  "obReadyBody": "The Quran and prayer times are on this device. Everything works offline.",
+  "obReadyBody": "The Quran, translations and prayer times are on this device and work offline. Recitation streams, or plays offline once downloaded.",
   "obOpenApp": "Open مسلمٌ",
   "stepOf": "Step {step} of {total}",
   "@stepOf": {

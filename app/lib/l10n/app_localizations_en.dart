@@ -30,7 +30,7 @@ class L10nEn extends L10n {
 
   @override
   String get obWelcomeBody =>
-      'No account and no internet needed. Free, open source, and private.';
+      'No account needed. Free, open source, and private. Only recitation audio uses the internet.';
 
   @override
   String get obStart => 'Get started';
@@ -84,7 +84,7 @@ class L10nEn extends L10n {
 
   @override
   String get obReadyBody =>
-      'The Quran and prayer times are on this device. Everything works offline.';
+      'The Quran, translations and prayer times are on this device and work offline. Recitation streams, or plays offline once downloaded.';
 
   @override
   String get obOpenApp => 'Open مسلمٌ';
