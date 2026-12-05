@@ -20,7 +20,7 @@ Settings at any time. Skipping asks nothing again.
    profile once, and **caches it locally** (display name, avatar). The profile screen reads the cache, so it
    works offline.
 
-Requested scope: `auth` only (identity). Nothing about stores, orders or finance is requested.
+Requested scope: `auth` (identity) and `ai.generate` (only so the opt-in AI summary can call Muslimn's backend; it spends Muslimn's own Cloud grant, never the person's wallet). Nothing about stores, orders or finance is requested. Tokens stay in memory, never on disk.
 
 ## What an account does and does not do
 

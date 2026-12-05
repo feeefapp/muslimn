@@ -82,3 +82,146 @@ CREATE VIRTUAL TABLE entry_fts USING fts5 (
   tokenize = 'unicode61 remove_diacritics 2'
 );
 ";
+
+/// DDL for a hadith pack: one collection, numbered in the order of its source. `text` is the
+/// upstream Arabic with its vowel marks; `entry_fts` indexes the normalized form and holds no text
+/// of its own. No grade column: a hadith without a licensed grade source is explicitly ungraded.
+pub const HADITH_SCHEMA_SQL: &str = "
+CREATE TABLE meta (
+  key   TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+) WITHOUT ROWID;
+
+CREATE TABLE hadith (
+  number    INTEGER PRIMARY KEY CHECK (number > 0),
+  text      TEXT    NOT NULL,
+  text_norm TEXT    NOT NULL
+);
+
+CREATE VIRTUAL TABLE hadith_fts USING fts5 (
+  text_norm,
+  content = 'hadith',
+  content_rowid = 'number',
+  tokenize = 'unicode61 remove_diacritics 2'
+);
+";
+
+/// DDL for an adhkar pack: sections of short supplications. An item is either a Quran reference
+/// (the app reads the text from the base pack) or a text cut from a hadith, with that hadith's pack
+/// and number. Titles and notes exist in each app language.
+pub const ADHKAR_SCHEMA_SQL: &str = "
+CREATE TABLE meta (
+  key   TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+) WITHOUT ROWID;
+
+CREATE TABLE section (
+  id       TEXT PRIMARY KEY,
+  ord      INTEGER NOT NULL,
+  title_ar TEXT NOT NULL,
+  title_en TEXT NOT NULL,
+  title_fr TEXT NOT NULL
+) WITHOUT ROWID;
+
+CREATE TABLE item (
+  id            TEXT PRIMARY KEY,
+  section       TEXT NOT NULL REFERENCES section (id),
+  ord           INTEGER NOT NULL,
+  count         INTEGER NOT NULL CHECK (count > 0),
+  title_ar      TEXT NOT NULL,
+  title_en      TEXT NOT NULL,
+  title_fr      TEXT NOT NULL,
+  note_ar       TEXT,
+  note_en       TEXT,
+  note_fr       TEXT,
+  quran_surah   INTEGER CHECK (quran_surah BETWEEN 1 AND 114),
+  quran_from    INTEGER,
+  quran_to      INTEGER,
+  text          TEXT,
+  source_pack   TEXT,
+  source_number INTEGER,
+  CHECK ((quran_surah IS NOT NULL) <> (text IS NOT NULL))
+) WITHOUT ROWID;
+
+CREATE INDEX item_section ON item (section, ord);
+";
+
+/// DDL for a mosques pack: points from OpenStreetMap on a 0.1 degree grid (about 11 km), so a
+/// nearest query reads a few cells instead of the whole country. Distances are computed by the
+/// reader, not stored.
+pub const MOSQUES_SCHEMA_SQL: &str = "
+CREATE TABLE meta (
+  key   TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+) WITHOUT ROWID;
+
+CREATE TABLE mosque (
+  id       INTEGER PRIMARY KEY,
+  osm      TEXT    NOT NULL,
+  lat      REAL    NOT NULL CHECK (lat BETWEEN -90 AND 90),
+  lon      REAL    NOT NULL CHECK (lon BETWEEN -180 AND 180),
+  cell_lat INTEGER NOT NULL,
+  cell_lon INTEGER NOT NULL,
+  name     TEXT,
+  name_ar  TEXT,
+  name_fr  TEXT,
+  name_en  TEXT
+);
+
+CREATE INDEX mosque_cell ON mosque (cell_lat, cell_lon);
+";
+
+/// Schema of a map pack: main roads, coastline and place names as simplified polylines, indexed by
+/// 0.5 degree cells (a feature that crosses cells is listed in each; the reader dedupes).
+/// Coordinates are little-endian `i32` pairs (lat, lon) in 1e-5 degrees.
+pub const MAP_SCHEMA_SQL: &str = "
+CREATE TABLE meta (
+  key   TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+) WITHOUT ROWID;
+
+CREATE TABLE feature (
+  id      INTEGER PRIMARY KEY,
+  layer   INTEGER NOT NULL,
+  class   INTEGER NOT NULL,
+  min_lat REAL NOT NULL,
+  max_lat REAL NOT NULL,
+  min_lon REAL NOT NULL,
+  max_lon REAL NOT NULL,
+  name    TEXT,
+  name_ar TEXT,
+  name_fr TEXT,
+  geom    BLOB NOT NULL
+);
+
+CREATE TABLE feature_cell (
+  cell_lat   INTEGER NOT NULL,
+  cell_lon   INTEGER NOT NULL,
+  feature_id INTEGER NOT NULL,
+  PRIMARY KEY (cell_lat, cell_lon, feature_id)
+) WITHOUT ROWID;
+";
+
+/// Schema of a tajweed pack: rule names, and for each ayah the character ranges (Unicode code
+/// points of the base pack's ayah text) that follow a rule. The ranges belong to one specific
+/// text: the pack's `text_sha256` meta row says which.
+pub const TAJWEED_SCHEMA_SQL: &str = "
+CREATE TABLE meta (
+  key   TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+) WITHOUT ROWID;
+
+CREATE TABLE rule (
+  id   INTEGER PRIMARY KEY,
+  name TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE mark (
+  surah INTEGER NOT NULL CHECK (surah BETWEEN 1 AND 114),
+  ayah  INTEGER NOT NULL CHECK (ayah >= 1),
+  start INTEGER NOT NULL CHECK (start >= 0),
+  end   INTEGER NOT NULL CHECK (end > start),
+  rule  INTEGER NOT NULL REFERENCES rule (id),
+  PRIMARY KEY (surah, ayah, start, end, rule)
+) WITHOUT ROWID;
+";

@@ -46,6 +46,18 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <!-- Feeef sign-in: the browser returns to muslimn://auth/callback (auth/feeef_config.dart) -->
+        <activity
+            android:name="com.linusu.flutter_web_auth_2.CallbackActivity"
+            android:exported="true"
+            android:taskAffinity="">
+            <intent-filter android:label="muslimn_sign_in">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="muslimn" android:host="auth" />
+            </intent-filter>
+        </activity>
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and

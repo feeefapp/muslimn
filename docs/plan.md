@@ -56,26 +56,32 @@ when it works and is tested; "blocked" items wait on a licence or a decision and
 - [ ] D6 Verified by real playback on macOS and Android
 
 ## E. Hadith
-- [ ] E1 Packer: hadith kind from Open-Hadith-Data (Bukhari, Muslim, Nawawi 40, Riyad as-Salihin)
-- [ ] E2 Pack reader, bridge, search
-- [ ] E3 UI: browse by book and chapter, search, "ungraded" label
-- [ ] E4 ODbL notice and attribution
+- [x] E1 Packer: hadith kind from Open-Hadith-Data (nine collections; Nawawi 40 and Riyad as-Salihin are not in the source, see docs/hadith.md)
+- [x] E2 Pack reader, bridge, search
+- [x] E3 UI: Library tab, browse by book (the source has no chapters), search, "ungraded" label
+- [x] E4 ODbL notice and attribution (pack meta, detail page, About)
 - [ ] E5 Grades: wait for Sunnah.com permission (blocked)
 
 ## F. Duas, adhkar, books
-- [ ] F1 Source research and licences (Hisn al-Muslim and others)
-- [ ] F2 Pack kind and packer
-- [ ] F3 UI: morning and evening adhkar with counters, duas by occasion, reminders
-- [ ] F4 Books library: source decision (likely blocked on licences)
+- [x] F1 Source research and licences: every Hisn al-Muslim dataset found is unlicensed or scraped, so the set is our own curation over the cleared Quran and hadith texts (data-licenses.md)
+- [x] F2 Pack kind and packer (`adhkar` kind, `muslimn-packer build-adhkar`, `data/scripts/build_adhkar.py`, 36 items in 9 sections)
+- [x] F3 UI: adhkar sections with tap counters and haptics, source line that opens the hadith (Library tab)
+- [x] F3b Adhkar reminders: morning 15 min after Fajr, evening 15 min after Asr, own switches on the Reminders screen, share the 60-notification window (docs/adhkar.md)
+- [x] F4 Books library: source decision made: blocked, nothing ships until a source with terms exists (data-licenses.md)
 
 ## G. AI
-- [ ] G1 Design: answers only from the packs, citations checked, no rulings
-- [ ] G2 In-app retrieval layer (same tools as the MCP server)
-- [ ] G3 Feeef backend endpoint to Feeef Cloud AI (backend repo; key never in the app)
-- [ ] G4 Chat UI with citations that open the ayah or hadith
-- [ ] G5 Evaluation set: zero fabricated references, refusal tests pass
+- [x] G1 Design: answers only from the packs, citations checked, no rulings (docs/ai.md)
+- [x] G2 In-app retrieval layer (Quran, translations, tafsir, hadith; `AskService`)
+- [x] G3 Feeef backend endpoint to Feeef Cloud AI: own `muslimn` Cloud project with a $1000 grant, key only in backend env, daily caps (docs/ai.md)
+- [x] G4a "Ask the sources" screen: cited passages that open the ayah or hadith, ruling notice
+- [x] G4b Opt-in "Summarise with AI" in that screen, shown only after the citation check (the Feeef sign-in must be wired for release builds, see docs/ai.md)
+- [x] G5a Deterministic checks: citation checker and ruling guard tested (made-up, not-retrieved, missing citations, ruling words in ar/fr/en)
+- [x] G5b Live evaluation with a real model: 17 questions, zero fabricated references, refusal and injection cases (docs/ai-eval.md)
 
 ## H. Later (roadmap phases 6 and 7)
-- [ ] H1 Mosques pack from OSM and nearest list
-- [ ] H2 Offline map
-- [ ] H3 Mushaf pages, word by word, tajweed
+- [x] H1 Mosques pack from OSM and nearest list (7,995 mosques, 311 KB, offline nearest list from the chosen city; docs/mosques.md)
+- [x] H2 Offline map (own Mercator painter over a 5.4 MB OSM pack: main roads, coast, places, mosques; docs/map.md)
+- [x] H3a Mushaf pages: 604 swipeable pages (flowing text, not the printed line layout; docs/mushaf.md)
+- [x] H3b Tajweed colours from cpfair/quran-tajweed (CC BY 4.0), mapped onto our text, pack + legend + toggle
+- [ ] H3c Word by word. BLOCKED: no word-gloss source with terms (Quranic Arabic Corpus is non-commercial)
+- [ ] H3d Printed-mushaf line layout. BLOCKED: needs KFGQPC or QCF page fonts/line data, terms unclear

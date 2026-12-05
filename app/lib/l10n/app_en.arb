@@ -479,5 +479,106 @@
       }
     }
   },
-  "warshNote": "Warsh recitation. The text on screen is Hafs."
+  "warshNote": "Warsh recitation. The text on screen is Hafs.",
+  "tabLibrary": "Library",
+  "libraryTitle": "Library",
+  "hadithTitle": "Hadith",
+  "hadithUngraded": "Ungraded",
+  "hadithUngradedNote": "No grade is shown: Muslimn has no licensed source of hadith grades. Ask a scholar before relying on a hadith.",
+  "hadithSearchHint": "Search this collection",
+  "hadithShowMore": "Show more",
+  "hadithPrevious": "Previous",
+  "hadithNext": "Next",
+  "hadithCount": "{count, plural, one{1 hadith} other{{count} hadith}}",
+  "hadithNone": "No hadith matches “{query}”",
+  "hadithNumber": "Hadith {number}",
+  "@hadithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@hadithNone": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "@hadithNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "adhkarTitle": "Adhkar and duas",
+  "adhkarDone": "Done",
+  "adhkarReset": "Start over",
+  "adhkarTapHint": "Tap to count",
+  "adhkarSourceQuran": "Quran",
+  "askTitle": "Ask the sources",
+  "askHint": "Ask in Arabic, French or English",
+  "askEmpty": "Search the Quran, the translations, the tafsir and the hadith at once. Muslimn shows what the sources say, word for word.",
+  "askNone": "Nothing in the sources matches.",
+  "askRulingNotice": "This question asks for a ruling. Muslimn gives no rulings: here is what the sources say, and a qualified scholar should answer.",
+  "askLatinNote": "Hadith are searched in Arabic only.",
+  "askAiButton": "Summarise with AI",
+  "askAiWorking": "Reading the passages…",
+  "askAiLabel": "AI summary of the passages above. It only rephrases them; check each reference.",
+  "askAiFailed": "The AI summary is not available right now.",
+  "askAiUnverified": "The AI summary could not be checked against the passages, so it is hidden. The passages above are the answer.",
+  "askAiLimit": "The AI summary limit for today is reached.",
+  "askQuran": "Quran",
+  "askTranslation": "Translation",
+  "askTafsir": "Tafsir",
+  "askHadith": "Hadith",
+  "mosquesTitle": "Mosques near you",
+  "mosquesNear": "Near {city}",
+  "mosquesNone": "No mosque is mapped within 25 km of this city.",
+  "mosquesUnnamed": "Mosque",
+  "mosquesNote": "Mosques come from OpenStreetMap volunteers and are measured from the city centre you chose, not from your exact position. Some are missing or unnamed.",
+  "mosquesNoPlace": "Choose your city in Settings to see the mosques near it.",
+  "distanceMeters": "{n} m",
+  "distanceKm": "{n} km",
+  "creditMosques": "Mosques",
+  "creditMosquesLine": "© OpenStreetMap contributors, Open Database Licence 1.0 (openstreetmap.org/copyright)",
+  "@mosquesNear": {"placeholders": {"city": {"type": "String"}}},
+  "@distanceMeters": {"placeholders": {"n": {"type": "String"}}},
+  "@distanceKm": {"placeholders": {"n": {"type": "String"}}},
+  "mapTitle": "Offline map",
+  "mapAttribution": "© OpenStreetMap contributors",
+  "mapZoomIn": "Zoom in",
+  "mapZoomOut": "Zoom out",
+  "mapRecenter": "Back to my city",
+  "mapNote": "Main roads, the coast, towns and mosques around your chosen city. No internet needed. Small roads are not drawn.",
+  "creditMap": "Map",
+  "creditMapLine": "Roads, coast and places © OpenStreetMap contributors, Open Database Licence 1.0 (openstreetmap.org/copyright)",
+  "tajweedTitle": "Tajweed colours",
+  "tajweedShow": "Colour the tajweed rules",
+  "tajweedNote": "The colours follow the rules of Hafs as annotated by an open project (cpfair/quran-tajweed). They help you read; learn the rules from a teacher.",
+  "tajweedMadd": "Madd",
+  "tajweedMaddHint": "Prolong the sound",
+  "tajweedGhunnah": "Ghunnah",
+  "tajweedGhunnahHint": "Nasal sound on noon and meem with shaddah",
+  "tajweedIdghaam": "Idghaam",
+  "tajweedIdghaamHint": "Merge one letter into the next",
+  "tajweedIkhfa": "Ikhfa",
+  "tajweedIkhfaHint": "Hide the noon sound softly",
+  "tajweedIqlab": "Iqlab",
+  "tajweedIqlabHint": "Noon turns into meem before baa",
+  "tajweedQalqalah": "Qalqalah",
+  "tajweedQalqalahHint": "Echo on the letters of qalqalah at rest",
+  "tajweedSilent": "Not pronounced",
+  "tajweedSilentHint": "Letters that are written but not read",
+  "creditTajweedLine": "Tajweed rule ranges: cpfair/quran-tajweed, Creative Commons Attribution 4.0 (github.com/cpfair/quran-tajweed), on the Tanzil text",
+  "mushafTitle": "Mushaf pages",
+  "mushafHint": "Read page by page, 1 to 604",
+  "mushafNext": "Next page",
+  "mushafPrevious": "Previous page",
+  "adhkarMorningTitle": "Morning adhkar",
+  "adhkarEveningTitle": "Evening adhkar",
+  "adhkarReminderBody": "A few minutes of remembrance. Open Muslimn to read them.",
+  "adhkarRemindersHint": "Fifteen minutes after Fajr and after Asr. They follow the prayer times of your city and are not affected by the lead time below."
 }

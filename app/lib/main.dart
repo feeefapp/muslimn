@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'src/app/bootstrap.dart';
+import 'src/auth/feeef_config.dart';
 import 'src/app/boot.dart';
 import 'src/app/services.dart';
 import 'src/menubar/host.dart';
@@ -23,6 +24,7 @@ Future<Services> _start() async {
   await Directory(support.path).create(recursive: true);
   final services = await Bootstrap.run(
     supportDir: support,
+    auth: FeeefConfig.auth(),
     headings: deviceHeadings(),
   );
   // macOS: the menu bar item (its own engine) follows what this window saves.

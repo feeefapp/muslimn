@@ -92,12 +92,15 @@ class ReminderCoordinator with WidgetsBindingObserver {
       s.hanafiAsr,
       s.reminderPrayers.map((p) => p.name).join(','),
       s.reminderLead,
+      s.reminderAdhkar.map((k) => k.name).join(','),
       locale.languageCode,
       s.arabicIndicDigits,
     );
     if (signature == _lastPlan) return;
     _lastPlan = signature;
-    if (!s.remindersOn || place == null || s.reminderPrayers.isEmpty) {
+    if (!s.remindersOn ||
+        place == null ||
+        (s.reminderPrayers.isEmpty && s.reminderAdhkar.isEmpty)) {
       if (_scheduled) await _scheduler.cancelAll();
       _scheduled = false;
       return;
@@ -114,9 +117,19 @@ class ReminderCoordinator with WidgetsBindingObserver {
       prayers: s.reminderPrayers,
       lead: s.reminderLead,
       placeName: place.name(lang),
+      adhkar: s.reminderAdhkar,
     );
     _scheduled = true;
     await _scheduler.replaceAll(reminders, (r) {
+      final kind = r.adhkar;
+      if (kind != null) {
+        return ReminderText(
+          title: kind == AdhkarKind.morning
+              ? l10n.adhkarMorningTitle
+              : l10n.adhkarEveningTitle,
+          body: l10n.adhkarReminderBody,
+        );
+      }
       final prayer = prayerNameOf(l10n, r.prayer);
       return ReminderText(
         title: prayer,

@@ -55,7 +55,7 @@ void main() {
 
   testWidgets('wide window has a sidebar, narrow has the tab bar', (t) async {
     await desk(t, name: '30-desktop-today-en', width: 1100, height: 760);
-    expect(find.byType(ui.NavigationItem), findsNWidgets(4));
+    expect(find.byType(ui.NavigationItem), findsNWidgets(5));
     expect(find.byType(ui.TabView), findsNothing);
     await t.pumpWidget(const SizedBox());
 

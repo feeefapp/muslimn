@@ -36,7 +36,10 @@ class AboutScreen extends StatelessWidget {
               const MuslimnEmblem(size: 112),
               const SizedBox(height: 10),
               Text(l10n.appName, style: type.headline),
-              Text(muslimn.digits(l10n.version(appVersion)), style: type.caption),
+              Text(
+                muslimn.digits(l10n.version(appVersion)),
+                style: type.caption,
+              ),
               const SizedBox(height: 6),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -68,6 +71,11 @@ class AboutScreen extends StatelessWidget {
                 ...services.editions.available(EditionKind.tafsir),
               ])
                 _credit(title: e.title, line: e.attribution),
+              if (services.hadith.available() case [final first, ...])
+                _credit(title: l10n.hadithTitle, line: first.attribution),
+              _credit(title: l10n.creditMosques, line: l10n.creditMosquesLine),
+              _credit(title: l10n.tajweedTitle, line: l10n.creditTajweedLine),
+              _credit(title: l10n.creditMap, line: l10n.creditMapLine),
               _credit(title: l10n.creditPlaces, line: l10n.creditPlacesLine),
               _credit(title: l10n.creditFonts, line: l10n.creditFontsLine),
               _credit(title: l10n.creditMethod, line: l10n.creditMethodLine),
@@ -78,7 +86,9 @@ class AboutScreen extends StatelessWidget {
             children: [
               ui.ListRow(
                 leading: Icon(DeenIcons.checkCircle, color: c.focus),
-                title: Text(muslimn.digits(l10n.packLabel(pack.id, pack.version))),
+                title: Text(
+                  muslimn.digits(l10n.packLabel(pack.id, pack.version)),
+                ),
                 subtitle: Text(l10n.verifiedPack),
                 subtitleWrap: true,
               ),

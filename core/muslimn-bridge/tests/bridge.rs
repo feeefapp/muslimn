@@ -331,8 +331,20 @@ fn edition_pack_is_readable_through_the_bridge() {
     let dir = tempfile::tempdir().unwrap();
     let key = dev_signing_key();
     let entries = vec![
-        Entry { surah: 1, first_ayah: 1, last_ayah: 1, text: "Au nom d'Allah".into(), footnotes: None },
-        Entry { surah: 1, first_ayah: 2, last_ayah: 3, text: "Louange à Allah, le Miséricordieux".into(), footnotes: Some("n".into()) },
+        Entry {
+            surah: 1,
+            first_ayah: 1,
+            last_ayah: 1,
+            text: "Au nom d'Allah".into(),
+            footnotes: None,
+        },
+        Entry {
+            surah: 1,
+            first_ayah: 2,
+            last_ayah: 3,
+            text: "Louange à Allah, le Miséricordieux".into(),
+            footnotes: Some("n".into()),
+        },
     ];
     let spec = PackSpec {
         id: "tr-fr-bridge-test".into(),
@@ -346,13 +358,43 @@ fn edition_pack_is_readable_through_the_bridge() {
     let manifest = ok("pack.open", json!({ "dir": dir.path() }));
     assert_eq!(manifest["id"], "tr-fr-bridge-test");
 
-    let entry = ok("edition.entry", json!({ "pack": "tr-fr-bridge-test", "surah": 1, "number": 3 }));
+    let entry = ok(
+        "edition.entry",
+        json!({ "pack": "tr-fr-bridge-test", "surah": 1, "number": 3 }),
+    );
     assert_eq!(entry["first_ayah"], 2);
     assert_eq!(entry["footnotes"], "n");
-    assert_eq!(ok("edition.entry", json!({ "pack": "tr-fr-bridge-test", "surah": 2, "number": 1 })), Value::Null);
-    assert_eq!(ok("edition.surah", json!({ "pack": "tr-fr-bridge-test", "surah": 1 })).as_array().unwrap().len(), 2);
-    let hits = ok("edition.search", json!({ "pack": "tr-fr-bridge-test", "query": "miseric" }));
+    assert_eq!(
+        ok(
+            "edition.entry",
+            json!({ "pack": "tr-fr-bridge-test", "surah": 2, "number": 1 })
+        ),
+        Value::Null
+    );
+    assert_eq!(
+        ok(
+            "edition.surah",
+            json!({ "pack": "tr-fr-bridge-test", "surah": 1 })
+        )
+        .as_array()
+        .unwrap()
+        .len(),
+        2
+    );
+    let hits = ok(
+        "edition.search",
+        json!({ "pack": "tr-fr-bridge-test", "query": "miseric" }),
+    );
     assert_eq!(hits.as_array().unwrap().len(), 1);
-    assert_eq!(err_code("edition.entry", json!({ "pack": "nope", "surah": 1, "number": 1 })), "no_pack");
-    assert_eq!(err_code("edition.entry", json!({ "surah": 1, "number": 1 })), "bad_request");
+    assert_eq!(
+        err_code(
+            "edition.entry",
+            json!({ "pack": "nope", "surah": 1, "number": 1 })
+        ),
+        "no_pack"
+    );
+    assert_eq!(
+        err_code("edition.entry", json!({ "surah": 1, "number": 1 })),
+        "bad_request"
+    );
 }

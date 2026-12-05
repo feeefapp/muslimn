@@ -114,7 +114,7 @@ void main() {
       name: '17-settings-reminders-row-en-light',
       language: 'en',
       extra: {'remindersOn': true, 'reminderLead': 15},
-      home: const MuslimnShell(initialTab: 3),
+      home: const MuslimnShell(initialTab: 4),
     );
   });
 

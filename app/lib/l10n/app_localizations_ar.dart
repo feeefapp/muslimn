@@ -790,4 +790,270 @@ class L10nAr extends L10n {
 
   @override
   String get warshNote => 'تلاوة ورش. النص المعروض برواية حفص.';
+
+  @override
+  String get tabLibrary => 'المكتبة';
+
+  @override
+  String get libraryTitle => 'المكتبة';
+
+  @override
+  String get hadithTitle => 'الحديث';
+
+  @override
+  String get hadithUngraded => 'بلا حكم';
+
+  @override
+  String get hadithUngradedNote =>
+      'لا يُعرض حكم على الحديث: ليس لدى مسلم مصدر مرخّص لأحكام الأحاديث. اسأل أهل العلم قبل الاعتماد على حديث.';
+
+  @override
+  String get hadithSearchHint => 'ابحث في هذا الكتاب';
+
+  @override
+  String get hadithShowMore => 'عرض المزيد';
+
+  @override
+  String get hadithPrevious => 'السابق';
+
+  @override
+  String get hadithNext => 'التالي';
+
+  @override
+  String hadithCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count حديث',
+      many: '$count حديثًا',
+      few: '$count أحاديث',
+      two: 'حديثان',
+      one: 'حديث واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hadithNone(String query) {
+    return 'لا حديث يطابق «$query»';
+  }
+
+  @override
+  String hadithNumber(String number) {
+    return 'الحديث $number';
+  }
+
+  @override
+  String get adhkarTitle => 'الأذكار والأدعية';
+
+  @override
+  String get adhkarDone => 'تم';
+
+  @override
+  String get adhkarReset => 'ابدأ من جديد';
+
+  @override
+  String get adhkarTapHint => 'المس للعدّ';
+
+  @override
+  String get adhkarSourceQuran => 'القرآن';
+
+  @override
+  String get askTitle => 'اسأل المصادر';
+
+  @override
+  String get askHint => 'اسأل بالعربية أو الفرنسية أو الإنجليزية';
+
+  @override
+  String get askEmpty =>
+      'ابحث في القرآن والترجمات والتفسير والحديث معًا. يعرض مسلم ما تقوله المصادر نصًّا.';
+
+  @override
+  String get askNone => 'لا شيء في المصادر يطابق.';
+
+  @override
+  String get askRulingNotice =>
+      'هذا السؤال يطلب حكمًا شرعيًا. لا يُصدر مسلم أحكامًا: هذا ما تقوله المصادر، والجواب لأهل العلم المؤهلين.';
+
+  @override
+  String get askLatinNote => 'يُبحث في الحديث بالعربية فقط.';
+
+  @override
+  String get askAiButton => 'لخّص بالذكاء الاصطناعي';
+
+  @override
+  String get askAiWorking => 'قراءة النصوص…';
+
+  @override
+  String get askAiLabel =>
+      'ملخص بالذكاء الاصطناعي للنصوص أعلاه. هو يعيد صياغتها فقط، فتحقق من كل مرجع.';
+
+  @override
+  String get askAiFailed => 'الملخص بالذكاء الاصطناعي غير متاح الآن.';
+
+  @override
+  String get askAiUnverified =>
+      'تعذّر التحقق من الملخص بالذكاء الاصطناعي مع النصوص فأُخفي. النصوص أعلاه هي الجواب.';
+
+  @override
+  String get askAiLimit => 'بلغتَ حدّ الملخصات بالذكاء الاصطناعي لليوم.';
+
+  @override
+  String get askQuran => 'القرآن';
+
+  @override
+  String get askTranslation => 'الترجمة';
+
+  @override
+  String get askTafsir => 'التفسير';
+
+  @override
+  String get askHadith => 'الحديث';
+
+  @override
+  String get mosquesTitle => 'مساجد قريبة';
+
+  @override
+  String mosquesNear(String city) {
+    return 'قرب $city';
+  }
+
+  @override
+  String get mosquesNone =>
+      'لا يوجد مسجد مرسوم على الخريطة ضمن 25 كم من هذه المدينة.';
+
+  @override
+  String get mosquesUnnamed => 'مسجد';
+
+  @override
+  String get mosquesNote =>
+      'المساجد من متطوعي OpenStreetMap وتُقاس من مركز المدينة التي اخترتها لا من موقعك الدقيق. بعضها ناقص أو بلا اسم.';
+
+  @override
+  String get mosquesNoPlace =>
+      'اختر مدينتك في الإعدادات لترى المساجد القريبة منها.';
+
+  @override
+  String distanceMeters(String n) {
+    return '$n م';
+  }
+
+  @override
+  String distanceKm(String n) {
+    return '$n كم';
+  }
+
+  @override
+  String get creditMosques => 'المساجد';
+
+  @override
+  String get creditMosquesLine =>
+      '© مساهمو OpenStreetMap، رخصة قاعدة البيانات المفتوحة ODbL 1.0 (openstreetmap.org/copyright)';
+
+  @override
+  String get mapTitle => 'خريطة بلا إنترنت';
+
+  @override
+  String get mapAttribution => '© مساهمو OpenStreetMap';
+
+  @override
+  String get mapZoomIn => 'تكبير';
+
+  @override
+  String get mapZoomOut => 'تصغير';
+
+  @override
+  String get mapRecenter => 'العودة إلى مدينتي';
+
+  @override
+  String get mapNote =>
+      'الطرق الرئيسية والساحل والمدن والمساجد حول مدينتك. لا تحتاج إلى إنترنت. الطرق الصغيرة غير مرسومة.';
+
+  @override
+  String get creditMap => 'الخريطة';
+
+  @override
+  String get creditMapLine =>
+      'الطرق والساحل والأماكن © مساهمو OpenStreetMap، رخصة قاعدة البيانات المفتوحة ODbL 1.0 (openstreetmap.org/copyright)';
+
+  @override
+  String get tajweedTitle => 'ألوان التجويد';
+
+  @override
+  String get tajweedShow => 'تلوين أحكام التجويد';
+
+  @override
+  String get tajweedNote =>
+      'الألوان تتبع أحكام رواية حفص كما وسمها مشروع مفتوح (cpfair/quran-tajweed). هي عون على القراءة؛ وتعلّم الأحكام من معلّم.';
+
+  @override
+  String get tajweedMadd => 'المد';
+
+  @override
+  String get tajweedMaddHint => 'إطالة الصوت';
+
+  @override
+  String get tajweedGhunnah => 'الغنة';
+
+  @override
+  String get tajweedGhunnahHint => 'صوت أنفي في النون والميم المشددتين';
+
+  @override
+  String get tajweedIdghaam => 'الإدغام';
+
+  @override
+  String get tajweedIdghaamHint => 'إدخال حرف في الذي يليه';
+
+  @override
+  String get tajweedIkhfa => 'الإخفاء';
+
+  @override
+  String get tajweedIkhfaHint => 'إخفاء صوت النون برفق';
+
+  @override
+  String get tajweedIqlab => 'الإقلاب';
+
+  @override
+  String get tajweedIqlabHint => 'تقلب النون ميمًا قبل الباء';
+
+  @override
+  String get tajweedQalqalah => 'القلقلة';
+
+  @override
+  String get tajweedQalqalahHint => 'اهتزاز صوتي في حروف القلقلة الساكنة';
+
+  @override
+  String get tajweedSilent => 'لا يُنطق';
+
+  @override
+  String get tajweedSilentHint => 'حروف تُكتب ولا تُقرأ';
+
+  @override
+  String get creditTajweedLine =>
+      'مواضع أحكام التجويد: cpfair/quran-tajweed، رخصة المشاع الإبداعي النسبة 4.0 (github.com/cpfair/quran-tajweed)، على نص تنزيل';
+
+  @override
+  String get mushafTitle => 'صفحات المصحف';
+
+  @override
+  String get mushafHint => 'اقرأ صفحة صفحة، من 1 إلى 604';
+
+  @override
+  String get mushafNext => 'الصفحة التالية';
+
+  @override
+  String get mushafPrevious => 'الصفحة السابقة';
+
+  @override
+  String get adhkarMorningTitle => 'أذكار الصباح';
+
+  @override
+  String get adhkarEveningTitle => 'أذكار المساء';
+
+  @override
+  String get adhkarReminderBody => 'دقائق من الذكر. افتح مسلم لتقرأها.';
+
+  @override
+  String get adhkarRemindersHint =>
+      'بعد الفجر وبعد العصر بخمس عشرة دقيقة. تتبع أوقات الصلاة في مدينتك ولا تتأثر بالمدة المختارة أدناه.';
 }

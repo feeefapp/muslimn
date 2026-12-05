@@ -75,6 +75,64 @@ fn run(request_json: &str) -> Reply {
             with_edition(&params, |p| Ok(json!(p.edition_surah(surah)?)))
         }
         "edition.search" => edition_search(&params),
+        "mosques.nearest" => {
+            let (lat, lon): (f64, f64) = (field(&params, "lat")?, field(&params, "lon")?);
+            let limit: usize = opt(&params, "limit")?.unwrap_or(20);
+            let max_km: f64 = opt(&params, "max_km")?.unwrap_or(25.0);
+            with_edition(&params, |p| {
+                Ok(json!(p.nearest_mosques(lat, lon, limit, max_km)?))
+            })
+        }
+        "map.features" => {
+            let (south, west, north, east): (f64, f64, f64, f64) = (
+                field(&params, "south")?,
+                field(&params, "west")?,
+                field(&params, "north")?,
+                field(&params, "east")?,
+            );
+            let zoom: f64 = opt(&params, "zoom")?.unwrap_or(10.0);
+            // Fewer, bigger things when zoomed out.
+            let road_max = if zoom < 7.0 {
+                1
+            } else if zoom < 9.0 {
+                2
+            } else {
+                3
+            };
+            let place_max = if zoom < 8.0 {
+                0
+            } else if zoom < 10.0 {
+                1
+            } else {
+                2
+            };
+            with_edition(&params, |p| {
+                Ok(json!(p.map_features(
+                    (south, west, north, east),
+                    road_max,
+                    place_max
+                )?))
+            })
+        }
+        "tajweed.surah" => {
+            let surah: u16 = field(&params, "surah")?;
+            with_edition(&params, |p| Ok(json!(p.tajweed_surah(surah)?)))
+        }
+        "adhkar.sections" => with_edition(&params, |p| Ok(json!(p.adhkar_sections()?))),
+        "adhkar.items" => {
+            let section: String = field(&params, "section")?;
+            with_edition(&params, |p| Ok(json!(p.adhkar_items(&section)?)))
+        }
+        "hadith.get" => {
+            let number: u32 = field(&params, "number")?;
+            with_edition(&params, |p| Ok(json!(p.hadith(number)?)))
+        }
+        "hadith.range" => {
+            let from: u32 = opt(&params, "from")?.unwrap_or(1);
+            let limit: u32 = opt(&params, "limit")?.unwrap_or(50);
+            with_edition(&params, |p| Ok(json!(p.hadith_range(from, limit)?)))
+        }
+        "hadith.search" => hadith_search(&params),
         "prayer.methods" => Ok(prayer_methods()),
         "prayer.times" => prayer_times(&params),
         "qibla.compute" => qibla_compute(&params),
@@ -230,6 +288,24 @@ fn edition_search(params: &Value) -> Reply {
         for hit in pack.search_edition(&query, &options)? {
             let spans = text::match_spans(&hit.entry.text, &query, options.prefix);
             results.push(json!({ "entry": hit.entry, "rank": hit.rank, "spans": spans }));
+        }
+        Ok(Value::Array(results))
+    })
+}
+
+fn hadith_search(params: &Value) -> Reply {
+    let query: String = field(params, "query")?;
+    let defaults = SearchOptions::default();
+    let options = SearchOptions {
+        limit: opt(params, "limit")?.unwrap_or(defaults.limit),
+        prefix: opt(params, "prefix")?.unwrap_or(defaults.prefix),
+        phrase: opt(params, "phrase")?.unwrap_or(defaults.phrase),
+    };
+    with_edition(params, |pack| {
+        let mut results = Vec::new();
+        for hit in pack.search_hadith(&query, &options)? {
+            let spans = text::match_spans(&hit.hadith.text, &query, options.prefix);
+            results.push(json!({ "hadith": hit.hadith, "rank": hit.rank, "spans": spans }));
         }
         Ok(Value::Array(results))
     })

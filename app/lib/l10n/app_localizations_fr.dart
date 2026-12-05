@@ -784,4 +784,271 @@ class L10nFr extends L10n {
   @override
   String get warshNote =>
       'Récitation de Warsh. Le texte affiché est celui de Hafs.';
+
+  @override
+  String get tabLibrary => 'Bibliothèque';
+
+  @override
+  String get libraryTitle => 'Bibliothèque';
+
+  @override
+  String get hadithTitle => 'Hadiths';
+
+  @override
+  String get hadithUngraded => 'Sans degré';
+
+  @override
+  String get hadithUngradedNote =>
+      'Aucun degré d\'authenticité n\'est affiché : Muslimn n\'a pas de source de degrés sous licence. Demandez à un savant avant de vous appuyer sur un hadith.';
+
+  @override
+  String get hadithSearchHint => 'Rechercher dans ce recueil';
+
+  @override
+  String get hadithShowMore => 'Afficher plus';
+
+  @override
+  String get hadithPrevious => 'Précédent';
+
+  @override
+  String get hadithNext => 'Suivant';
+
+  @override
+  String hadithCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hadiths',
+      one: '1 hadith',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hadithNone(String query) {
+    return 'Aucun hadith ne correspond à « $query »';
+  }
+
+  @override
+  String hadithNumber(String number) {
+    return 'Hadith $number';
+  }
+
+  @override
+  String get adhkarTitle => 'Adhkar et invocations';
+
+  @override
+  String get adhkarDone => 'Terminé';
+
+  @override
+  String get adhkarReset => 'Recommencer';
+
+  @override
+  String get adhkarTapHint => 'Touchez pour compter';
+
+  @override
+  String get adhkarSourceQuran => 'Coran';
+
+  @override
+  String get askTitle => 'Interroger les sources';
+
+  @override
+  String get askHint => 'Posez votre question en arabe, français ou anglais';
+
+  @override
+  String get askEmpty =>
+      'Cherchez à la fois dans le Coran, les traductions, le tafsir et les hadiths. Muslimn montre ce que disent les sources, mot pour mot.';
+
+  @override
+  String get askNone => 'Rien dans les sources ne correspond.';
+
+  @override
+  String get askRulingNotice =>
+      'Cette question demande un avis juridique. Muslimn n\'en donne pas : voici ce que disent les sources, et un savant qualifié doit répondre.';
+
+  @override
+  String get askLatinNote => 'Les hadiths sont recherchés en arabe seulement.';
+
+  @override
+  String get askAiButton => 'Résumer avec l\'IA';
+
+  @override
+  String get askAiWorking => 'Lecture des passages…';
+
+  @override
+  String get askAiLabel =>
+      'Résumé IA des passages ci-dessus. Il ne fait que les reformuler : vérifiez chaque référence.';
+
+  @override
+  String get askAiFailed =>
+      'Le résumé IA n\'est pas disponible pour le moment.';
+
+  @override
+  String get askAiUnverified =>
+      'Le résumé IA n\'a pas pu être vérifié par rapport aux passages ; il est masqué. Les passages ci-dessus sont la réponse.';
+
+  @override
+  String get askAiLimit =>
+      'La limite de résumés IA pour aujourd\'hui est atteinte.';
+
+  @override
+  String get askQuran => 'Coran';
+
+  @override
+  String get askTranslation => 'Traduction';
+
+  @override
+  String get askTafsir => 'Tafsir';
+
+  @override
+  String get askHadith => 'Hadith';
+
+  @override
+  String get mosquesTitle => 'Mosquées proches';
+
+  @override
+  String mosquesNear(String city) {
+    return 'Près de $city';
+  }
+
+  @override
+  String get mosquesNone =>
+      'Aucune mosquée n\'est cartographiée à moins de 25 km de cette ville.';
+
+  @override
+  String get mosquesUnnamed => 'Mosquée';
+
+  @override
+  String get mosquesNote =>
+      'Les mosquées viennent des bénévoles d\'OpenStreetMap et sont mesurées depuis le centre de la ville choisie, pas depuis votre position exacte. Certaines manquent ou n\'ont pas de nom.';
+
+  @override
+  String get mosquesNoPlace =>
+      'Choisissez votre ville dans les réglages pour voir les mosquées proches.';
+
+  @override
+  String distanceMeters(String n) {
+    return '$n m';
+  }
+
+  @override
+  String distanceKm(String n) {
+    return '$n km';
+  }
+
+  @override
+  String get creditMosques => 'Mosquées';
+
+  @override
+  String get creditMosquesLine =>
+      '© contributeurs d\'OpenStreetMap, licence ODbL 1.0 (openstreetmap.org/copyright)';
+
+  @override
+  String get mapTitle => 'Carte hors ligne';
+
+  @override
+  String get mapAttribution => '© contributeurs d\'OpenStreetMap';
+
+  @override
+  String get mapZoomIn => 'Zoom avant';
+
+  @override
+  String get mapZoomOut => 'Zoom arrière';
+
+  @override
+  String get mapRecenter => 'Retour à ma ville';
+
+  @override
+  String get mapNote =>
+      'Routes principales, côte, villes et mosquées autour de la ville choisie. Aucune connexion nécessaire. Les petites routes ne sont pas dessinées.';
+
+  @override
+  String get creditMap => 'Carte';
+
+  @override
+  String get creditMapLine =>
+      'Routes, côte et lieux © contributeurs d\'OpenStreetMap, licence ODbL 1.0 (openstreetmap.org/copyright)';
+
+  @override
+  String get tajweedTitle => 'Couleurs du tajwid';
+
+  @override
+  String get tajweedShow => 'Colorer les règles du tajwid';
+
+  @override
+  String get tajweedNote =>
+      'Les couleurs suivent les règles de Hafs annotées par un projet ouvert (cpfair/quran-tajweed). Elles aident à lire ; apprenez les règles auprès d\'un enseignant.';
+
+  @override
+  String get tajweedMadd => 'Madd';
+
+  @override
+  String get tajweedMaddHint => 'Allonger le son';
+
+  @override
+  String get tajweedGhunnah => 'Ghunna';
+
+  @override
+  String get tajweedGhunnahHint => 'Son nasal sur noun et mim avec chadda';
+
+  @override
+  String get tajweedIdghaam => 'Idgham';
+
+  @override
+  String get tajweedIdghaamHint => 'Fondre une lettre dans la suivante';
+
+  @override
+  String get tajweedIkhfa => 'Ikhfa';
+
+  @override
+  String get tajweedIkhfaHint => 'Voiler doucement le son du noun';
+
+  @override
+  String get tajweedIqlab => 'Iqlab';
+
+  @override
+  String get tajweedIqlabHint => 'Le noun devient mim devant le ba';
+
+  @override
+  String get tajweedQalqalah => 'Qalqala';
+
+  @override
+  String get tajweedQalqalahHint =>
+      'Écho sur les lettres de la qalqala au repos';
+
+  @override
+  String get tajweedSilent => 'Non prononcé';
+
+  @override
+  String get tajweedSilentHint => 'Lettres écrites mais non lues';
+
+  @override
+  String get creditTajweedLine =>
+      'Plages des règles du tajwid : cpfair/quran-tajweed, Creative Commons Attribution 4.0 (github.com/cpfair/quran-tajweed), sur le texte de Tanzil';
+
+  @override
+  String get mushafTitle => 'Pages du mushaf';
+
+  @override
+  String get mushafHint => 'Lire page par page, de 1 à 604';
+
+  @override
+  String get mushafNext => 'Page suivante';
+
+  @override
+  String get mushafPrevious => 'Page précédente';
+
+  @override
+  String get adhkarMorningTitle => 'Adhkar du matin';
+
+  @override
+  String get adhkarEveningTitle => 'Adhkar du soir';
+
+  @override
+  String get adhkarReminderBody =>
+      'Quelques minutes de rappel. Ouvrez Muslimn pour les lire.';
+
+  @override
+  String get adhkarRemindersHint =>
+      'Quinze minutes après Fajr et après Asr. Ils suivent les heures de prière de votre ville et ne dépendent pas du délai choisi plus bas.';
 }

@@ -11,13 +11,19 @@ use ed25519_dalek::{Signer, SigningKey};
 use muslimn_core::text::normalize_arabic;
 use rusqlite::{Connection, params};
 
-use crate::error::Error;
-use crate::manifest::{FileInfo, MANIFEST_FORMAT, Manifest, PackKind, SourceRef};
-use crate::quran::{Ayah, Place, Surah};
+use crate::adhkar::AdhkarSet;
 use crate::edition::Entry;
+use crate::error::Error;
+use crate::hadith::Hadith;
+use crate::manifest::{FileInfo, MANIFEST_FORMAT, Manifest, PackKind, SourceRef};
+use crate::map::{MapFeature, encode_points, map_cell};
+use crate::mosque::{Mosque, cell};
+use crate::quran::{Ayah, Place, Surah};
 use crate::schema::{
-    APPLICATION_ID, BASE_SCHEMA_SQL, EDITION_SCHEMA_SQL, PAGE_SIZE, SCHEMA_VERSION,
+    ADHKAR_SCHEMA_SQL, APPLICATION_ID, BASE_SCHEMA_SQL, EDITION_SCHEMA_SQL, HADITH_SCHEMA_SQL,
+    MAP_SCHEMA_SQL, MOSQUES_SCHEMA_SQL, PAGE_SIZE, SCHEMA_VERSION, TAJWEED_SCHEMA_SQL,
 };
+use crate::tajweed::TajweedSet;
 use crate::verify::{SignatureFile, key_id, sha256_file};
 
 /// What identifies a pack being built.
@@ -201,10 +207,7 @@ pub fn write_edition_pack(
     }
     std::fs::create_dir_all(out_dir).map_err(|e| Error::io(out_dir, e))?;
     let db_path = out_dir.join(format!("{}.db", spec.id));
-    for stale in [
-        db_path.clone(),
-        out_dir.join(format!("{}.db.zst", spec.id)),
-    ] {
+    for stale in [db_path.clone(), out_dir.join(format!("{}.db.zst", spec.id))] {
         match std::fs::remove_file(&stale) {
             Ok(()) => {}
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
@@ -261,6 +264,540 @@ pub fn write_edition_pack(
         spec,
         kind,
         BTreeMap::from([("entries".to_owned(), sorted.len() as u64)]),
+        &db_path,
+        out_dir,
+        signer,
+    )
+}
+
+/// Writes a hadith pack (one collection): `out_dir/{id}.db`, `.db.zst`, `manifest.json` and
+/// `manifest.sig`. Numbers must be unique; they are stored in order.
+///
+/// # Errors
+///
+/// [`Error::Invalid`] for no hadith, a duplicate number or an empty text; [`Error::Io`] and
+/// [`Error::Sqlite`] otherwise.
+pub fn write_hadith_pack(
+    spec: &PackSpec,
+    hadiths: &[Hadith],
+    out_dir: &Path,
+    signer: &SigningKey,
+) -> Result<Manifest, Error> {
+    if hadiths.is_empty() {
+        return Err(Error::Invalid("a hadith pack needs hadith".into()));
+    }
+    let mut sorted: Vec<&Hadith> = hadiths.iter().collect();
+    sorted.sort_by_key(|h| h.number);
+    for pair in sorted.windows(2) {
+        let [a, b] = pair else { continue };
+        if a.number == b.number {
+            return Err(Error::Invalid(format!("hadith {} appears twice", a.number)));
+        }
+    }
+    if let Some(empty) = sorted
+        .iter()
+        .find(|h| h.number == 0 || h.text.trim().is_empty())
+    {
+        return Err(Error::Invalid(format!(
+            "hadith {} has no text or a zero number",
+            empty.number
+        )));
+    }
+    std::fs::create_dir_all(out_dir).map_err(|e| Error::io(out_dir, e))?;
+    let db_path = out_dir.join(format!("{}.db", spec.id));
+    for stale in [db_path.clone(), out_dir.join(format!("{}.db.zst", spec.id))] {
+        match std::fs::remove_file(&stale) {
+            Ok(()) => {}
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+            Err(e) => return Err(Error::io(&stale, e)),
+        }
+    }
+    let mut conn = Connection::open(&db_path)?;
+    conn.pragma_update(None, "page_size", PAGE_SIZE)?;
+    conn.pragma_update(None, "journal_mode", "OFF")?;
+    conn.pragma_update(None, "synchronous", "OFF")?;
+    conn.pragma_update(None, "application_id", APPLICATION_ID)?;
+    conn.pragma_update(None, "user_version", SCHEMA_VERSION)?;
+    conn.execute_batch(HADITH_SCHEMA_SQL)?;
+    let tx = conn.transaction()?;
+    {
+        let mut insert =
+            tx.prepare("INSERT INTO hadith (number, text, text_norm) VALUES (?1, ?2, ?3)")?;
+        for h in &sorted {
+            insert.execute(params![h.number, h.text, normalize_arabic(&h.text)])?;
+        }
+    }
+    {
+        let mut meta = tx.prepare("INSERT INTO meta (key, value) VALUES (?1, ?2)")?;
+        for (k, v) in [
+            ("pack_id", spec.id.as_str()),
+            ("pack_version", spec.version.as_str()),
+        ] {
+            meta.execute([k, v])?;
+        }
+        for (k, v) in &spec.extra_meta {
+            if matches!(k.as_str(), "pack_id" | "pack_version") {
+                return Err(Error::Invalid(format!("extra meta key {k:?} is reserved")));
+            }
+            meta.execute([k.as_str(), v.as_str()])?;
+        }
+    }
+    tx.execute("INSERT INTO hadith_fts (hadith_fts) VALUES ('rebuild')", [])?;
+    tx.execute(
+        "INSERT INTO hadith_fts (hadith_fts) VALUES ('optimize')",
+        [],
+    )?;
+    tx.commit()?;
+    conn.execute_batch("VACUUM")?;
+    conn.close().map_err(|(_, e)| Error::Sqlite(e))?;
+
+    seal(
+        spec,
+        PackKind::Hadith,
+        BTreeMap::from([("hadith".to_owned(), sorted.len() as u64)]),
+        &db_path,
+        out_dir,
+        signer,
+    )
+}
+
+/// Writes an adhkar pack: `out_dir/{id}.db`, `.db.zst`, `manifest.json` and `manifest.sig`.
+/// `ayat_per_surah` (114 counts) checks every Quran reference.
+///
+/// # Errors
+///
+/// [`Error::Invalid`] for an empty set, duplicate ids, an item in an unknown section, an item with
+/// both or neither of a Quran reference and a text, or a reference outside the Quran;
+/// [`Error::Io`] and [`Error::Sqlite`] otherwise.
+pub fn write_adhkar_pack(
+    spec: &PackSpec,
+    set: &AdhkarSet,
+    ayat_per_surah: &[u16],
+    out_dir: &Path,
+    signer: &SigningKey,
+) -> Result<Manifest, Error> {
+    use std::collections::BTreeSet;
+    if set.sections.is_empty() || set.items.is_empty() {
+        return Err(Error::Invalid(
+            "an adhkar pack needs sections and items".into(),
+        ));
+    }
+    let mut sections = BTreeSet::new();
+    for s in &set.sections {
+        if !sections.insert(s.id.as_str()) {
+            return Err(Error::Invalid(format!("section {:?} appears twice", s.id)));
+        }
+    }
+    let mut ids = BTreeSet::new();
+    for i in &set.items {
+        if !ids.insert(i.id.as_str()) {
+            return Err(Error::Invalid(format!("item {:?} appears twice", i.id)));
+        }
+        if !sections.contains(i.section.as_str()) {
+            return Err(Error::Invalid(format!(
+                "item {:?} is in unknown section {:?}",
+                i.id, i.section
+            )));
+        }
+        if i.quran.is_some() == i.text.is_some() || i.count == 0 {
+            return Err(Error::Invalid(format!(
+                "item {:?} needs a count and exactly one of a Quran reference and a text",
+                i.id
+            )));
+        }
+        if let Some([surah, from, to]) = i.quran {
+            let max = usize::from(surah)
+                .checked_sub(1)
+                .and_then(|k| ayat_per_surah.get(k))
+                .copied()
+                .unwrap_or(0);
+            if from == 0 || from > to || to > max {
+                return Err(Error::Invalid(format!(
+                    "item {:?}: {surah}:{from}-{to} is outside the Quran",
+                    i.id
+                )));
+            }
+        }
+        if i.text.as_deref().is_some_and(|t| t.trim().is_empty()) {
+            return Err(Error::Invalid(format!("item {:?} has an empty text", i.id)));
+        }
+    }
+    std::fs::create_dir_all(out_dir).map_err(|e| Error::io(out_dir, e))?;
+    let db_path = out_dir.join(format!("{}.db", spec.id));
+    for stale in [db_path.clone(), out_dir.join(format!("{}.db.zst", spec.id))] {
+        match std::fs::remove_file(&stale) {
+            Ok(()) => {}
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+            Err(e) => return Err(Error::io(&stale, e)),
+        }
+    }
+    let mut conn = Connection::open(&db_path)?;
+    conn.pragma_update(None, "page_size", PAGE_SIZE)?;
+    conn.pragma_update(None, "journal_mode", "OFF")?;
+    conn.pragma_update(None, "synchronous", "OFF")?;
+    conn.pragma_update(None, "application_id", APPLICATION_ID)?;
+    conn.pragma_update(None, "user_version", SCHEMA_VERSION)?;
+    conn.execute_batch(ADHKAR_SCHEMA_SQL)?;
+    let tx = conn.transaction()?;
+    {
+        let mut section = tx.prepare(
+            "INSERT INTO section (id, ord, title_ar, title_en, title_fr) VALUES (?1, ?2, ?3, ?4, ?5)",
+        )?;
+        for (ord, s) in set.sections.iter().enumerate() {
+            section.execute(params![
+                s.id, ord as i64, s.title.ar, s.title.en, s.title.fr
+            ])?;
+        }
+        let mut item = tx.prepare(
+            "INSERT INTO item (id, section, ord, count, title_ar, title_en, title_fr, note_ar, note_en,
+                note_fr, quran_surah, quran_from, quran_to, text, source_pack, source_number)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16)",
+        )?;
+        for i in &set.items {
+            item.execute(params![
+                i.id,
+                i.section,
+                i.order,
+                i.count,
+                i.title.ar,
+                i.title.en,
+                i.title.fr,
+                i.note.as_ref().map(|n| &n.ar),
+                i.note.as_ref().map(|n| &n.en),
+                i.note.as_ref().map(|n| &n.fr),
+                i.quran.map(|q| q[0]),
+                i.quran.map(|q| q[1]),
+                i.quran.map(|q| q[2]),
+                i.text,
+                i.source.as_ref().map(|s| &s.pack),
+                i.source.as_ref().map(|s| s.number),
+            ])?;
+        }
+    }
+    {
+        let mut meta = tx.prepare("INSERT INTO meta (key, value) VALUES (?1, ?2)")?;
+        for (k, v) in [
+            ("pack_id", spec.id.as_str()),
+            ("pack_version", spec.version.as_str()),
+        ] {
+            meta.execute([k, v])?;
+        }
+        for (k, v) in &spec.extra_meta {
+            if matches!(k.as_str(), "pack_id" | "pack_version") {
+                return Err(Error::Invalid(format!("extra meta key {k:?} is reserved")));
+            }
+            meta.execute([k.as_str(), v.as_str()])?;
+        }
+    }
+    tx.commit()?;
+    conn.execute_batch("VACUUM")?;
+    conn.close().map_err(|(_, e)| Error::Sqlite(e))?;
+
+    seal(
+        spec,
+        PackKind::Adhkar,
+        BTreeMap::from([
+            ("sections".to_owned(), set.sections.len() as u64),
+            ("items".to_owned(), set.items.len() as u64),
+        ]),
+        &db_path,
+        out_dir,
+        signer,
+    )
+}
+
+/// Writes a mosques pack: `out_dir/{id}.db`, `.db.zst`, `manifest.json` and `manifest.sig`.
+///
+/// # Errors
+///
+/// [`Error::Invalid`] for no mosques or a coordinate out of range; [`Error::Io`] and
+/// [`Error::Sqlite`] otherwise.
+pub fn write_mosques_pack(
+    spec: &PackSpec,
+    mosques: &[Mosque],
+    out_dir: &Path,
+    signer: &SigningKey,
+) -> Result<Manifest, Error> {
+    if mosques.is_empty() {
+        return Err(Error::Invalid("a mosques pack needs mosques".into()));
+    }
+    if let Some(bad) = mosques
+        .iter()
+        .find(|m| !(-90.0..=90.0).contains(&m.lat) || !(-180.0..=180.0).contains(&m.lon))
+    {
+        return Err(Error::Invalid(format!(
+            "{} has coordinates out of range",
+            bad.osm
+        )));
+    }
+    std::fs::create_dir_all(out_dir).map_err(|e| Error::io(out_dir, e))?;
+    let db_path = out_dir.join(format!("{}.db", spec.id));
+    for stale in [db_path.clone(), out_dir.join(format!("{}.db.zst", spec.id))] {
+        match std::fs::remove_file(&stale) {
+            Ok(()) => {}
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+            Err(e) => return Err(Error::io(&stale, e)),
+        }
+    }
+    let mut conn = Connection::open(&db_path)?;
+    conn.pragma_update(None, "page_size", PAGE_SIZE)?;
+    conn.pragma_update(None, "journal_mode", "OFF")?;
+    conn.pragma_update(None, "synchronous", "OFF")?;
+    conn.pragma_update(None, "application_id", APPLICATION_ID)?;
+    conn.pragma_update(None, "user_version", SCHEMA_VERSION)?;
+    conn.execute_batch(MOSQUES_SCHEMA_SQL)?;
+    let tx = conn.transaction()?;
+    {
+        let mut insert = tx.prepare(
+            "INSERT INTO mosque (osm, lat, lon, cell_lat, cell_lon, name, name_ar, name_fr, name_en)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+        )?;
+        for m in mosques {
+            insert.execute(params![
+                m.osm,
+                m.lat,
+                m.lon,
+                cell(m.lat),
+                cell(m.lon),
+                m.name,
+                m.name_ar,
+                m.name_fr,
+                m.name_en
+            ])?;
+        }
+    }
+    {
+        let mut meta = tx.prepare("INSERT INTO meta (key, value) VALUES (?1, ?2)")?;
+        for (k, v) in [
+            ("pack_id", spec.id.as_str()),
+            ("pack_version", spec.version.as_str()),
+        ] {
+            meta.execute([k, v])?;
+        }
+        for (k, v) in &spec.extra_meta {
+            if matches!(k.as_str(), "pack_id" | "pack_version") {
+                return Err(Error::Invalid(format!("extra meta key {k:?} is reserved")));
+            }
+            meta.execute([k.as_str(), v.as_str()])?;
+        }
+    }
+    tx.commit()?;
+    conn.execute_batch("VACUUM")?;
+    conn.close().map_err(|(_, e)| Error::Sqlite(e))?;
+
+    seal(
+        spec,
+        PackKind::Mosques,
+        BTreeMap::from([("mosques".to_owned(), mosques.len() as u64)]),
+        &db_path,
+        out_dir,
+        signer,
+    )
+}
+
+/// Writes a map pack: `out_dir/{id}.db`, `.db.zst`, `manifest.json` and `manifest.sig`.
+///
+/// # Errors
+///
+/// [`Error::Invalid`] for no features, an empty polyline or a coordinate out of range;
+/// [`Error::Io`] and [`Error::Sqlite`] otherwise.
+pub fn write_map_pack(
+    spec: &PackSpec,
+    features: &[MapFeature],
+    out_dir: &Path,
+    signer: &SigningKey,
+) -> Result<Manifest, Error> {
+    if features.is_empty() {
+        return Err(Error::Invalid("a map pack needs features".into()));
+    }
+    for f in features {
+        if f.points.is_empty()
+            || f.points
+                .iter()
+                .any(|[lat, lon]| !(-90.0..=90.0).contains(lat) || !(-180.0..=180.0).contains(lon))
+        {
+            return Err(Error::Invalid(
+                "a map feature has no points or bad coordinates".into(),
+            ));
+        }
+    }
+    std::fs::create_dir_all(out_dir).map_err(|e| Error::io(out_dir, e))?;
+    let db_path = out_dir.join(format!("{}.db", spec.id));
+    for stale in [db_path.clone(), out_dir.join(format!("{}.db.zst", spec.id))] {
+        match std::fs::remove_file(&stale) {
+            Ok(()) => {}
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+            Err(e) => return Err(Error::io(&stale, e)),
+        }
+    }
+    let mut conn = Connection::open(&db_path)?;
+    conn.pragma_update(None, "page_size", PAGE_SIZE)?;
+    conn.pragma_update(None, "journal_mode", "OFF")?;
+    conn.pragma_update(None, "synchronous", "OFF")?;
+    conn.pragma_update(None, "application_id", APPLICATION_ID)?;
+    conn.pragma_update(None, "user_version", SCHEMA_VERSION)?;
+    conn.execute_batch(MAP_SCHEMA_SQL)?;
+    let tx = conn.transaction()?;
+    {
+        let mut insert = tx.prepare(
+            "INSERT INTO feature (layer, class, min_lat, max_lat, min_lon, max_lon, name, name_ar, name_fr, geom)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
+        )?;
+        let mut cell_row = tx.prepare(
+            "INSERT OR IGNORE INTO feature_cell (cell_lat, cell_lon, feature_id) VALUES (?1, ?2, ?3)",
+        )?;
+        for f in features {
+            let fold = |pick: fn(&[f64; 2]) -> f64, min: bool| {
+                f.points.iter().map(pick).fold(
+                    if min {
+                        f64::INFINITY
+                    } else {
+                        f64::NEG_INFINITY
+                    },
+                    |a, b| if min { a.min(b) } else { a.max(b) },
+                )
+            };
+            let (min_lat, max_lat) = (fold(|p| p[0], true), fold(|p| p[0], false));
+            let (min_lon, max_lon) = (fold(|p| p[1], true), fold(|p| p[1], false));
+            insert.execute(params![
+                f.layer,
+                f.class,
+                min_lat,
+                max_lat,
+                min_lon,
+                max_lon,
+                f.name,
+                f.name_ar,
+                f.name_fr,
+                encode_points(&f.points)
+            ])?;
+            let id = tx.last_insert_rowid();
+            for a in map_cell(min_lat)..=map_cell(max_lat) {
+                for b in map_cell(min_lon)..=map_cell(max_lon) {
+                    cell_row.execute(params![a, b, id])?;
+                }
+            }
+        }
+    }
+    {
+        let mut meta = tx.prepare("INSERT INTO meta (key, value) VALUES (?1, ?2)")?;
+        for (k, v) in [
+            ("pack_id", spec.id.as_str()),
+            ("pack_version", spec.version.as_str()),
+        ] {
+            meta.execute([k, v])?;
+        }
+        for (k, v) in &spec.extra_meta {
+            if matches!(k.as_str(), "pack_id" | "pack_version") {
+                return Err(Error::Invalid(format!("extra meta key {k:?} is reserved")));
+            }
+            meta.execute([k.as_str(), v.as_str()])?;
+        }
+    }
+    tx.commit()?;
+    conn.execute_batch("VACUUM")?;
+    conn.close().map_err(|(_, e)| Error::Sqlite(e))?;
+
+    seal(
+        spec,
+        PackKind::Map,
+        BTreeMap::from([("features".to_owned(), features.len() as u64)]),
+        &db_path,
+        out_dir,
+        signer,
+    )
+}
+
+/// Writes a tajweed pack: `out_dir/{id}.db`, `.db.zst`, `manifest.json` and `manifest.sig`.
+/// `text_sha256` names the ayah text the ranges were made for (kept in the pack's meta).
+///
+/// # Errors
+///
+/// [`Error::Invalid`] for no rules or marks, a mark with an unknown rule, an empty range or a
+/// bad `"surah:ayah"` key; [`Error::Io`] and [`Error::Sqlite`] otherwise.
+pub fn write_tajweed_pack(
+    spec: &PackSpec,
+    set: &TajweedSet,
+    text_sha256: &str,
+    out_dir: &Path,
+    signer: &SigningKey,
+) -> Result<Manifest, Error> {
+    let total: usize = set.ayat.values().map(Vec::len).sum();
+    if set.rules.is_empty() || total == 0 {
+        return Err(Error::Invalid(
+            "a tajweed pack needs rules and marks".into(),
+        ));
+    }
+    let mut parsed: Vec<(u16, u16, [u32; 3])> = Vec::with_capacity(total);
+    for (key, marks) in &set.ayat {
+        let (s, a) = key
+            .split_once(':')
+            .and_then(|(s, a)| Some((s.parse::<u16>().ok()?, a.parse::<u16>().ok()?)))
+            .filter(|(s, a)| (1..=114).contains(s) && *a >= 1)
+            .ok_or_else(|| Error::Invalid(format!("bad ayah key {key:?}")))?;
+        for m in marks {
+            if usize::try_from(m[0]).map_or(true, |i| i >= set.rules.len()) || m[2] <= m[1] {
+                return Err(Error::Invalid(format!("bad tajweed mark {m:?} in {key}")));
+            }
+            parsed.push((s, a, *m));
+        }
+    }
+    std::fs::create_dir_all(out_dir).map_err(|e| Error::io(out_dir, e))?;
+    let db_path = out_dir.join(format!("{}.db", spec.id));
+    for stale in [db_path.clone(), out_dir.join(format!("{}.db.zst", spec.id))] {
+        match std::fs::remove_file(&stale) {
+            Ok(()) => {}
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+            Err(e) => return Err(Error::io(&stale, e)),
+        }
+    }
+    let mut conn = Connection::open(&db_path)?;
+    conn.pragma_update(None, "page_size", PAGE_SIZE)?;
+    conn.pragma_update(None, "journal_mode", "OFF")?;
+    conn.pragma_update(None, "synchronous", "OFF")?;
+    conn.pragma_update(None, "application_id", APPLICATION_ID)?;
+    conn.pragma_update(None, "user_version", SCHEMA_VERSION)?;
+    conn.execute_batch(TAJWEED_SCHEMA_SQL)?;
+    let tx = conn.transaction()?;
+    {
+        let mut rule = tx.prepare("INSERT INTO rule (id, name) VALUES (?1, ?2)")?;
+        for (i, name) in set.rules.iter().enumerate() {
+            rule.execute(params![i as i64, name])?;
+        }
+        let mut mark = tx.prepare(
+            "INSERT OR IGNORE INTO mark (surah, ayah, start, end, rule) VALUES (?1, ?2, ?3, ?4, ?5)",
+        )?;
+        for (s, a, m) in &parsed {
+            mark.execute(params![s, a, m[1], m[2], m[0]])?;
+        }
+    }
+    {
+        let mut meta = tx.prepare("INSERT INTO meta (key, value) VALUES (?1, ?2)")?;
+        for (k, v) in [
+            ("pack_id", spec.id.as_str()),
+            ("pack_version", spec.version.as_str()),
+            ("text_sha256", text_sha256),
+        ] {
+            meta.execute([k, v])?;
+        }
+        for (k, v) in &spec.extra_meta {
+            if matches!(k.as_str(), "pack_id" | "pack_version" | "text_sha256") {
+                return Err(Error::Invalid(format!("extra meta key {k:?} is reserved")));
+            }
+            meta.execute([k.as_str(), v.as_str()])?;
+        }
+    }
+    tx.commit()?;
+    conn.execute_batch("VACUUM")?;
+    conn.close().map_err(|(_, e)| Error::Sqlite(e))?;
+
+    seal(
+        spec,
+        PackKind::Tajweed,
+        BTreeMap::from([
+            ("rules".to_owned(), set.rules.len() as u64),
+            ("marks".to_owned(), total as u64),
+        ]),
         &db_path,
         out_dir,
         signer,

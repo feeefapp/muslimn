@@ -22,12 +22,18 @@ Facts checked against each source's own terms on **2026-12-02**. Full record, ev
 | Hadith | fawazahmed0 API, HadeethEnc | unclear | Unlicense on the repo but sources undocumented; HadeethEnc states no terms |
 | Hadith | AhmedBaset JSON, meeAtif (HF), freococo, quranlab | rejected | Scraped from Sunnah.com or NC-SA or mixed per row |
 | Tafsir | Quranpedia classical: Tabari, Ibn Kathir, Baghawi, Jalalayn (**selected**) | ok-with-conditions | Credit Quranpedia + dump version, keep current, strip GPL/MIT morphology fields; author ids not yet verified |
+| Adhkar and duas | Our own curation over the Quran (Tanzil) and Open-Hadith-Data (**selected**) | ok-with-conditions | Selection, order, counts and titles are ours; every Arabic text is the Quran's or cut from a hadith of the ODbL pack (the pack carries both credits and stays ODbL). Built by `data/scripts/build_adhkar.py`; the scholar reviewer must check the choice and counts before release |
+| Adhkar (Hisn al-Muslim datasets) | YousefAsalya/Islamic-Pro-azkar-API (MIT label), rn0x/Adhkar-json, osamayy/azkar-db | rejected | The MIT label is a repackager's: the data was scraped from hisnmuslim.com (read in its `fetch_ar.py`), the English translator is unnamed and the Turkish is Google Translate. rn0x and osamayy have no licence at all. al-Qahtani's book is not cleared by any of them |
+| Books library | any | blocked | No source with terms found; not shipped (see plan F4) |
 | Tafsir | QuranEnc Muyassar (**selected**), Mukhtasar ar/fr | ok-with-conditions | Same seven QuranEnc terms |
 | Tafsir | Sa'di (Arabic), spa5k API | unclear | No Arabic Sa'di source with terms; spa5k mixes Quran Foundation content |
 | Tafsir | Quran Foundation API | blocked | Redistribution forbidden |
 | Mosques | OSM via Geofabrik Algeria (**selected**) | ok-with-conditions | ODbL: attribution plus share-alike on the mosque pack; non-OSM data in separate tables |
 | Mosques | Public Overpass | rejected | Small queries only, not a bulk source |
-| Basemap | Protomaps PMTiles (**selected**) | ok-with-conditions | Produced Work of OSM: visible "© OpenStreetMap" on the map; do not call a modified fork "Protomaps" |
+| Tajweed | cpfair/quran-tajweed (**selected**) | ok-with-conditions | CC BY 4.0 data on the Tanzil text; credit in About and pack; offsets mapped onto our text by `data/scripts/build_tajweed.py`; scholar reviewer must check the colouring |
+| Word by word | Quranic Arabic Corpus; Quran.com word data | blocked | QAC is non-commercial with unclear gloss origins; Quran.com data has no stated redistribution licence |
+| Mushaf page layout | KFGQPC page fonts; Quran Foundation QCF fonts | unclear | Printed-mushaf lines need one of them; not shipped |
+| Basemap | Protomaps PMTiles (not used for now, see docs/map.md; the offline map is our own cut of the OSM extract, ODbL, credit shown on the map and in About) | ok-with-conditions | Produced Work of OSM: visible "© OpenStreetMap" on the map; do not call a modified fork "Protomaps" |
 | Geomagnetic | NOAA/BGS WMM2025 (**selected**) | ok | Public domain; expires 2029-12-31 |
 | Prayer method | Algerian Ministry (**selected**) | ok-with-conditions | Numeric parameters only; angles (Fajr 18, Isha 17) corroborated only by AlAdhan, adjustments not yet sourced |
 | Prayer method | AlAdhan method list | unclear | No terms: cross-check only, never shipped |

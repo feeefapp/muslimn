@@ -23,6 +23,10 @@ abstract interface class FeeefAuth {
   /// Runs the sign-in. Returns the profile, or null when the user cancelled.
   Future<Profile?> signIn();
 
+  /// A valid access token for calls that need the account (the AI answer), refreshed when it has
+  /// expired; null when nobody is signed in or the grant is gone. Held in memory only.
+  Future<String?> accessToken();
+
   /// Revokes the grant when online and forgets the tokens either way.
   Future<void> signOut();
 }
@@ -46,7 +50,7 @@ class PkceFeeefAuth implements FeeefAuth {
     required this.browser,
     this.accountsUrl = 'https://accounts.feeef.org',
     this.apiUrl = 'https://api.feeef.org/v1',
-    this.scope = 'auth',
+    this.scope = 'auth ai.generate',
     Random? random,
   }) : _random = random ?? Random.secure();
 
@@ -59,6 +63,8 @@ class PkceFeeefAuth implements FeeefAuth {
   final Random _random;
 
   String? _refreshToken;
+  String? _accessToken;
+  DateTime? _accessExpires;
 
   @override
   bool get available => clientId.isNotEmpty;
@@ -121,19 +127,56 @@ class PkceFeeefAuth implements FeeefAuth {
     if (access == null) {
       throw const FeeefAuthException('the token answer had no access_token');
     }
-    _refreshToken = tokens['refresh_token'] as String?;
+    _remember(tokens);
 
     final auth = await _get('$apiUrl/users/auth', access);
     final user = auth['user'] as Map<String, dynamic>? ?? auth;
-    // Only the profile is kept. The access token is not stored: Muslimn needs the account to say
-    // hello, not to call the API later.
+    // The tokens stay in memory only (never on disk): the profile greets the user and the access
+    // token lets the Ask screen request an AI answer.
     return Profile.fromJson(user);
+  }
+
+  void _remember(Map<String, dynamic> tokens) {
+    _accessToken = tokens['access_token'] as String?;
+    _refreshToken = tokens['refresh_token'] as String? ?? _refreshToken;
+    final seconds = tokens['expires_in'];
+    _accessExpires = DateTime.now().add(
+      Duration(seconds: seconds is int ? seconds : 3600),
+    );
+  }
+
+  @override
+  Future<String?> accessToken() async {
+    final expires = _accessExpires;
+    if (_accessToken != null &&
+        expires != null &&
+        expires.isAfter(DateTime.now().add(const Duration(seconds: 30)))) {
+      return _accessToken;
+    }
+    final refresh = _refreshToken;
+    if (refresh == null) return null;
+    try {
+      _remember(
+        await _postForm('$apiUrl/oauth/token', {
+          'grant_type': 'refresh_token',
+          'refresh_token': refresh,
+          'client_id': clientId,
+        }),
+      );
+      return _accessToken;
+    } on Object {
+      _accessToken = null;
+      _refreshToken = null;
+      return null;
+    }
   }
 
   @override
   Future<void> signOut() async {
     final token = _refreshToken;
     _refreshToken = null;
+    _accessToken = null;
+    _accessExpires = null;
     if (token == null) return;
     try {
       await _postForm('$apiUrl/oauth/revoke', {
@@ -203,6 +246,9 @@ class NoFeeefAuth implements FeeefAuth {
 
   @override
   Future<Profile?> signIn() async => null;
+
+  @override
+  Future<String?> accessToken() async => null;
 
   @override
   Future<void> signOut() async {}

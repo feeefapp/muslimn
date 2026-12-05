@@ -11,9 +11,16 @@ import 'package:timezone/data/latest.dart' as tz_data;
 import '../audio/audio_backend.dart';
 import '../audio/audio_controller.dart';
 import '../auth/feeef_auth.dart';
+import '../data/ai_answer.dart';
+import '../data/adhkar_repository.dart';
+import '../data/ask_service.dart';
 import '../data/edition_repository.dart';
+import '../data/hadith_repository.dart';
+import '../data/map_repository.dart';
+import '../data/mosque_repository.dart';
 import '../data/places.dart';
 import '../data/prayer_service.dart';
+import '../data/tajweed_repository.dart';
 import '../data/quran_repository.dart';
 import '../data/settings.dart';
 import '../engine/engine.dart';
@@ -59,6 +66,7 @@ abstract final class Bootstrap {
     TrustConfig? trust,
     SharedPreferences? prefs,
     FeeefAuth? auth,
+    AiAnswerClient? answers,
     DateTime Function()? now,
     Stream<double>? headings,
     ReminderScheduler? scheduler,
@@ -81,9 +89,16 @@ abstract final class Bootstrap {
       manifest: 'assets/packs/manifest.json',
       signature: 'assets/packs/manifest.sig',
     );
-    // The bundled translations and tafsir. A missing one (a build made without `make app-pack`)
+    // The bundled translations, tafsir and hadith collections. A missing one (a build made without `make app-pack`)
     // only means that edition is not offered; the Quran itself never depends on them.
-    for (final id in EditionRepository.bundledIds) {
+    for (final id in [
+      ...EditionRepository.bundledIds,
+      ...HadithRepository.bundledIds,
+      AdhkarRepository.packId,
+      MosqueRepository.packId,
+      MapRepository.packId,
+      TajweedRepository.packId,
+    ]) {
       try {
         await _ensurePack(
           core,
@@ -117,6 +132,22 @@ abstract final class Bootstrap {
       engine: core,
       quran: QuranRepository(core),
       editions: EditionRepository(core),
+      hadith: HadithRepository(core),
+      adhkar: AdhkarRepository(core, QuranRepository(core)),
+      mosques: MosqueRepository(core),
+      map: MapRepository(core),
+      tajweed: TajweedRepository(core),
+      ask: AskService(
+        quran: QuranRepository(core),
+        editions: EditionRepository(core),
+        hadith: HadithRepository(core),
+        // Without an injected client the AI summary exists only for a signed-in Feeef account.
+        answers:
+            answers ??
+            ((auth?.available ?? false)
+                ? HttpAiAnswers(token: auth!.accessToken)
+                : const NoAiAnswers()),
+      ),
       audio: _audio(core, settings, supportDir, audio ?? JustAudioBackend()),
       prayer: prayer,
       places: await Places.load(assets),
@@ -150,7 +181,22 @@ abstract final class Bootstrap {
       engine: core,
       quran: QuranRepository(core),
       editions: EditionRepository(core),
-      audio: _audio(core, settings, Directory.systemTemp, const SilentBackend()),
+      hadith: HadithRepository(core),
+      adhkar: AdhkarRepository(core, QuranRepository(core)),
+      mosques: MosqueRepository(core),
+      map: MapRepository(core),
+      tajweed: TajweedRepository(core),
+      ask: AskService(
+        quran: QuranRepository(core),
+        editions: EditionRepository(core),
+        hadith: HadithRepository(core),
+      ),
+      audio: _audio(
+        core,
+        settings,
+        Directory.systemTemp,
+        const SilentBackend(),
+      ),
       prayer: prayer,
       places: await Places.load(bundle ?? rootBundle),
       settings: settings,

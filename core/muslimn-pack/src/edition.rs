@@ -75,7 +75,9 @@ impl Pack {
              WHERE surah = ?1 AND first_ayah <= ?2 AND last_ayah >= ?2
              ORDER BY first_ayah DESC LIMIT 1"
         ))?;
-        Ok(stmt.query_row(params![surah, number], entry_from).optional()?)
+        Ok(stmt
+            .query_row(params![surah, number], entry_from)
+            .optional()?)
     }
 
     /// Every entry of `surah`, in reading order.

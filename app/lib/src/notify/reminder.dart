@@ -3,7 +3,23 @@ import 'package:timezone/timezone.dart' as tz;
 import '../data/models.dart';
 import '../data/prayer_service.dart';
 
-/// One notification to show: which prayer, when, and where (for the text).
+/// The adhkar a person can ask to be reminded of. Each is anchored on a prayer and fires
+/// [adhkarDelay] minutes after it: the morning adhkar after Fajr, the evening ones after Asr.
+enum AdhkarKind {
+  morning(Prayer.fajr),
+  evening(Prayer.asr);
+
+  const AdhkarKind(this.after);
+
+  /// The prayer this reminder follows.
+  final Prayer after;
+}
+
+/// Minutes after the prayer at which an adhkar reminder fires.
+const adhkarDelay = 15;
+
+/// One notification to show: which prayer, when, and where (for the text). An adhkar reminder is
+/// a reminder with [adhkar] set; [prayer] is then the prayer it follows.
 class Reminder {
   const Reminder({
     required this.id,
@@ -11,7 +27,11 @@ class Reminder {
     required this.at,
     required this.placeName,
     required this.lead,
+    this.adhkar,
   });
+
+  /// Which adhkar this is a reminder for; null for a prayer reminder.
+  final AdhkarKind? adhkar;
 
   /// Stable per place-day and prayer, so rescheduling replaces rather than duplicates.
   final int id;
@@ -31,13 +51,15 @@ class Reminder {
       other.prayer == prayer &&
       other.at == at &&
       other.placeName == placeName &&
-      other.lead == lead;
+      other.lead == lead &&
+      other.adhkar == adhkar;
 
   @override
-  int get hashCode => Object.hash(id, prayer, at, placeName, lead);
+  int get hashCode => Object.hash(id, prayer, at, placeName, lead, adhkar);
 
   @override
-  String toString() => 'Reminder(${prayer.name} $at lead $lead)';
+  String toString() =>
+      'Reminder(${adhkar?.name ?? prayer.name} $at lead $lead)';
 }
 
 /// The prayers a person can ask to be reminded of. Sunrise is a marker, not a prayer, but some
@@ -74,9 +96,11 @@ class ReminderPlanner {
     required Set<Prayer> prayers,
     required int lead,
     required String placeName,
+    Set<AdhkarKind> adhkar = const {},
   }) {
-    if (prayers.isEmpty) return const [];
-    final days = (maxPending ~/ prayers.length).clamp(1, maxDays);
+    final kinds = prayers.length + adhkar.length;
+    if (kinds == 0) return const [];
+    final days = (maxPending ~/ kinds).clamp(1, maxDays);
     final out = <Reminder>[];
     final seen = <String>{};
     for (var i = 0; i < days + 1 && out.length < maxPending; i++) {
@@ -88,26 +112,38 @@ class ReminderPlanner {
       );
       final day = schedule.today;
       if (!seen.add(day.date)) continue;
-      for (final p in reminderPrayers) {
-        if (!prayers.contains(p)) continue;
-        final at = day[p].subtract(Duration(minutes: lead));
-        if (!at.isAfter(now)) continue;
+      final dayReminders = <Reminder>[
+        for (final p in reminderPrayers)
+          if (prayers.contains(p))
+            Reminder(
+              id: _id(day.date, reminderPrayers.indexOf(p)),
+              prayer: p,
+              at: day[p].subtract(Duration(minutes: lead)),
+              placeName: placeName,
+              lead: lead,
+            ),
+        for (final k in AdhkarKind.values)
+          if (adhkar.contains(k))
+            Reminder(
+              id: _id(day.date, reminderPrayers.length + k.index),
+              prayer: k.after,
+              at: day[k.after].add(const Duration(minutes: adhkarDelay)),
+              placeName: placeName,
+              lead: 0,
+              adhkar: k,
+            ),
+      ]..sort((a, b) => a.at.compareTo(b.at));
+      for (final r in dayReminders) {
+        if (!r.at.isAfter(now)) continue;
         if (out.length >= maxPending) break;
-        out.add(
-          Reminder(
-            id: _id(day.date, p),
-            prayer: p,
-            at: at,
-            placeName: placeName,
-            lead: lead,
-          ),
-        );
+        out.add(r);
       }
     }
     return out;
   }
 
-  /// `YYYYMMDD * 8 + prayer index`: fits in 31 bits until the year 2700.
-  static int _id(String date, Prayer p) =>
-      int.parse(date.replaceAll('-', '')) * 8 + reminderPrayers.indexOf(p);
+  /// `YYYYMMDD * 8 + slot`: slots 0 to 5 are the prayers, 6 and 7 the adhkar. Fits in 31 bits
+  /// until the year 2700.
+  static int _id(String date, int slot) =>
+      int.parse(date.replaceAll('-', '')) * 8 + slot;
 }

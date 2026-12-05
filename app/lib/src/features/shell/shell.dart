@@ -7,6 +7,7 @@ import '../../ui/adaptive.dart';
 import '../../ui/format.dart';
 import '../../ui/kit.dart';
 import '../../ui/theme.dart';
+import '../library/library_home.dart';
 import '../prayer/today_screen.dart';
 import '../qibla/qibla_screen.dart';
 import '../quran/quran_home.dart';
@@ -18,7 +19,7 @@ class ShellCommands {
   static final openSearch = ValueNotifier<int>(0);
 }
 
-/// The four destinations behind the kit's floating tab bar. Each tab keeps its own page stack
+/// The five destinations behind the kit's floating tab bar. Each tab keeps its own page stack
 /// while hidden.
 class MuslimnShell extends StatefulWidget {
   const MuslimnShell({this.initialTab = 0, super.key});
@@ -30,7 +31,7 @@ class MuslimnShell extends StatefulWidget {
 }
 
 class _MuslimnShellState extends State<MuslimnShell> {
-  static const _ids = ['today', 'quran', 'qibla', 'settings'];
+  static const _ids = ['today', 'quran', 'qibla', 'library', 'settings'];
   late String _tab = _ids[widget.initialTab];
 
   @override
@@ -56,6 +57,12 @@ class _MuslimnShellState extends State<MuslimnShell> {
         const QiblaScreen(),
       ),
       _Destination(
+        'library',
+        l10n.tabLibrary,
+        DeenIcons.scroll,
+        const LibraryHome(),
+      ),
+      _Destination(
         'settings',
         l10n.tabSettings,
         DeenIcons.settings,
@@ -74,7 +81,7 @@ class _MuslimnShellState extends State<MuslimnShell> {
     final body = context.form.wide
         ? _sidebar(context, destinations, stacks)
         : _tabs(destinations, stacks);
-    // Cmd (macOS) or Ctrl (Windows): 1 to 4 pick a destination, F opens search.
+    // Cmd (macOS) or Ctrl (Windows): 1 to 5 pick a destination, F opens search.
     final bindings = <ShortcutActivator, VoidCallback>{};
     for (final meta in const [true, false]) {
       for (var i = 0; i < destinations.length; i++) {

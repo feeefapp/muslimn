@@ -31,12 +31,17 @@
 //! # }
 //! ```
 
+pub mod adhkar;
 pub mod edition;
 pub mod error;
+pub mod hadith;
 pub mod manifest;
+pub mod map;
+pub mod mosque;
 pub mod quran;
 pub mod reader;
 pub mod schema;
+pub mod tajweed;
 pub mod verify;
 
 #[cfg(feature = "build")]
@@ -44,10 +49,15 @@ pub mod build;
 #[cfg(feature = "install")]
 pub mod install;
 
+pub use adhkar::{AdhkarItem, AdhkarSection, AdhkarSet, HadithSource, Titles};
 pub use ed25519_dalek::{SigningKey, VerifyingKey};
 pub use edition::{EditionHit, Entry};
 pub use error::Error;
+pub use hadith::{Hadith, HadithHit};
 pub use manifest::{FileInfo, Manifest, PackKind, SourceRef};
+pub use map::{MapFeature, decode_points, encode_points, map_cell};
+pub use mosque::{Mosque, NearMosque};
 pub use quran::{Ayah, Place, SearchHit, SearchOptions, Surah};
 pub use reader::Pack;
+pub use tajweed::{TajweedSet, TajweedSurah};
 pub use verify::{SignatureFile, Verifier};

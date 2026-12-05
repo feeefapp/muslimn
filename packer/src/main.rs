@@ -15,7 +15,10 @@
 mod assemble;
 mod edition;
 mod fetch;
+mod hadith;
 mod integrity;
+mod osm;
+mod osm_map;
 mod sources;
 mod tanzil;
 
@@ -25,8 +28,9 @@ use std::path::{Path, PathBuf};
 use anyhow::{Context, Result, bail, ensure};
 use clap::{Args, Parser, Subcommand};
 use muslimn_pack::build::{
-    PackSpec, dev_signing_key, generate_signing_key, signing_key_from_hex, write_base_pack,
-    write_edition_pack,
+    PackSpec, dev_signing_key, generate_signing_key, signing_key_from_hex, write_adhkar_pack,
+    write_base_pack, write_edition_pack, write_hadith_pack, write_map_pack, write_mosques_pack,
+    write_tajweed_pack,
 };
 use muslimn_pack::{Pack, PackKind, SigningKey, SourceRef, Verifier};
 use serde::Deserialize;
@@ -97,6 +101,81 @@ enum Command {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Build, check and sign one hadith collection pack from Open-Hadith-Data.
+    BuildHadith {
+        #[command(flatten)]
+        signing: Signing,
+        /// Collection folder name in the upstream repo (for example `Sahih_Al-Bukhari`).
+        collection: String,
+        /// Pack id (kebab-case), for example `hadith-bukhari`.
+        #[arg(long)]
+        pack_id: String,
+        /// Content version, `YYYY.MM.N`.
+        #[arg(long, default_value = "2026.12.0")]
+        version: String,
+        /// Output directory.
+        #[arg(long)]
+        out: PathBuf,
+    },
+    /// Build and sign the mosques pack from an OpenStreetMap extract (`data/raw/<dataset>/<file>`).
+    BuildMosques {
+        #[command(flatten)]
+        signing: Signing,
+        /// Pack id.
+        #[arg(long, default_value = "mosques-dz")]
+        pack_id: String,
+        /// Content version, `YYYY.MM.N`.
+        #[arg(long, default_value = "2026.12.0")]
+        version: String,
+        /// Output directory.
+        #[arg(long)]
+        out: PathBuf,
+    },
+    /// Build and sign the offline map pack (main roads, coastline, places) from the pinned OSM extract.
+    BuildMap {
+        #[command(flatten)]
+        signing: Signing,
+        /// Pack id.
+        #[arg(long, default_value = "map-dz")]
+        pack_id: String,
+        /// Content version, `YYYY.MM.N`.
+        #[arg(long, default_value = "2026.12.0")]
+        version: String,
+        /// Output directory.
+        #[arg(long)]
+        out: PathBuf,
+    },
+    /// Build and sign the tajweed pack from data/tajweed/tajweed.json (see data/scripts/build_tajweed.py).
+    BuildTajweed {
+        #[command(flatten)]
+        signing: Signing,
+        /// The mapped marks file.
+        #[arg(long, default_value = "data/tajweed/tajweed.json")]
+        input: PathBuf,
+        /// Pack id.
+        #[arg(long, default_value = "tajweed-hafs")]
+        pack_id: String,
+        /// Content version, `YYYY.MM.N`.
+        #[arg(long, default_value = "2026.12.0")]
+        version: String,
+        /// Output directory.
+        #[arg(long)]
+        out: PathBuf,
+    },
+    /// Build and sign the adhkar pack from data/adhkar/adhkar.json.
+    BuildAdhkar {
+        #[command(flatten)]
+        signing: Signing,
+        /// The curated set (written by `data/scripts/build_adhkar.py`).
+        #[arg(long, default_value = "data/adhkar/adhkar.json")]
+        input: PathBuf,
+        /// Pack id.
+        #[arg(long, default_value = "adhkar")]
+        pack_id: String,
+        /// Output directory.
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Re-verify a built pack (signature, hashes) and re-run the Quran integrity checks on its contents.
     Verify {
         /// Pack directory.
@@ -148,6 +227,38 @@ fn main() -> Result<()> {
             ref out,
             pin,
         } => build_base(&cli, signing, out, pin),
+        Command::BuildMosques {
+            ref signing,
+            ref pack_id,
+            ref version,
+            ref out,
+        } => build_mosques(&cli, signing, pack_id, version, out),
+        Command::BuildMap {
+            ref signing,
+            ref pack_id,
+            ref version,
+            ref out,
+        } => build_map(&cli, signing, pack_id, version, out),
+        Command::BuildTajweed {
+            ref signing,
+            ref input,
+            ref pack_id,
+            ref version,
+            ref out,
+        } => build_tajweed(&cli, signing, input, pack_id, version, out),
+        Command::BuildAdhkar {
+            ref signing,
+            ref input,
+            ref pack_id,
+            ref out,
+        } => build_adhkar(&cli, signing, input, pack_id, out),
+        Command::BuildHadith {
+            ref signing,
+            ref collection,
+            ref pack_id,
+            ref version,
+            ref out,
+        } => build_hadith(&cli, signing, collection, pack_id, version, out),
         Command::BuildEdition {
             ref signing,
             ref dataset,
@@ -390,10 +501,17 @@ fn build_edition(
         ds.id
     );
     let pinned = ds.sha256.as_deref().with_context(|| {
-        format!("{}: sha256 is not pinned; run `muslimn-packer fetch --pin {}`", ds.id, ds.id)
+        format!(
+            "{}: sha256 is not pinned; run `muslimn-packer fetch --pin {}`",
+            ds.id, ds.id
+        )
     })?;
     let actual = fetch::sha256_of_file(&path)?;
-    ensure!(actual == pinned, "{}: raw file has sha256 {actual}, sources.json pins {pinned}", ds.id);
+    ensure!(
+        actual == pinned,
+        "{}: raw file has sha256 {actual}, sources.json pins {pinned}",
+        ds.id
+    );
 
     // The Quran the edition explains: ayah counts per surah come from the reviewed Tanzil record.
     let text_ds = sources.dataset("tanzil-uthmani")?;
@@ -429,6 +547,302 @@ fn build_edition(
         manifest.id,
         manifest.version,
         manifest.counts.get("entries").copied().unwrap_or_default(),
+        manifest.database.size,
+        manifest.download.as_ref().map_or(0, |d| d.size)
+    );
+    Ok(())
+}
+
+/// The pinned OpenStreetMap extract of Algeria: its dataset entry and its path, checked against
+/// the sha256 in `sources.json`.
+fn verified_extract(cli: &Cli, sources: &SourcesFile) -> Result<(sources::Dataset, PathBuf)> {
+    let ds = sources.dataset("mosques-osm-geofabrik-algeria")?.clone();
+    ds.require_cleared()?;
+    let path = ds.raw_path(&cli.raw)?;
+    ensure!(
+        path.exists(),
+        "{} is missing: download {}",
+        path.display(),
+        ds.download.as_deref().unwrap_or("the extract")
+    );
+    let pinned = ds.sha256.as_deref().with_context(|| {
+        format!(
+            "{}: sha256 is not pinned; run `muslimn-packer fetch --pin {}`",
+            ds.id, ds.id
+        )
+    })?;
+    let actual = fetch::sha256_of_file(&path)?;
+    ensure!(
+        actual == pinned,
+        "{}: extract has sha256 {actual}, sources.json pins {pinned}",
+        ds.id
+    );
+    Ok((ds, path))
+}
+
+fn build_mosques(
+    cli: &Cli,
+    signing: &Signing,
+    pack_id: &str,
+    version: &str,
+    out: &Path,
+) -> Result<()> {
+    let sources = SourcesFile::load(&cli.sources)?;
+    let signer = load_signer(signing)?;
+    let (ds, path) = verified_extract(cli, &sources)?;
+    let mosques = osm::read_mosques(&path)?;
+    let named = mosques
+        .iter()
+        .filter(|m| m.name.is_some() || m.name_ar.is_some())
+        .count();
+    println!("{} mosques ({named} named)", mosques.len());
+    let mut extra_meta = BTreeMap::new();
+    extra_meta.insert(
+        "license_notice".to_owned(),
+        ds.license.attribution.clone().unwrap_or_default(),
+    );
+    extra_meta.insert("extract".to_owned(), ds.version.clone().unwrap_or_default());
+    let spec = PackSpec {
+        id: pack_id.to_owned(),
+        version: version.to_owned(),
+        language: None,
+        sources: vec![source_ref(&ds)],
+        extra_meta,
+    };
+    let manifest =
+        write_mosques_pack(&spec, &mosques, out, &signer).map_err(|e| anyhow::anyhow!("{e}"))?;
+    println!(
+        "built {} {} ({} mosques, {} bytes, download {} bytes)",
+        manifest.id,
+        manifest.version,
+        manifest.counts.get("mosques").copied().unwrap_or_default(),
+        manifest.database.size,
+        manifest.download.as_ref().map_or(0, |d| d.size)
+    );
+    Ok(())
+}
+
+fn build_map(cli: &Cli, signing: &Signing, pack_id: &str, version: &str, out: &Path) -> Result<()> {
+    let sources = SourcesFile::load(&cli.sources)?;
+    let signer = load_signer(signing)?;
+    let (ds, path) = verified_extract(cli, &sources)?;
+    let features = osm_map::read_map(&path)?;
+    let count = |l: u8| features.iter().filter(|f| f.layer == l).count();
+    println!(
+        "{} roads, {} coast lines, {} places",
+        count(muslimn_pack::map::layer::ROAD),
+        count(muslimn_pack::map::layer::COAST),
+        count(muslimn_pack::map::layer::PLACE)
+    );
+    let mut extra_meta = BTreeMap::new();
+    extra_meta.insert(
+        "license_notice".to_owned(),
+        ds.license.attribution.clone().unwrap_or_default(),
+    );
+    extra_meta.insert("extract".to_owned(), ds.version.clone().unwrap_or_default());
+    let spec = PackSpec {
+        id: pack_id.to_owned(),
+        version: version.to_owned(),
+        language: None,
+        sources: vec![source_ref(&ds)],
+        extra_meta,
+    };
+    let manifest =
+        write_map_pack(&spec, &features, out, &signer).map_err(|e| anyhow::anyhow!("{e}"))?;
+    println!(
+        "built {} {} ({} features, {} bytes, download {} bytes)",
+        manifest.id,
+        manifest.version,
+        manifest.counts.get("features").copied().unwrap_or_default(),
+        manifest.database.size,
+        manifest.download.as_ref().map_or(0, |d| d.size)
+    );
+    Ok(())
+}
+
+fn build_tajweed(
+    cli: &Cli,
+    signing: &Signing,
+    input: &Path,
+    pack_id: &str,
+    version: &str,
+    out: &Path,
+) -> Result<()> {
+    let sources = SourcesFile::load(&cli.sources)?;
+    let signer = load_signer(signing)?;
+    let ds = sources.dataset("tajweed-cpfair")?.clone();
+    ds.require_cleared()?;
+    let upstream = ds.raw_path(&cli.raw)?;
+    ensure!(
+        upstream.exists(),
+        "{} is missing: clone {}",
+        upstream.display(),
+        ds.download.as_deref().unwrap_or("the repository")
+    );
+    let pinned = ds
+        .sha256
+        .as_deref()
+        .context("tajweed-cpfair: sha256 is not pinned")?;
+    let actual = fetch::sha256_of_file(&upstream)?;
+    ensure!(
+        actual == pinned,
+        "tajweed-cpfair: file has sha256 {actual}, sources.json pins {pinned}"
+    );
+    let text_ds = sources.dataset("tanzil-uthmani")?.clone();
+    let text_sha = text_ds
+        .sha256
+        .clone()
+        .context("tanzil-uthmani: sha256 is not pinned")?;
+    let set: muslimn_pack::TajweedSet = serde_json::from_str(
+        &std::fs::read_to_string(input).with_context(|| format!("reading {}", input.display()))?,
+    )
+    .with_context(|| format!("parsing {}", input.display()))?;
+    let mut extra_meta = BTreeMap::new();
+    extra_meta.insert(
+        "license_notice".to_owned(),
+        ds.license.attribution.clone().unwrap_or_default(),
+    );
+    let spec = PackSpec {
+        id: pack_id.to_owned(),
+        version: version.to_owned(),
+        language: Some("ar".to_owned()),
+        sources: vec![source_ref(&ds), source_ref(&text_ds)],
+        extra_meta,
+    };
+    let manifest = write_tajweed_pack(&spec, &set, &text_sha, out, &signer)
+        .map_err(|e| anyhow::anyhow!("{e}"))?;
+    println!(
+        "built {} {} ({} rules, {} marks, {} bytes, download {} bytes)",
+        manifest.id,
+        manifest.version,
+        manifest.counts.get("rules").copied().unwrap_or_default(),
+        manifest.counts.get("marks").copied().unwrap_or_default(),
+        manifest.database.size,
+        manifest.download.as_ref().map_or(0, |d| d.size)
+    );
+    Ok(())
+}
+
+fn build_adhkar(
+    cli: &Cli,
+    signing: &Signing,
+    input: &Path,
+    pack_id: &str,
+    out: &Path,
+) -> Result<()> {
+    let sources = SourcesFile::load(&cli.sources)?;
+    let signer = load_signer(signing)?;
+    let set: muslimn_pack::AdhkarSet = serde_json::from_str(
+        &std::fs::read_to_string(input).with_context(|| format!("reading {}", input.display()))?,
+    )
+    .with_context(|| format!("parsing {}", input.display()))?;
+    let text_ds = sources.dataset("tanzil-uthmani")?;
+    let counts: Vec<u16> = text_ds
+        .integrity
+        .as_ref()
+        .and_then(|i| i.get("ayat_per_surah"))
+        .and_then(|a| serde_json::from_value(a.clone()).ok())
+        .context("tanzil-uthmani has no integrity.ayat_per_surah")?;
+    // The texts come from the Quran (Tanzil) and the hadith packs (Open-Hadith-Data): both credits
+    // travel with the pack.
+    let mut refs = Vec::new();
+    let mut notice = Vec::new();
+    for id in ["tanzil-uthmani", "hadith-open-hadith-data-ar"] {
+        let ds = sources.dataset(id)?.clone();
+        ds.require_cleared()?;
+        if let Some(a) = &ds.license.attribution {
+            notice.push(a.clone());
+        }
+        refs.push(source_ref(&ds));
+    }
+    let mut extra_meta = BTreeMap::new();
+    extra_meta.insert("license_notice".to_owned(), notice.join(" "));
+    let spec = PackSpec {
+        id: pack_id.to_owned(),
+        version: set.version.clone(),
+        language: None,
+        sources: refs,
+        extra_meta,
+    };
+    let manifest = write_adhkar_pack(&spec, &set, &counts, out, &signer)
+        .map_err(|e| anyhow::anyhow!("{e}"))?;
+    println!(
+        "built {} {} ({} items in {} sections, {} bytes)",
+        manifest.id,
+        manifest.version,
+        manifest.counts.get("items").copied().unwrap_or_default(),
+        manifest.counts.get("sections").copied().unwrap_or_default(),
+        manifest.database.size
+    );
+    Ok(())
+}
+
+fn build_hadith(
+    cli: &Cli,
+    signing: &Signing,
+    collection: &str,
+    pack_id: &str,
+    version: &str,
+    out: &Path,
+) -> Result<()> {
+    const DATASET: &str = "hadith-open-hadith-data-ar";
+    let sources = SourcesFile::load(&cli.sources)?;
+    let signer = load_signer(signing)?;
+    let ds = sources.dataset(DATASET)?.clone();
+    ds.require_cleared()?;
+    let pins = ds
+        .integrity
+        .as_ref()
+        .and_then(|i| i.get("csv"))
+        .and_then(|c| c.get(collection))
+        .with_context(|| format!("{DATASET}: no integrity.csv.{collection} in sources.json"))?;
+    let file = pins["file"].as_str().context("integrity.csv: no file")?;
+    let sha = pins["sha256"]
+        .as_str()
+        .context("integrity.csv: no sha256")?;
+    let count = usize::try_from(pins["count"].as_u64().context("integrity.csv: no count")?)?;
+    let path = cli
+        .raw
+        .join(DATASET)
+        .join("repo")
+        .join(collection)
+        .join(file);
+    ensure!(
+        path.exists(),
+        "{} is missing: clone Open-Hadith-Data at the pinned commit into {}",
+        path.display(),
+        cli.raw.join(DATASET).join("repo").display()
+    );
+    let actual = fetch::sha256_of_file(&path)?;
+    ensure!(
+        actual == sha,
+        "{collection}: raw file has sha256 {actual}, sources.json pins {sha}"
+    );
+    let hadiths = hadith::read_collection(&path, count)?;
+
+    let mut extra_meta = BTreeMap::new();
+    extra_meta.insert(
+        "license_notice".to_owned(),
+        ds.license.attribution.clone().unwrap_or_default(),
+    );
+    extra_meta.insert("collection".to_owned(), collection.to_owned());
+    extra_meta.insert("grades".to_owned(), "none".to_owned());
+    let mut source = source_ref(&ds);
+    source.sha256 = Some(sha.to_owned());
+    let spec = PackSpec {
+        id: pack_id.to_owned(),
+        version: version.to_owned(),
+        language: Some(ds.language.clone()),
+        sources: vec![source],
+        extra_meta,
+    };
+    let manifest =
+        write_hadith_pack(&spec, &hadiths, out, &signer).map_err(|e| anyhow::anyhow!("{e}"))?;
+    println!(
+        "built {} {} ({} hadith, {} bytes, download {} bytes)",
+        manifest.id,
+        manifest.version,
+        manifest.counts.get("hadith").copied().unwrap_or_default(),
         manifest.database.size,
         manifest.download.as_ref().map_or(0, |d| d.size)
     );

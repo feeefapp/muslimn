@@ -137,6 +137,26 @@ class _RemindersScreenState extends State<RemindersScreen>
                   ],
                 ),
                 ui.ListSection(
+                  header: Text(l10n.adhkarTitle),
+                  footer: Text(l10n.adhkarRemindersHint),
+                  children: [
+                    for (final (kind, label) in [
+                      (AdhkarKind.morning, l10n.adhkarMorningTitle),
+                      (AdhkarKind.evening, l10n.adhkarEveningTitle),
+                    ])
+                      ui.ListRow(
+                        leading: const Icon(DeenIcons.tasbih),
+                        title: Text(label),
+                        trailing: ui.SlideSwitch(
+                          label: label,
+                          checked: settings.reminderAdhkar.contains(kind),
+                          onCheckedChange: (v) =>
+                              settings.setReminderAdhkar(kind, on: v),
+                        ),
+                      ),
+                  ],
+                ),
+                ui.ListSection(
                   header: Text(l10n.remindersWhen),
                   children: [
                     for (final minutes in reminderLeads)

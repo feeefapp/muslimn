@@ -47,7 +47,10 @@ pub(crate) fn read_quranenc(path: &Path, ayat_per_surah: &[u16]) -> Result<Vec<E
             (i64::from(surah), i64::from(ayah)) == (sura, aya),
             "row {ordinal} is {sura}:{aya}, expected {surah}:{ayah}"
         );
-        ensure!(id == ordinal, "{sura}:{aya} has id {id}, expected {ordinal}");
+        ensure!(
+            id == ordinal,
+            "{sura}:{aya} has id {id}, expected {ordinal}"
+        );
         let text = text.unwrap_or_default();
         ensure!(!text.trim().is_empty(), "{sura}:{aya} has no text");
         entries.push(Entry {

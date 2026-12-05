@@ -24,6 +24,12 @@ pub enum PackKind {
     Translation,
     /// Mosques of one country.
     Mosques,
+    /// Adhkar and duas: sections of short supplications with counts and sources.
+    Adhkar,
+    /// Offline map of one country: main roads, coastline and place names.
+    Map,
+    /// Tajweed rule annotations (character ranges) over the base pack's Quran text.
+    Tajweed,
 }
 
 /// A file a manifest pins by size and sha256.

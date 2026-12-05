@@ -1,0 +1,11 @@
+# Offline map (plan H2)
+
+A signed `map` pack (`map-dz`) drawn by our own Mercator painter, in the Library tab ("Offline map"). No tiles, no network.
+
+- **Decision**: data-licenses.md had selected a Protomaps PMTiles cutout. Not used: it needs a vector-tile renderer dependency and an Algeria cutout in the tens or hundreds of MB. We cut the same pinned OSM extract as the mosques (no new source, no new licence) into a small pack instead. Protomaps stays an option for a later full-detail map.
+- **What is in it** (2026-12-04 extract): 58,904 roads (motorway, trunk, primary, secondary, with their links), 560 coastline ways, 6,365 named places (city, town, village). 65,829 features, 13 MB database, 5.4 MB download. Small roads, buildings, water bodies and borders are not in it.
+- **Format**: polylines thinned to about 25 m, stored as i32 pairs in 1e-5°, indexed by 0.5° cells. A box query reads the cells it touches, filters by zoom (`map.features`: roads up to class 1 below z7, 2 below z9, else 3; places city below z8, town below z10, else village) and caps at 20,000 features.
+- **Screen** (`map_screen.dart`): starts on the chosen city at z11 (Algeria at z5 without one). Drag, pinch, mouse wheel, trackpad pinch and +/− buttons; a button returns to the city. Paths are built once per fetch in unit-square Mercator and drawn scaled; the box is re-read 160 ms after the view settles. Mosques from the mosques pack show as dots from z11. Labels skip collisions, biggest first. "© OpenStreetMap contributors" is always visible. A pointer-listener plus an eager recogniser keeps the page behind from scrolling.
+- **Names**: place names use `name:fr` / `name:ar`; Tifinagh is dropped (no font) and mixed-script `name` values are cut to the script the app language needs.
+- **Build**: `make map` (pbf in `data/raw/mosques-osm-geofabrik-algeria/`), `make app-pack` bundles it. Tests: `core/muslimn-pack/tests/map.rs`, `packer/src/osm_map.rs`, `app/test/screenshots/level19_test.dart`.
+- **Not done**: no search on the map, no routing, no tap-to-open on mosques, no water or land fill (the sea is the same colour as the land), no rotation, Algeria only. The pack is bundled (5.4 MB); it could become an optional download like the tafsir packs.

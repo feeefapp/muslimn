@@ -2,7 +2,13 @@ import 'package:flutter/widgets.dart';
 
 import '../audio/audio_controller.dart';
 import '../auth/feeef_auth.dart';
+import '../data/adhkar_repository.dart';
+import '../data/map_repository.dart';
+import '../data/mosque_repository.dart';
+import '../data/tajweed_repository.dart';
+import '../data/ask_service.dart';
 import '../data/edition_repository.dart';
+import '../data/hadith_repository.dart';
 import '../data/places.dart';
 import '../data/prayer_service.dart';
 import '../data/quran_repository.dart';
@@ -16,6 +22,12 @@ class Services {
     required this.engine,
     required this.quran,
     required this.editions,
+    required this.hadith,
+    required this.adhkar,
+    required this.mosques,
+    required this.map,
+    required this.tajweed,
+    required this.ask,
     required this.audio,
     required this.prayer,
     required this.places,
@@ -31,6 +43,24 @@ class Services {
 
   /// Translations and tafsir.
   final EditionRepository editions;
+
+  /// The hadith collections.
+  final HadithRepository hadith;
+
+  /// Adhkar and duas.
+  final AdhkarRepository adhkar;
+
+  /// Mosques near a point, from the OpenStreetMap pack.
+  final MosqueRepository mosques;
+
+  /// The offline map: roads, coastline, places.
+  final MapRepository map;
+
+  /// Tajweed rule ranges over the Quran text.
+  final TajweedRepository tajweed;
+
+  /// Looks a question up in the packs.
+  final AskService ask;
 
   /// Recitation: playback and downloads.
   final AudioController audio;

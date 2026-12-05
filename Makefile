@@ -42,9 +42,53 @@ editions: ## build the bundled translation and tafsir packs with the PUBLIC dev 
 	cargo run -q -p muslimn-packer -- fetch --pin $(foreach e,$(EDITIONS),$(word 2,$(subst :, ,$(e))))
 	$(foreach e,$(EDITIONS),cargo run -q -p muslimn-packer -- build-edition --dev-key --pack-id $(word 1,$(subst :, ,$(e))) --out out/editions/$(word 1,$(subst :, ,$(e))) $(word 2,$(subst :, ,$(e)));)
 
-app-pack: pack editions ## put the dev-signed packs where the Flutter app bundles them (never committed)
+HADITH = Sahih_Al-Bukhari:hadith-bukhari Sahih_Muslim:hadith-muslim Sunan_Abu-Dawud:hadith-abudawud Sunan_Al-Tirmidhi:hadith-tirmidhi Sunan_Al-Nasai:hadith-nasai Sunan_Ibn-Maja:hadith-ibnmajah Maliks_Muwataa:hadith-malik Musnad_Ahmad_Ibn-Hanbal:hadith-ahmad Sunan_Al-Darimi:hadith-darimi
+
+HADITH_BUNDLED = hadith-bukhari hadith-muslim hadith-abudawud hadith-tirmidhi hadith-nasai hadith-ibnmajah hadith-malik hadith-darimi
+
+define bundle_hadith
+cp out/hadith/$(1)/$(1).db.zst app/assets/editions/$(1).db.zst && cp out/hadith/$(1)/manifest.json app/assets/editions/$(1).manifest.json && cp out/hadith/$(1)/manifest.sig app/assets/editions/$(1).manifest.sig
+endef
+
+hadith: ## build the nine hadith packs with the PUBLIC dev key (needs data/raw/hadith-open-hadith-data/repo, see docs/hadith.md)
+	$(foreach h,$(HADITH),cargo run -q -p muslimn-packer -- build-hadith --dev-key --pack-id $(word 2,$(subst :, ,$(h))) --out out/hadith/$(word 2,$(subst :, ,$(h))) $(word 1,$(subst :, ,$(h)));)
+
+adhkar: ## build the adhkar pack from data/adhkar/adhkar.json with the PUBLIC dev key
+	cargo run -q -p muslimn-packer -- build-adhkar --dev-key --out out/adhkar/adhkar
+
+define bundle_adhkar
+cp out/adhkar/adhkar/adhkar.db.zst app/assets/editions/adhkar.db.zst && cp out/adhkar/adhkar/manifest.json app/assets/editions/adhkar.manifest.json && cp out/adhkar/adhkar/manifest.sig app/assets/editions/adhkar.manifest.sig
+endef
+
+mosques: ## build the Algeria mosques pack from the pinned OSM extract with the PUBLIC dev key (needs data/raw/mosques-osm-geofabrik-algeria, see docs/mosques.md)
+	cargo run -q --release -p muslimn-packer -- build-mosques --dev-key --out out/mosques/mosques-dz
+
+map: ## build the Algeria offline map pack from the pinned OSM extract with the PUBLIC dev key
+	cargo run -q --release -p muslimn-packer -- build-map --dev-key --out out/map/map-dz
+
+tajweed: ## build the tajweed pack from data/tajweed/tajweed.json with the PUBLIC dev key (rebuild the json with data/scripts/build_tajweed.py)
+	cargo run -q --release -p muslimn-packer -- build-tajweed --dev-key --out out/tajweed/tajweed-hafs
+
+define bundle_tajweed
+cp out/tajweed/tajweed-hafs/tajweed-hafs.db.zst app/assets/editions/tajweed-hafs.db.zst && cp out/tajweed/tajweed-hafs/manifest.json app/assets/editions/tajweed-hafs.manifest.json && cp out/tajweed/tajweed-hafs/manifest.sig app/assets/editions/tajweed-hafs.manifest.sig
+endef
+
+define bundle_map
+cp out/map/map-dz/map-dz.db.zst app/assets/editions/map-dz.db.zst && cp out/map/map-dz/manifest.json app/assets/editions/map-dz.manifest.json && cp out/map/map-dz/manifest.sig app/assets/editions/map-dz.manifest.sig
+endef
+
+define bundle_mosques
+cp out/mosques/mosques-dz/mosques-dz.db.zst app/assets/editions/mosques-dz.db.zst && cp out/mosques/mosques-dz/manifest.json app/assets/editions/mosques-dz.manifest.json && cp out/mosques/mosques-dz/manifest.sig app/assets/editions/mosques-dz.manifest.sig
+endef
+
+app-pack: pack editions hadith adhkar mosques map tajweed ## put the dev-signed packs where the Flutter app bundles them (never committed)
 	cp out/base/base.db.zst out/base/manifest.json out/base/manifest.sig app/assets/packs/
 	$(foreach e,$(EDITIONS),$(call bundle_edition,$(word 1,$(subst :, ,$(e))));)
+	$(foreach h,$(HADITH_BUNDLED),$(call bundle_hadith,$(h));)
+	$(call bundle_adhkar)
+	$(call bundle_mosques)
+	$(call bundle_map)
+	$(call bundle_tajweed)
 
 define bundle_edition
 cp out/editions/$(1)/$(1).db.zst app/assets/editions/$(1).db.zst && cp out/editions/$(1)/manifest.json app/assets/editions/$(1).manifest.json && cp out/editions/$(1)/manifest.sig app/assets/editions/$(1).manifest.sig

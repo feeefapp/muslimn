@@ -12,6 +12,7 @@ import '../../ui/theme.dart';
 import '../search/search_screen.dart';
 import '../shell/shell.dart';
 import 'bookmarks_screen.dart';
+import 'mushaf_screen.dart';
 import 'reader_screen.dart';
 
 /// Set by [QuranHome] in a wide window, where the list sits beside the reader: rows open a surah in
@@ -155,6 +156,19 @@ class _QuranHomeState extends State<QuranHome> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: 16,
             children: [
+              ui.ListSection(
+                children: [
+                  ui.ListRow(
+                    leading: const Icon(DeenIcons.bookOpen),
+                    title: Text(l10n.mushafTitle),
+                    subtitle: Text(l10n.mushafHint),
+                    chevron: true,
+                    onClick: () => context.push(
+                      MushafScreen(page: _lastReadPage(context)),
+                    ),
+                  ),
+                ],
+              ),
               DecoratedBox(
                 decoration: ShapeDecoration(
                   color: c.soft,
@@ -177,6 +191,15 @@ class _QuranHomeState extends State<QuranHome> {
         );
       },
     );
+  }
+
+  /// The mushaf page of the last reading position, or the first page.
+  int _lastReadPage(BuildContext context) {
+    final last = context.services.settings.lastRead?.split(':');
+    if (last == null || last.length != 2) return 1;
+    final ayat = context.services.quran.ayat(int.parse(last[0]));
+    final number = int.parse(last[1]).clamp(1, ayat.length);
+    return ayat[number - 1].page;
   }
 
   /// The last reading position (`surah:ayah`) as a status tile with one action.

@@ -1436,6 +1436,468 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Warsh recitation. The text on screen is Hafs.'**
   String get warshNote;
+
+  /// No description provided for @tabLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get tabLibrary;
+
+  /// No description provided for @libraryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get libraryTitle;
+
+  /// No description provided for @hadithTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith'**
+  String get hadithTitle;
+
+  /// No description provided for @hadithUngraded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ungraded'**
+  String get hadithUngraded;
+
+  /// No description provided for @hadithUngradedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No grade is shown: Muslimn has no licensed source of hadith grades. Ask a scholar before relying on a hadith.'**
+  String get hadithUngradedNote;
+
+  /// No description provided for @hadithSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search this collection'**
+  String get hadithSearchHint;
+
+  /// No description provided for @hadithShowMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get hadithShowMore;
+
+  /// No description provided for @hadithPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get hadithPrevious;
+
+  /// No description provided for @hadithNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get hadithNext;
+
+  /// No description provided for @hadithCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 hadith} other{{count} hadith}}'**
+  String hadithCount(int count);
+
+  /// No description provided for @hadithNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No hadith matches “{query}”'**
+  String hadithNone(String query);
+
+  /// No description provided for @hadithNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith {number}'**
+  String hadithNumber(String number);
+
+  /// No description provided for @adhkarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhkar and duas'**
+  String get adhkarTitle;
+
+  /// No description provided for @adhkarDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get adhkarDone;
+
+  /// No description provided for @adhkarReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get adhkarReset;
+
+  /// No description provided for @adhkarTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to count'**
+  String get adhkarTapHint;
+
+  /// No description provided for @adhkarSourceQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran'**
+  String get adhkarSourceQuran;
+
+  /// No description provided for @askTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the sources'**
+  String get askTitle;
+
+  /// No description provided for @askHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask in Arabic, French or English'**
+  String get askHint;
+
+  /// No description provided for @askEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the Quran, the translations, the tafsir and the hadith at once. Muslimn shows what the sources say, word for word.'**
+  String get askEmpty;
+
+  /// No description provided for @askNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in the sources matches.'**
+  String get askNone;
+
+  /// No description provided for @askRulingNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This question asks for a ruling. Muslimn gives no rulings: here is what the sources say, and a qualified scholar should answer.'**
+  String get askRulingNotice;
+
+  /// No description provided for @askLatinNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith are searched in Arabic only.'**
+  String get askLatinNote;
+
+  /// No description provided for @askAiButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Summarise with AI'**
+  String get askAiButton;
+
+  /// No description provided for @askAiWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the passages…'**
+  String get askAiWorking;
+
+  /// No description provided for @askAiLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'AI summary of the passages above. It only rephrases them; check each reference.'**
+  String get askAiLabel;
+
+  /// No description provided for @askAiFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI summary is not available right now.'**
+  String get askAiFailed;
+
+  /// No description provided for @askAiUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI summary could not be checked against the passages, so it is hidden. The passages above are the answer.'**
+  String get askAiUnverified;
+
+  /// No description provided for @askAiLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI summary limit for today is reached.'**
+  String get askAiLimit;
+
+  /// No description provided for @askQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran'**
+  String get askQuran;
+
+  /// No description provided for @askTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation'**
+  String get askTranslation;
+
+  /// No description provided for @askTafsir.
+  ///
+  /// In en, this message translates to:
+  /// **'Tafsir'**
+  String get askTafsir;
+
+  /// No description provided for @askHadith.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith'**
+  String get askHadith;
+
+  /// No description provided for @mosquesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mosques near you'**
+  String get mosquesTitle;
+
+  /// No description provided for @mosquesNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Near {city}'**
+  String mosquesNear(String city);
+
+  /// No description provided for @mosquesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No mosque is mapped within 25 km of this city.'**
+  String get mosquesNone;
+
+  /// No description provided for @mosquesUnnamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mosque'**
+  String get mosquesUnnamed;
+
+  /// No description provided for @mosquesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Mosques come from OpenStreetMap volunteers and are measured from the city centre you chose, not from your exact position. Some are missing or unnamed.'**
+  String get mosquesNote;
+
+  /// No description provided for @mosquesNoPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your city in Settings to see the mosques near it.'**
+  String get mosquesNoPlace;
+
+  /// No description provided for @distanceMeters.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} m'**
+  String distanceMeters(String n);
+
+  /// No description provided for @distanceKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} km'**
+  String distanceKm(String n);
+
+  /// No description provided for @creditMosques.
+  ///
+  /// In en, this message translates to:
+  /// **'Mosques'**
+  String get creditMosques;
+
+  /// No description provided for @creditMosquesLine.
+  ///
+  /// In en, this message translates to:
+  /// **'© OpenStreetMap contributors, Open Database Licence 1.0 (openstreetmap.org/copyright)'**
+  String get creditMosquesLine;
+
+  /// No description provided for @mapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline map'**
+  String get mapTitle;
+
+  /// No description provided for @mapAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'© OpenStreetMap contributors'**
+  String get mapAttribution;
+
+  /// No description provided for @mapZoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get mapZoomIn;
+
+  /// No description provided for @mapZoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get mapZoomOut;
+
+  /// No description provided for @mapRecenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to my city'**
+  String get mapRecenter;
+
+  /// No description provided for @mapNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Main roads, the coast, towns and mosques around your chosen city. No internet needed. Small roads are not drawn.'**
+  String get mapNote;
+
+  /// No description provided for @creditMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get creditMap;
+
+  /// No description provided for @creditMapLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Roads, coast and places © OpenStreetMap contributors, Open Database Licence 1.0 (openstreetmap.org/copyright)'**
+  String get creditMapLine;
+
+  /// No description provided for @tajweedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed colours'**
+  String get tajweedTitle;
+
+  /// No description provided for @tajweedShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour the tajweed rules'**
+  String get tajweedShow;
+
+  /// No description provided for @tajweedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The colours follow the rules of Hafs as annotated by an open project (cpfair/quran-tajweed). They help you read; learn the rules from a teacher.'**
+  String get tajweedNote;
+
+  /// No description provided for @tajweedMadd.
+  ///
+  /// In en, this message translates to:
+  /// **'Madd'**
+  String get tajweedMadd;
+
+  /// No description provided for @tajweedMaddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Prolong the sound'**
+  String get tajweedMaddHint;
+
+  /// No description provided for @tajweedGhunnah.
+  ///
+  /// In en, this message translates to:
+  /// **'Ghunnah'**
+  String get tajweedGhunnah;
+
+  /// No description provided for @tajweedGhunnahHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Nasal sound on noon and meem with shaddah'**
+  String get tajweedGhunnahHint;
+
+  /// No description provided for @tajweedIdghaam.
+  ///
+  /// In en, this message translates to:
+  /// **'Idghaam'**
+  String get tajweedIdghaam;
+
+  /// No description provided for @tajweedIdghaamHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge one letter into the next'**
+  String get tajweedIdghaamHint;
+
+  /// No description provided for @tajweedIkhfa.
+  ///
+  /// In en, this message translates to:
+  /// **'Ikhfa'**
+  String get tajweedIkhfa;
+
+  /// No description provided for @tajweedIkhfaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the noon sound softly'**
+  String get tajweedIkhfaHint;
+
+  /// No description provided for @tajweedIqlab.
+  ///
+  /// In en, this message translates to:
+  /// **'Iqlab'**
+  String get tajweedIqlab;
+
+  /// No description provided for @tajweedIqlabHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Noon turns into meem before baa'**
+  String get tajweedIqlabHint;
+
+  /// No description provided for @tajweedQalqalah.
+  ///
+  /// In en, this message translates to:
+  /// **'Qalqalah'**
+  String get tajweedQalqalah;
+
+  /// No description provided for @tajweedQalqalahHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Echo on the letters of qalqalah at rest'**
+  String get tajweedQalqalahHint;
+
+  /// No description provided for @tajweedSilent.
+  ///
+  /// In en, this message translates to:
+  /// **'Not pronounced'**
+  String get tajweedSilent;
+
+  /// No description provided for @tajweedSilentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Letters that are written but not read'**
+  String get tajweedSilentHint;
+
+  /// No description provided for @creditTajweedLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed rule ranges: cpfair/quran-tajweed, Creative Commons Attribution 4.0 (github.com/cpfair/quran-tajweed), on the Tanzil text'**
+  String get creditTajweedLine;
+
+  /// No description provided for @mushafTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mushaf pages'**
+  String get mushafTitle;
+
+  /// No description provided for @mushafHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Read page by page, 1 to 604'**
+  String get mushafHint;
+
+  /// No description provided for @mushafNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get mushafNext;
+
+  /// No description provided for @mushafPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get mushafPrevious;
+
+  /// No description provided for @adhkarMorningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning adhkar'**
+  String get adhkarMorningTitle;
+
+  /// No description provided for @adhkarEveningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening adhkar'**
+  String get adhkarEveningTitle;
+
+  /// No description provided for @adhkarReminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A few minutes of remembrance. Open Muslimn to read them.'**
+  String get adhkarReminderBody;
+
+  /// No description provided for @adhkarRemindersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fifteen minutes after Fajr and after Asr. They follow the prayer times of your city and are not affected by the lead time below.'**
+  String get adhkarRemindersHint;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

@@ -2,10 +2,10 @@
 # app/assets/editions for the build and puts the dev-signed ones back afterwards.
 #
 # <pack-dir>/editions/ holds <id>.db.zst, <id>.manifest.json and <id>.manifest.sig for every bundled
-# edition (build them with `muslimn-packer build-edition --key-file ...`, one per id in the Makefile's
-# EDITIONS). A release without them would ship a reader with no translation, so a missing one is an error.
+# edition (build them with `muslimn-packer build-edition` / `build-hadith --key-file ...`, one per id in the
+# Makefile's EDITIONS and HADITH_BUNDLED). A release without them would ship a reader with no translation, so a missing one is an error.
 
-EDITION_IDS="tr-fr-hamidullah tr-en-saheeh tafsir-ar-muyassar"
+EDITION_IDS="tr-fr-hamidullah tr-en-saheeh tafsir-ar-muyassar hadith-bukhari hadith-muslim hadith-abudawud hadith-tirmidhi hadith-nasai hadith-ibnmajah hadith-malik hadith-darimi adhkar mosques-dz map-dz tajweed-hafs"
 
 editions_swap() { # <pack-dir> <app-dir>
   _src="$1/editions"; _dst="$2/assets/editions"

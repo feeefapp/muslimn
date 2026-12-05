@@ -1517,7 +1517,54 @@
         },
         "counts": "Not stated by upstream: compute in the packer and compare with the sunnah.com and fawazahmed0 figures recorded under those entries.",
         "numbering": "Not stated by upstream; must be mapped to Muhammad Fu'ad 'Abd al-Baqi numbering and tested against the fixtures recorded under hadith-sunnah-com.",
-        "grades": "none"
+        "grades": "none",
+        "csv": {
+          "Maliks_Muwataa": {
+            "file": "maliks_muwataa_ahadith_mushakkala_mufassala.utf8.csv",
+            "sha256": "d306930f056bb0a74745a4453fbef04cc80765213554b052a29427e24702ece0",
+            "count": 1594
+          },
+          "Musnad_Ahmad_Ibn-Hanbal": {
+            "file": "musnad_ahmad_ibn-hanbal_ahadith_mushakkala.utf8.csv",
+            "sha256": "41553fee47fe582a8d0b60fbea1f71b867df44d40adac94dcfe742571a8bce24",
+            "count": 26363
+          },
+          "Sahih_Al-Bukhari": {
+            "file": "sahih_al-bukhari_ahadith_mushakkala_mufassala.utf8.csv",
+            "sha256": "b03f661876fc4089520800b9231b57a1564baff734344ea8914494b86e2eb708",
+            "count": 7008
+          },
+          "Sahih_Muslim": {
+            "file": "sahih_muslim_ahadith_mushakkala_mufassala.utf8.csv",
+            "sha256": "79232c8d7c27fef161d8f33ca169f9754741cfe14957dde2ac76893374998943",
+            "count": 5362
+          },
+          "Sunan_Abu-Dawud": {
+            "file": "sunan_abu-dawud_ahadith_mushakkala_mufassala.utf8.csv",
+            "sha256": "68918ef593d5154d38c1d00bad3ae8237510cb35eeb3ebf22b4a1f9fa3b2799f",
+            "count": 4590
+          },
+          "Sunan_Al-Darimi": {
+            "file": "sunan_al-darimi_ahadith_mushakkala_mufassala.utf8.csv",
+            "sha256": "bb995abb07a513cf76743e9580787e80c7ce5bd08dd6108c13e01d936a048327",
+            "count": 3367
+          },
+          "Sunan_Al-Nasai": {
+            "file": "sunan_al-nasai_ahadith_mushakkala_mufassala.utf8.csv",
+            "sha256": "21d677b02a39722f039f9a79f06706e71a0a09a18cc1aa71df6f90d994bf11c2",
+            "count": 5662
+          },
+          "Sunan_Al-Tirmidhi": {
+            "file": "sunan_al-tirmidhi_ahadith_mushakkala_mufassala.utf8.csv",
+            "sha256": "136b4467116a59dd81b9633306960898d6f8fd34c3a3aa3579d2d0ba130b3ce9",
+            "count": 3891
+          },
+          "Sunan_Ibn-Maja": {
+            "file": "sunan_ibn-maja_ahadith_mushakkala_mufassala.utf8.csv",
+            "sha256": "88b2fec03dbaff0b6d8e36d9b4b3989d1526a0aa8f81a8cdd56e1de95a7d5f68",
+            "count": 4332
+          }
+        }
       },
       "used_in": [
         "hadith-*"
@@ -2092,7 +2139,7 @@
       "file": "algeria-latest.osm.pbf",
       "format": "osm.pbf (filter with osmium at build time)",
       "version": "daily extract",
-      "sha256": null,
+      "sha256": "683c02b1e2ae9cf0b5b5fc544b0d9bde40e7eb06b06584fd4f808d95699100e7",
       "license": {
         "spdx": "ODbL-1.0",
         "url": "https://www.openstreetmap.org/copyright",
@@ -2376,6 +2423,42 @@
       "status": "candidate",
       "phase": 1,
       "reason": "Useful second opinion for the method table and for the 20-city conformance vectors; not a source to ship."
+    },
+    {
+      "id": "tajweed-cpfair",
+      "kind": "tajweed",
+      "name": "Tajweed annotations for the Hafs Quran (cpfair/quran-tajweed)",
+      "language": "ar",
+      "homepage": "https://github.com/cpfair/quran-tajweed",
+      "download": "https://github.com/cpfair/quran-tajweed",
+      "file": "tajweed.hafs.uthmani-pause-sajdah.json",
+      "format": "json: [{surah, ayah, annotations: [{rule, start, end}]}], offsets in code points of the April 2017 Tanzil Uthmani text",
+      "version": "496f71cd (2021-10-12, not maintained)",
+      "sha256": "151d616ad37a4cc21a80f20d5e1104c5b408375107ddd4d71247dea4c05ebf67",
+      "license": {
+        "spdx": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "verdict": "ok-with-conditions",
+        "conditions": [
+          "The README states the data file is CC BY 4.0 and the Tanzil text it indexes stays under Tanzil's terms (we already carry both credits).",
+          "Credit cpfair/quran-tajweed (Creative Commons Attribution 4.0) in About and in the pack; link the licence.",
+          "The offsets index the April 2017 Tanzil text; our text is v1.1 (2021). data/scripts/build_tajweed.py moves each annotation through a character alignment of the two texts (309 ayat differ, 1,745 offsets moved, none dropped) and the packer carries the mapped copy data/tajweed/tajweed.json.",
+          "The repo says it is not maintained and points to the Quran.com API; the rules are decision trees built from ReciteQuran.com and the Dar al-Maarifah tajweed masahif, so the scholar reviewer must check the colouring before release."
+        ],
+        "attribution": "Tajweed rules: cpfair/quran-tajweed (github.com/cpfair/quran-tajweed), Creative Commons Attribution 4.0, on the Tanzil Uthmani text",
+        "evidence": "https://github.com/cpfair/quran-tajweed README (read 2026-12-04): 'This data file is licensed under a Creative Commons Attribution 4.0 International License'"
+      },
+      "integrity": {
+        "annotations": 60057,
+        "ayat": 6236,
+        "rules": 18
+      },
+      "used_in": [
+        "tajweed-hafs"
+      ],
+      "status": "selected",
+      "phase": 7,
+      "reason": "Only tajweed data with a stated open licence found; mapped onto our Tanzil text and checked rule by rule."
     }
   ]
 }

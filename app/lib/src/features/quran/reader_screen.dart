@@ -13,6 +13,7 @@ import '../../data/edition_repository.dart';
 import '../audio/player_bar.dart';
 import 'ayah_sheet.dart';
 import 'editions_ui.dart';
+import 'tajweed_ui.dart';
 import 'text_size.dart';
 
 /// Reads one surah, either flowing like a mushaf page or one ayah per block. Tapping an ayah
@@ -205,6 +206,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
             settings.quranSize,
             context.colors.ink,
           );
+          final tajweed = settings.tajweed && services.tajweed.available;
           final basmala = services.quran.info().basmala;
           final showBasmala =
               _surah.id != 1 && _surah.id != 9 && basmala != null;
@@ -244,6 +246,14 @@ class _ReaderScreenState extends State<ReaderScreen> {
                   onClick: () =>
                       settings.setReaderByVerse(!settings.readerByVerse),
                 ),
+                if (services.tajweed.available)
+                  ui.IconButton(
+                    variant: ui.ButtonVariant.text,
+                    appearance: ui.ButtonAppearance.toolbar,
+                    ariaLabel: l10n.tajweedTitle,
+                    icon: const Icon(DeenIcons.contrast),
+                    onClick: () => showTajweedSheet(context),
+                  ),
                 ui.IconButton(
                   variant: ui.ButtonVariant.text,
                   appearance: ui.ButtonAppearance.toolbar,
@@ -283,6 +293,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                                 ? TextDirection.ltr
                                 : editionDirection(translationEdition),
                             onTap: () => _open(a),
+                            tajweed: tajweed,
                           ),
                         )
                     else
@@ -297,6 +308,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                             style: style,
                             selected: shown,
                             onTap: _open,
+                            tajweed: tajweed,
                           ),
                         ),
                     if (audio.active) const SizedBox(height: 96),
@@ -398,12 +410,16 @@ class _FlowParagraph extends StatefulWidget {
     required this.style,
     required this.selected,
     required this.onTap,
+    required this.tajweed,
   });
 
   final List<Ayah> ayat;
   final TextStyle style;
   final int? selected;
   final ValueChanged<Ayah> onTap;
+
+  /// Colour the tajweed rules.
+  final bool tajweed;
 
   @override
   State<_FlowParagraph> createState() => _FlowParagraphState();
@@ -456,11 +472,21 @@ class _FlowParagraphState extends State<_FlowParagraph> {
           children: [
             for (var i = 0; i < widget.ayat.length; i++) ...[
               TextSpan(
-                text: widget.ayat[i].text,
                 recognizer: _recognizers[i],
                 style: widget.selected == widget.ayat[i].number
                     ? TextStyle(backgroundColor: highlight)
                     : null,
+                children: widget.tajweed
+                    ? tajweedSpans(
+                        widget.ayat[i].text,
+                        context.services.tajweed.marks(
+                          widget.ayat[i].surah,
+                          widget.ayat[i].number,
+                        ),
+                        dark: c.isDark,
+                        recognizer: _recognizers[i],
+                      )
+                    : [TextSpan(text: widget.ayat[i].text)],
               ),
               TextSpan(text: ' ', style: const TextStyle(fontSize: 1)),
               WidgetSpan(
@@ -495,6 +521,7 @@ class _VerseBlock extends StatefulWidget {
     required this.selected,
     required this.bookmarked,
     required this.onTap,
+    required this.tajweed,
     this.translation,
     this.translationDirection = TextDirection.ltr,
   });
@@ -503,6 +530,9 @@ class _VerseBlock extends StatefulWidget {
   final TextStyle style;
   final bool selected;
   final bool bookmarked;
+
+  /// Colour the tajweed rules.
+  final bool tajweed;
 
   /// The translation of this ayah, shown under it.
   final String? translation;
@@ -567,8 +597,19 @@ class _VerseBlockState extends State<_VerseBlock> {
                   ],
                 ),
                 const SizedBox(height: 4),
-                Text(
-                  widget.ayah.text,
+                Text.rich(
+                  TextSpan(
+                    children: widget.tajweed
+                        ? tajweedSpans(
+                            widget.ayah.text,
+                            context.services.tajweed.marks(
+                              widget.ayah.surah,
+                              widget.ayah.number,
+                            ),
+                            dark: c.isDark,
+                          )
+                        : [TextSpan(text: widget.ayah.text)],
+                  ),
                   textDirection: TextDirection.rtl,
                   textAlign: TextAlign.start,
                   style: widget.style,

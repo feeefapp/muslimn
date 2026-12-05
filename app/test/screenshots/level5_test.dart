@@ -51,7 +51,7 @@ void main() {
       tester,
       name: '12-settings-ar-light',
       language: 'ar',
-      home: const MuslimnShell(initialTab: 3),
+      home: const MuslimnShell(initialTab: 4),
     );
   });
   testWidgets('settings, english, dark, signed in', (tester) async {
@@ -61,7 +61,7 @@ void main() {
       language: 'en',
       dark: true,
       signedIn: true,
-      home: const MuslimnShell(initialTab: 3),
+      home: const MuslimnShell(initialTab: 4),
     );
   });
   testWidgets('settings, french, light, whole page', (tester) async {
@@ -70,7 +70,7 @@ void main() {
       name: '12-settings-fr-light-full',
       language: 'fr',
       height: 1500,
-      home: const MuslimnShell(initialTab: 3),
+      home: const MuslimnShell(initialTab: 4),
     );
   });
   testWidgets('language sheet, arabic, light', (tester) async {
@@ -78,7 +78,7 @@ void main() {
       tester,
       name: '13-language-sheet-ar-light',
       language: 'ar',
-      home: const MuslimnShell(initialTab: 3),
+      home: const MuslimnShell(initialTab: 4),
       act: () async {
         await tester.tap(find.text('اللغة'));
         await settle(tester);

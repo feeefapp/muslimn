@@ -8,6 +8,7 @@ import 'package:muslimn/src/app/bootstrap.dart';
 import 'package:muslimn/src/app/services.dart';
 import 'package:muslimn/src/features/prayer/sky.dart';
 import 'package:muslimn/src/auth/feeef_auth.dart';
+import 'package:muslimn/src/data/ai_answer.dart';
 import 'package:muslimn/src/data/models.dart';
 import 'package:muslimn/src/notify/reminder.dart';
 import 'package:muslimn/src/notify/scheduler.dart';
@@ -36,6 +37,9 @@ class FakeFeeefAuth implements FeeefAuth {
     if (fail) throw const FeeefAuthException('offline');
     return const Profile(name: 'Amina Benali', email: 'amina@example.com');
   }
+
+  @override
+  Future<String?> accessToken() async => 'fake-token';
 
   @override
   Future<void> signOut() async {}
@@ -80,6 +84,7 @@ Future<Services> testServices(
   Map<String, Object> prefs = const {},
   DateTime? now,
   FeeefAuth? auth,
+  AiAnswerClient? answers,
   ReminderScheduler? scheduler,
   Stream<double>? headings,
 }) async {
@@ -94,6 +99,7 @@ Future<Services> testServices(
       trust: const TrustConfig(developmentKey: true),
       prefs: await SharedPreferences.getInstance(),
       auth: auth ?? FakeFeeefAuth(),
+      answers: answers ?? const NoAiAnswers(),
       scheduler: scheduler ?? FakeScheduler(),
       headings: headings,
       audio: const SilentBackend(),

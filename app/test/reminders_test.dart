@@ -90,6 +90,7 @@ void main() {
     Set<Prayer> prayers = defaultReminderPrayers,
     int lead = 0,
     Place place = _algiers,
+    Set<AdhkarKind> adhkar = const {},
   }) => planner.plan(
     place: place,
     now: _now,
@@ -98,6 +99,7 @@ void main() {
     prayers: prayers,
     lead: lead,
     placeName: place.en,
+    adhkar: adhkar,
   );
 
   group('the plan', () {
@@ -163,6 +165,59 @@ void main() {
 
     test('ids are stable for the same day and prayer', () {
       expect(plan().map((r) => r.id), plan().map((r) => r.id));
+    });
+  });
+
+  group('adhkar reminders', () {
+    test('morning follows Fajr and evening follows Asr by fifteen minutes', () {
+      // From 01:00 UTC (02:00 in Algiers) every one of today's times is still ahead.
+      Reminder first(Set<Prayer> prayers, Set<AdhkarKind> adhkar) => planner
+          .plan(
+            place: _algiers,
+            now: DateTime.utc(2026, 12, 2, 1),
+            method: 'algeria',
+            hanafiAsr: false,
+            prayers: prayers,
+            lead: 0,
+            placeName: 'Algiers',
+            adhkar: adhkar,
+          )
+          .first;
+      final fajr = first({Prayer.fajr}, {});
+      final asr = first({Prayer.asr}, {});
+      final morning = first({}, {AdhkarKind.morning});
+      final evening = first({}, {AdhkarKind.evening});
+      expect(morning.adhkar, AdhkarKind.morning);
+      expect(morning.prayer, Prayer.fajr);
+      expect(morning.at.difference(fajr.at), const Duration(minutes: 15));
+      expect(evening.adhkar, AdhkarKind.evening);
+      expect(evening.at.difference(asr.at), const Duration(minutes: 15));
+    });
+
+    test(
+      'they ignore the prayer lead, share the window and keep ids unique',
+      () {
+        final r = plan(lead: 30, adhkar: AdhkarKind.values.toSet());
+        final morning = r.firstWhere((x) => x.adhkar == AdhkarKind.morning);
+        final fajr = r.firstWhere(
+          (x) => x.adhkar == null && x.prayer == Prayer.fajr,
+        );
+        // Fajr is announced 30 minutes early; the adhkar come 15 minutes after it, so 45 later.
+        expect(morning.at.difference(fajr.at), const Duration(minutes: 45));
+        expect(r.length, lessThanOrEqualTo(60));
+        expect({for (final x in r) x.id}.length, r.length);
+        expect(
+          r.map((x) => x.at).toList()..sort(),
+          r.map((x) => x.at).toList(),
+        );
+      },
+    );
+
+    test('nothing in the past', () {
+      // Asr (15:13) has passed, its adhkar (15:28) have not: 15:20 now.
+      final r = plan(prayers: {}, adhkar: {AdhkarKind.evening});
+      expect(r.first.at.isAfter(_now), isTrue);
+      expect(r.first.at.day, 2);
     });
   });
 
@@ -276,6 +331,42 @@ void main() {
       await coordinator.reschedule();
       expect(scheduler.pending, isEmpty);
       expect(scheduler.cancels, greaterThan(0));
+    });
+
+    test('adhkar alone schedule, with their own words', () async {
+      await build(
+        prefs: {
+          'remindersOn': true,
+          'reminderPrayers': <String>[],
+          'reminderAdhkar': ['morning'],
+        },
+      );
+      expect(scheduler.pending, isNotEmpty);
+      expect(
+        scheduler.pending.every((r) => r.adhkar == AdhkarKind.morning),
+        isTrue,
+      );
+      expect(scheduler.texts.first.title, 'Morning adhkar');
+      await settings.setReminderAdhkar(AdhkarKind.evening, on: true);
+      await coordinator.reschedule();
+      expect(scheduler.texts.map((t) => t.title).toSet(), {
+        'Morning adhkar',
+        'Evening adhkar',
+      });
+      await settings.setReminderAdhkar(AdhkarKind.morning, on: false);
+      await settings.setReminderAdhkar(AdhkarKind.evening, on: false);
+      await coordinator.reschedule();
+      expect(scheduler.pending, isEmpty);
+    });
+
+    test('adhkar choices survive a restart', () async {
+      await build(prefs: {'remindersOn': true});
+      await settings.setReminderAdhkar(AdhkarKind.evening, on: true);
+      final reloaded = await Settings.load(
+        await SharedPreferences.getInstance(),
+        'DZ',
+      );
+      expect(reloaded.reminderAdhkar, {AdhkarKind.evening});
     });
 
     test('settings survive a restart', () async {

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../notify/reminder.dart' show AdhkarKind;
 import 'models.dart';
 
 enum ThemeChoice { system, light, dark }
@@ -47,6 +48,7 @@ class Settings extends ChangeNotifier {
   Place? _place;
   int _quranSize = 1;
   bool _readerByVerse = false;
+  bool _tajweed = false;
   String? _translation; // null: the language's default; '' none; else a pack id
   String _tafsir = 'tafsir-ar-muyassar';
   String _reciter = 'alafasy';
@@ -56,6 +58,7 @@ class Settings extends ChangeNotifier {
   bool _remindersOn = false;
   Set<Prayer> _reminderPrayers = {...defaultReminderPrayers};
   int _reminderLead = 0;
+  Set<AdhkarKind> _reminderAdhkar = {};
   Profile? _profile;
   final Set<String> _bookmarks = {};
   String? _lastRead;
@@ -77,6 +80,9 @@ class Settings extends ChangeNotifier {
 
   /// Reader layout: false flows the text like a mushaf page, true shows one ayah per block.
   bool get readerByVerse => _readerByVerse;
+
+  /// Colour the tajweed rules in the reader.
+  bool get tajweed => _tajweed;
 
   /// The translation pack id the person chose: `''` for none, null to follow the language.
   String? get translation => _translation;
@@ -103,6 +109,9 @@ class Settings extends ChangeNotifier {
 
   /// Minutes before the prayer time; 0 reminds at the time.
   int get reminderLead => _reminderLead;
+
+  /// The adhkar reminders asked for (morning after Fajr, evening after Asr); none by default.
+  Set<AdhkarKind> get reminderAdhkar => Set.unmodifiable(_reminderAdhkar);
   Profile? get profile => _profile;
   Set<String> get bookmarks => Set.unmodifiable(_bookmarks);
 
@@ -136,6 +145,7 @@ class Settings extends ChangeNotifier {
     _hijriAdjust = (_prefs.getInt('hijriAdjust') ?? 0).clamp(-2, 2);
     _quranSize = (_prefs.getInt('quranSize') ?? 1).clamp(0, 3);
     _readerByVerse = _prefs.getBool('readerByVerse') ?? false;
+    _tajweed = _prefs.getBool('tajweed') ?? false;
     _translation = _prefs.getString('translation');
     _tafsir = _prefs.getString('tafsir') ?? _tafsir;
     _reciter = _prefs.getString('reciter') ?? _reciter;
@@ -150,6 +160,11 @@ class Settings extends ChangeNotifier {
       };
     }
     _reminderLead = _prefs.getInt('reminderLead') ?? 0;
+    _reminderAdhkar = {
+      for (final name
+          in _prefs.getStringList('reminderAdhkar') ?? const <String>[])
+        ...AdhkarKind.values.where((k) => k.name == name),
+    };
     _lastRead = _prefs.getString('lastRead');
     _menuBar = _prefs.getBool('menuBar') ?? true;
     _menuBarCountdown = _prefs.getBool('menuBarCountdown') ?? true;
@@ -263,6 +278,11 @@ class Settings extends ChangeNotifier {
     return _save(() => _prefs.setInt('repeat', _repeat));
   }
 
+  Future<void> setTajweed(bool v) {
+    _tajweed = v;
+    return _save(() => _prefs.setBool('tajweed', v));
+  }
+
   Future<void> setReaderByVerse(bool v) {
     _readerByVerse = v;
     return _save(() => _prefs.setBool('readerByVerse', v));
@@ -279,6 +299,16 @@ class Settings extends ChangeNotifier {
       () => _prefs.setStringList('reminderPrayers', [
         for (final x in Prayer.values)
           if (_reminderPrayers.contains(x)) x.name,
+      ]),
+    );
+  }
+
+  Future<void> setReminderAdhkar(AdhkarKind kind, {required bool on}) {
+    on ? _reminderAdhkar.add(kind) : _reminderAdhkar.remove(kind);
+    return _save(
+      () => _prefs.setStringList('reminderAdhkar', [
+        for (final k in AdhkarKind.values)
+          if (_reminderAdhkar.contains(k)) k.name,
       ]),
     );
   }
