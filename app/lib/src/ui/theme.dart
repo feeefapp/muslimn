@@ -92,7 +92,6 @@ class MuslimnType {
     final arabic = lang.isArabic;
     return TextStyle(
       fontFamily: MuslimnFonts.ui,
-      package: MuslimnFonts.package,
       fontWeight: weight,
       fontSize: arabic ? arSize : latinSize,
       height: arabic ? arHeight : latinHeight,
@@ -110,7 +109,6 @@ class MuslimnType {
     final i = step.clamp(0, 3);
     return TextStyle(
       fontFamily: MuslimnFonts.quran,
-      package: MuslimnFonts.package,
       fontWeight: FontWeight.w400,
       fontSize: sizes[i],
       height: heights[i],

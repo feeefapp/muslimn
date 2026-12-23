@@ -1,6 +1,7 @@
 import 'package:feeef_ui/feeef_ui.dart' as ui;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:muslimn_design/muslimn_design.dart';
 
 import 'theme.dart';
 
@@ -24,8 +25,11 @@ class MuslimnKit extends StatelessWidget {
   final Widget child;
 
   /// Muslimn's look on the kit: the lab palette with a deep blue as the primary (the kit tints its
-  /// neutrals toward it, so blue runs through light and dark).
-  static const config = ui.ThemeConfig(primary: Color(0xFF2F6BEA));
+  /// neutrals toward it, so blue runs through light and dark), set in Deen Sans.
+  static const config = ui.ThemeConfig(
+    fontFamily: MuslimnFonts.ui,
+    primary: Color(0xFF2F6BEA),
+  );
 
   /// The system status bar over a page of this brightness: transparent, with icons that contrast.
   static SystemUiOverlayStyle statusBar(Brightness brightness) {

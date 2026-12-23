@@ -38,7 +38,6 @@ class MuslimnEmblem extends StatelessWidget {
             textDirection: TextDirection.rtl,
             style: TextStyle(
               fontFamily: MuslimnFonts.ui,
-              package: MuslimnFonts.package,
               fontWeight: FontWeight.w500,
               fontSize: size * 0.5,
               height: 1,

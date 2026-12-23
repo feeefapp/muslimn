@@ -76,7 +76,7 @@ app declares nothing. Icons carry their package, text styles name it once.
 ```dart
 import 'package:muslimn_design/muslimn_design.dart';
 Icon(DeenIcons.qibla, size: 24);   // arrows, carets, play, skip flip in RTL (matchTextDirection)
-Text('...', style: TextStyle(fontFamily: MuslimnFonts.ui, package: MuslimnFonts.package, fontWeight: FontWeight.w300, fontSize: 17, height: 1.75));
+Text('...', style: TextStyle(fontFamily: MuslimnFonts.ui, fontWeight: FontWeight.w300, fontSize: 17, height: 1.75));
 ```
 
 Take sizes and line heights from [`tokens.json`](tokens.json), not from memory. Quran text: `AmiriQuran` 400 only, line
